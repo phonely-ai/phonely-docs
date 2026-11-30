@@ -13,7 +13,7 @@ sources:
   - "phonely-db-svc/app/mcp/tools.py"
   - "phonely-db-svc/openapi/mcp-tools.json"
   - "phonely-db-svc/openapi/v1.json"
-last-verified: "2026-11-28"
+last-verified: "2026-12-01"
 ---
 
 Connect an AI app such as Claude, ChatGPT or Cursor to Phonely, then ask about your calls and agents in plain language: why yesterday's calls were transferred, how many calls each agent took this week, or what to change in an agent's guidelines. The app works with your own Phonely access, so it can see and change only what you can in the web app.
@@ -74,11 +74,13 @@ Once you select **Allow**, the app appears in **Settings** → **Connected Apps*
 | --- | --- | --- |
 | Agents | Your agents, and each agent's voice, guidelines, settings, call analysis and blocked numbers | Rename or duplicate an agent; update its voice, guidelines, settings, call analysis or blocked numbers |
 | Knowledge | An agent's knowledge sources, and each source's details | Add a text document; update or delete a source |
-| Calls | Calls filtered by details such as date, status, outcome, sentiment, phone number or words said; call counts by status, type, ended reason, sentiment, outcome and agent; a call's details, transcript and recording | Set a call's outcome |
+| Calls | Calls filtered by details such as date, status, outcome, sentiment, phone number or words said; call counts by status, type, ended reason, sentiment, outcome and agent; a call's details, conversation, transcript and recording | Set a call's outcome |
 | Organizations | Your organizations, their details and usage | |
 | Voices | Phonely's voices | |
 
 Changes to an agent apply from its next call. Uploading files and adding website pages to an agent's knowledge stay in the web app.
+
+Agents with HIPAA enabled stay in the web app. The app can list them and count their calls, but can't read or change them, their calls or their knowledge, or search their calls for a caller by phone number, words said or call analysis values. If your organization has, or had, an agent with HIPAA enabled, the app can search for a caller only within one agent without HIPAA enabled.
 
 When the app can't do what you ask, or gets something wrong, ask it to send feedback to Phonely. Feedback is available when you sign in as yourself, not with an API key.
 
