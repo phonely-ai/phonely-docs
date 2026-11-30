@@ -1849,7 +1849,7 @@
         "description": "How many calls match the filters, in all, by value and by agent.",
         "properties": {
           "agent": {
-            "description": "Matching calls by agent, most first: the 50 with the most.",
+            "description": "Matching calls by agent, most first.",
             "items": {
               "$ref": "#/components/schemas/CallAgentCount"
             },
@@ -8785,7 +8785,7 @@
     },
     "/v1/calls/counts": {
       "get": {
-        "description": "How many of the organization's calls match, or one agent's: in all, and by status, type, ended reason,\nsentiment, outcome and agent.\n\nTakes the filters of `GET /v1/calls`, with `agent_id` optional, and counts every call that list would page\nthrough. Each breakdown lists the values some matching call holds, most calls first, and `agent` lists the 50\nagents with the most; a call with no value for one, such as no sentiment yet, is in `total_count` but in none of\nthat breakdown's entries. To match the web app's Performance page, set `status` to `completed` and `ended`, and\n`type` to every type but `web_call`. One agent's counts with only `status` set can be up to 12 minutes old.\nCounts that can't be read in time answer 503 `query_timeout`: narrow the filters, such as a shorter time range.",
+        "description": "How many of the organization's calls match, or one agent's: in all, and by status, type, ended reason,\nsentiment, outcome and agent.\n\nTakes the filters of `GET /v1/calls`, with `agent_id` optional, and counts every call that list would page\nthrough. Each breakdown lists the values some matching call holds, most calls first: every one for one agent,\nthe 50 with the most for the organization. A call with no value for one, such as no sentiment yet, is in\n`total_count` but in none of that breakdown's entries. To match the web app's Performance page, set `status` to\n`completed` and `ended`, and `type` to every type but `web_call`. One agent's counts with only `status` set can be\nup to 12 minutes old. Counts that can't be read in time answer 503 `query_timeout`: narrow the filters, such as a\nshorter time range.",
         "operationId": "get_call_counts",
         "parameters": [
           {
@@ -11545,12 +11545,7 @@
   },
   "servers": [
     {
-      "description": "US",
       "url": "https://api.us.phonely.ai"
-    },
-    {
-      "description": "AU",
-      "url": "https://api.au.phonely.ai"
     }
   ]
 }
