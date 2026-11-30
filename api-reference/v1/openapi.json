@@ -1844,12 +1844,45 @@
         "title": "CallAgentCount",
         "type": "object"
       },
+      "CallConversation": {
+        "additionalProperties": false,
+        "description": "What the agent and the customer said on a call, turn by turn.",
+        "properties": {
+          "call_id": {
+            "description": "The call this conversation belongs to.",
+            "title": "Call Id",
+            "type": "string"
+          },
+          "object": {
+            "const": "call_conversation",
+            "default": "call_conversation",
+            "description": "The type of this object, always `call_conversation`.",
+            "title": "Object",
+            "type": "string"
+          },
+          "turns": {
+            "description": "The turns, in order. Partial while the call is in progress; empty when nobody spoke.",
+            "items": {
+              "$ref": "#/components/schemas/ConversationTurn"
+            },
+            "title": "Turns",
+            "type": "array"
+          }
+        },
+        "required": [
+          "object",
+          "call_id",
+          "turns"
+        ],
+        "title": "CallConversation",
+        "type": "object"
+      },
       "CallCounts": {
         "additionalProperties": false,
         "description": "How many calls match the filters, in all, by value and by agent.",
         "properties": {
           "agent": {
-            "description": "Matching calls by agent, most first: the 50 with the most.",
+            "description": "Matching calls by agent, most first.",
             "items": {
               "$ref": "#/components/schemas/CallAgentCount"
             },
@@ -2447,6 +2480,45 @@
           "count"
         ],
         "title": "CallValueCount",
+        "type": "object"
+      },
+      "ConversationTurn": {
+        "additionalProperties": false,
+        "properties": {
+          "speaker": {
+            "description": "Who spoke. Known values: `agent`, `customer`. More can be added, so handle values you don't recognize.",
+            "title": "Speaker",
+            "type": "string",
+            "x-extensible-enum": [
+              "agent",
+              "customer"
+            ]
+          },
+          "started_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When the turn started. `null` when not recorded.",
+            "title": "Started At"
+          },
+          "text": {
+            "description": "What they said: the agent's words without speech markup, the customer's as transcribed.",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "speaker",
+          "text",
+          "started_at"
+        ],
+        "title": "ConversationTurn",
         "type": "object"
       },
       "Error": {
@@ -7405,7 +7477,7 @@
     },
     "/v1/agents/{id}/organization": {
       "get": {
-        "description": "The organization an agent belongs to, for when you have the agent's ID but not its organization, such as\nfrom a link to the agent in the web app. Send it as `Phonely-Organization` on the requests that follow.\n\nIt's found only in an organization you can act in, and only for an agent `GET /v1/agents/{id}` returns there;\nanything else is a 404, the same answer as an agent that doesn't exist.",
+        "description": "The organization an agent belongs to, for when you have the agent's ID but not its organization, such as\nfrom a link to the agent in the web app. Send it as `Phonely-Organization` on the requests that follow.\n\nIt's found only in an organization you can act in, and only for an agent there that `GET /v1/agents/{id}`\nwouldn't answer with a 404; anything else is a 404, the same answer as an agent that doesn't exist.",
         "operationId": "get_agent_organization",
         "parameters": [
           {
@@ -8785,7 +8857,7 @@
     },
     "/v1/calls/counts": {
       "get": {
-        "description": "How many of the organization's calls match, or one agent's: in all, and by status, type, ended reason,\nsentiment, outcome and agent.\n\nTakes the filters of `GET /v1/calls`, with `agent_id` optional, and counts every call that list would page\nthrough. Each breakdown lists the values some matching call holds, most calls first, and `agent` lists the 50\nagents with the most; a call with no value for one, such as no sentiment yet, is in `total_count` but in none of\nthat breakdown's entries. To match the web app's Performance page, set `status` to `completed` and `ended`, and\n`type` to every type but `web_call`. One agent's counts with only `status` set can be up to 12 minutes old.\nCounts that can't be read in time answer 503 `query_timeout`: narrow the filters, such as a shorter time range.",
+        "description": "How many of the organization's calls match, or one agent's: in all, and by status, type, ended reason,\nsentiment, outcome and agent.\n\nTakes the filters of `GET /v1/calls`, with `agent_id` optional, and counts every call that list would page\nthrough. Each breakdown lists the values some matching call holds, most calls first: every one for one agent,\nthe 50 with the most for the organization. A call with no value for one, such as no sentiment yet, is in\n`total_count` but in none of that breakdown's entries. To match the web app's Performance page, set `status` to\n`completed` and `ended`, and `type` to every type but `web_call`. One agent's counts with only `status` set can be\nup to 12 minutes old. Counts that can't be read in time answer 503 `query_timeout`: narrow the filters, such as a\nshorter time range.",
         "operationId": "get_call_counts",
         "parameters": [
           {
@@ -9554,9 +9626,164 @@
         "x-stability-level": "stable"
       }
     },
+    "/v1/calls/{id}/conversation": {
+      "get": {
+        "description": "What the agent and the customer said, turn by turn: the usual way to read a call.\n\nHow the call ended and its outcome are on the call (`GET /v1/calls/{id}`); every step the agent took is in its\ntranscript (`GET /v1/calls/{id}/transcript`). A call in progress has the turns so far.",
+        "operationId": "get_call_conversation",
+        "parameters": [
+          {
+            "description": "The call's ID.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "The call's ID.",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional. Must be the key's org.",
+            "in": "header",
+            "name": "Phonely-Organization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional. Must be the key's org.",
+              "title": "Phonely-Organization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallConversation"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Phonely-Organization": {
+                "description": "The authorized organization for this request.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request is invalid: a malformed body, a bad or unknown field, or an unknown query parameter."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The API key is missing, invalid or revoked.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Always `Bearer`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "`Phonely-Organization` must name the key's organization."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The resource doesn't exist, or belongs to another organization."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limited. Retry after the number of seconds in `Retry-After`.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the request can be retried.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An unexpected error. Contact support with the request ID."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication, authorization or another required service is temporarily unavailable; or, as `query_timeout`, a read matched too much to finish in time: narrow its filters rather than retrying it as sent."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get a call's conversation",
+        "tags": [
+          "Calls"
+        ],
+        "x-permission": "read_call",
+        "x-scope": "organization",
+        "x-stability-level": "stable"
+      }
+    },
     "/v1/calls/{id}/organization": {
       "get": {
-        "description": "The organization a call belongs to, for when you have the call's ID but not its organization, such as from\na link to the call in the web app. Send it as `Phonely-Organization` on the requests that follow.\n\nIt's found only in an organization you can act in, and only for a call `GET /v1/calls/{id}` returns there;\nanything else is a 404, the same answer as a call that doesn't exist.",
+        "description": "The organization a call belongs to, for when you have the call's ID but not its organization, such as from\na link to the call in the web app. Send it as `Phonely-Organization` on the requests that follow.\n\nIt's found only in an organization you can act in, and only for a call there that `GET /v1/calls/{id}` wouldn't\nanswer with a 404; anything else is a 404, the same answer as a call that doesn't exist.",
         "operationId": "get_call_organization",
         "parameters": [
           {
@@ -9858,7 +10085,7 @@
     },
     "/v1/calls/{id}/transcript": {
       "get": {
-        "description": "A call's transcript: the conversation and everything the agent did, in order.\n\nEntries are the turns the agent and the customer spoke, the flows it entered and the blocks it chose, the\nvariables it stored, the knowledge it retrieved, the actions the flow ran, and events on the line such as\ntransfers. Each entry sets the one object its `type` names. A call in progress has a partial transcript.\n\nActions include recorded details for API requests, code, transfers, texts, emails, and more. Request details\nmay contain template placeholders. Credentials Phonely recognizes are replaced with `***`: by their name (such\nas `api_key` or `password`) or their format (such as a Stripe or OpenAI key). This is best effort: a secret under\na name and in a format that don't say so can show, so keep credentials in a block's headers: every header value\nexcept plain ones such as `Content-Type` is always masked.",
+        "description": "Everything that happened on a call, step by step: the turns the agent and the customer spoke, the flows it\nentered and the blocks it chose, the variables it stored, the knowledge it retrieved, the actions the flow ran,\nand events on the line such as transfers. To read only what was said, get the call's conversation\n(`GET /v1/calls/{id}/conversation`).\n\nEach entry sets the one object its `type` names. A call in progress has a partial transcript.\n\nActions include recorded details for API requests, code, transfers, texts, emails, and more. Request details\nmay contain template placeholders. Credentials Phonely recognizes are replaced with `***`: by their name (such\nas `api_key` or `password`) or their format (such as a Stripe or OpenAI key). This is best effort: a secret under\na name and in a format that don't say so can show, so keep credentials in a block's headers: every header value\nexcept plain ones such as `Content-Type` is always masked.",
         "operationId": "get_call_transcript",
         "parameters": [
           {
@@ -11545,12 +11772,7 @@
   },
   "servers": [
     {
-      "description": "US",
       "url": "https://api.us.phonely.ai"
-    },
-    {
-      "description": "AU",
-      "url": "https://api.au.phonely.ai"
     }
   ]
 }
