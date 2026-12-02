@@ -1,30 +1,47 @@
 ---
 title: "Usage and Cost"
-description: "Review and export organization usage across agents, channels, and time ranges."
+description: "Review usage by agent and channel, understand estimated costs, and compare a billing cycle with your invoice."
 sources:
   - "features/settings/modules/usage-and-cost/**"
-last-verified: "2026-10-19"
+  - "phonely-db-svc/tests/unit/services/test_billing_usage_service.py"
+  - "phonely-db-svc/app/utils/billing_channels.py"
+last-verified: "2026-12-02"
 ---
 
-Open **Settings > Usage & Cost** to analyze usage for the current organization.
+Open **Settings > Usage & Cost** for the organization you want to review.
 
-## Review usage
+## Review usage by agent or channel
 
-Switch between **Usage** and **Cost** when cost estimates are available. The **Usage** view groups activity into channels such as AI minutes and transfer minutes. The **Cost** view groups charges into **AI Minutes** and a single **Telephony Cost** that combines transfer minutes, inbound and outbound telephony minutes, and phone-number charges; its details break out each billable metric's rate, quantity, and subtotal.
+1. Choose the current or previous billing cycle, a preset range, or a custom date range. Choose a billing cycle when comparing usage with an invoice.
+2. Include all agents in the organization or select specific agents. Filter by usage type to focus on one activity, such as AI minutes or transfers.
+3. Group the results by day, week, or month. Use **Usage** to see quantities and switch to **Cost** when estimates are available.
 
-Use the controls above the chart to:
+## Understand the cost breakdown
 
-- include all agents or select specific agents;
-- filter the usage types shown;
-- group results by day, week, or month; and
-- choose the current or previous billing cycle, a preset range, or a custom date range.
+A single inbound call can contribute to several metrics. Time the caller spends talking to the agent counts toward **AI Minutes**. If the agent transfers the call, the connected transfer can generate **Transfer Minutes**. The phone line carrying the call can also incur a charge when Phonely provides the connection.
 
-Rates, included quantities, and cost estimates appear only when the organization's billing data provides them. Treat displayed cost as an estimate unless your billing agreement states otherwise.
+In the **Cost** view, **Telephony Cost** groups transfer minutes, applicable inbound and outbound line charges, and phone-number charges. Open its details to see the rate, quantity, and subtotal for each available metric. Line usage is measured in minutes. Phone numbers are charged by billing period.
 
-During the current billing cycle, a usage card's info popover shows a forecast for the cycle's end, projected from this cycle's daily average. The forecast is an estimate and appears only inside the popover, not outside the current cycle.
+### Self-serve plans
+
+Eligible usage draws on the plan’s shared monthly allowance at the rate for each usage type. Select one agent to see its share of usage. All agents on the plan draw from the same allowance. On a paid plan, additional usage is charged at the applicable overage rate once the allowance runs out. If you exhaust the Free allowance, check **Plan & Billing** for upgrade options.
+
+### Enterprise contracts
+
+For a committed-spend contract, use the included and overage rates in **Contract Terms**. When comparing usage with your available balance, include unused committed funds that rolled over from earlier cycles during the contract term, plus any applicable credits. Eligible usage draws down the available balance before overage applies. For a pay-as-you-go contract, use the agreed usage rate.
+
+## Compare estimates with your invoice
+
+**Cost** estimates charges for the selected activity. During the current cycle, the info popover on a usage card also shows a **forecast** when available. It projects a cycle-end total from the daily average so far. Use your issued invoice to confirm the amount billed.
+
+If one agent’s estimated cost looks lower than the invoice total, compare the two using the same scope.
+
+1. Match the date range to the invoice’s service period.
+2. Select all agents and clear usage-type filters. If several organizations share a billing account, check which organizations the invoice covers.
+3. Compare the relevant usage lines and account for any applied allowance, committed funds, or credits. A paid self-serve subscription can also have a separate plan charge.
 
 ## Export the current view
 
-Select **Export** to download the usage represented by the current date range, filters, grouping, and agent selection as CSV.
+Select **Export** to download a CSV for the current view. The export uses your date range, filters, grouping, and agent selection. To receive emails at selected monthly usage thresholds, open **Notifications**.
 
-Use **Plan & Billing** for subscription status and invoices. Use **Notifications** to email recipients when monthly usage reaches selected thresholds.
+For subscription changes, contract balances, and invoice PDFs, see [Plans and Billing](/billing-and-usage/plans-and-billing-history).

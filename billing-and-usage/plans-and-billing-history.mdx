@@ -1,27 +1,44 @@
 ---
 title: "Plans and Billing"
-description: "Review your subscription, included minutes, payment information, and invoices."
+description: "Manage a self-serve subscription, check your enterprise contract balance, and find invoices."
 sources:
-  - "features/settings/modules/billing/plan-and-billing-tab.tsx"
-  - "features/settings/modules/billing/**"
-last-verified: "2026-08-31"
+  - "features/settings/modules/billing/hybrid-plan-and-billing.tsx"
+  - "features/settings/modules/billing/enterprise-plan-and-billing.tsx"
+  - "features/settings/modules/billing/enterprise-commit-balance-sheet.tsx"
+  - "features/settings/modules/billing/billing-view-model.ts"
+  - "components/stripe-price.tsx"
+  - "app/api/get-invoices/route.ts"
+  - "phonely-db-svc/app/utils/self_serve_billing_catalog.py"
+  - "phonely-db-svc/tests/unit/services/test_self_serve_billing_service.py"
+  - "phonely-db-svc/app/schemas/common/billing_contract.py"
+last-verified: "2026-12-02"
 ---
 
-Open **Settings > Plan & Billing** to review the subscription and billing records for the current organization.
+Open **Settings > Plan & Billing** for the organization you want to review.
 
-## Current plan
+## Self-serve plans
 
-The current-plan section shows your plan and subscription status, the minutes used in the current billing cycle, the remaining included minutes, and the renewal date when available.
+On Free, Starter, Professional, and Business, **Current Plan** shows the plan and billing cycle. When usage data is available, the progress bar shows the percentage of your usage allowance spent this cycle. Each eligible usage type draws on that allowance at its plan rate. The allowance refreshes monthly, including on an annual subscription. Unused monthly allowance expires at the end of its cycle.
 
-Users with billing access can select:
+The organization owner can select **Manage Plan** to review plans and make changes, or **Update Payment Info** to update the payment method once a billing profile is connected.
 
-- **Update Payment Info** to open the billing portal for the current subscription.
-- **Manage Plan** to review the plans available to the organization.
+| Change | When it takes effect |
+| --- | --- |
+| Upgrade to a higher tier on the same billing interval | During a paid subscription, the upgrade takes effect once any required payment succeeds. |
+| Downgrade to a lower tier, or switch from annual to monthly billing | At the end of the current paid subscription period. |
+| Move from a Starter or Professional trial to Business | The trial ends and payment is due immediately. |
 
-The actions shown depend on your role and the organization's billing state.
+Starter and Professional offer a 14-day trial to eligible accounts. On a paid plan, usage above the allowance can trigger a charge before your next subscription renewal if it reaches your billing threshold. If that payment fails, the owner can update the payment method and select **Retry Payment** when it appears.
 
-## Billing history
+## Enterprise contracts
 
-Billing history lists recent invoices with their date, status, amount, and hosted invoice. Draft and voided invoices are not shown. You can open an individual invoice or export the available invoice usage reports as CSV.
+Under **Current Plan**, check your contract status and billing cycle. Organization owners and admins can review **Contract Terms** to see how calls are billed. If your organization signed a separate proof-of-concept agreement, use its agreed rates and dates. Contact your Phonely account team to change contract terms.
 
-Use [Usage and Cost](/billing-and-usage/manage-agents-and-usage) for current usage trends and a detailed breakdown by agent or usage type.
+- **Committed spend.** Check the commitment amount, included minutes, included rate, and overage rate. Unused committed funds roll over from one billing cycle to the next during the contract term, subject to the expiration terms of your agreement. For example, if you use $800 of a $1,000 commitment this cycle, the remaining $200 carries forward alongside the next cycle’s commitment under those rollover terms. When **View breakdown** appears, open it to see how much comes from the current cycle, rollover, and any credits. The overage rate applies once eligible balances are used up.
+- **Pay as you go.** Check **Usage rate** for the per-minute price and **This cycle so far** for charges accrued in the current billing cycle.
+
+## Billing history and invoices
+
+Organization owners and admins can use **Billing History** to find a recent invoice by date, billing period, status, or amount. Open the hosted invoice or download its PDF when the corresponding link is available. The list excludes draft and voided invoices.
+
+To investigate which agents or channels contributed to usage, or to export the filtered data as a CSV, open [Usage and Cost](/billing-and-usage/manage-agents-and-usage).
