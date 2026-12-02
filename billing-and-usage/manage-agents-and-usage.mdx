@@ -10,11 +10,33 @@ sources:
 last-verified: "2026-12-02"
 ---
 
-Open **Settings > Usage & Cost** to see which agents generated usage and how that activity was priced. To explain a charge, start with the quantity for each service, apply its rate, then check how much your allowance or contract already covered.
+Open **Settings > Usage & Cost** to trace a charge from one agent’s activity to your invoice.
 
-## How a call becomes billable usage
+## Why did one transferred call add $0.78 to my bill?
 
-Consider an inbound call that starts with an AI agent and transfers to a person. The AI conversation, the transfer connection, and the phone line can each have a rate. Use the quantities for each item in your breakdown. Adding all three minute counts together would count overlapping services as extra conversation time.
+Suppose an inbound call uses 4 billable AI minutes and then transfers to a person. You’ve already used $19.60 of a $20 enterprise commitment for AI minutes, leaving **$0.40**. The example rates below apply to this call. The transfer and the phone line are billed separately.
+
+| Activity | Calculation | Added by the call |
+| --- | --- | ---: |
+| 4 AI minutes | $0.40 ÷ $0.20/min covers the first 2 minutes. The other 2 cost $0.30/min. | $0.60 |
+| 2 transfer minutes | 2 × $0.05/min | $0.10 |
+| 4 inbound line minutes | 4 × $0.02/min | $0.08 |
+
+**Added by this call · $0.78**
+
+$0.60 in AI overage + $0.10 for the transfer + $0.08 for the line. All 4 AI minutes appear in usage, including the 2 covered by the commitment.
+
+### What appears on the invoice for the whole period?
+
+Suppose the invoice bills the $20 commitment and one $2 phone number for this period. All other calls were fully covered and there are no other charges.
+
+**Invoice subtotal for the period · $22.78**
+
+$20 commitment + $2 number charge + $0.78 in additional usage. The number is billed once for the period. Another call on it would add only that call’s applicable usage charges.
+
+## What the usage items measure
+
+A single call can use the AI agent and a phone line at the same time. Use the quantity for each service when calculating its charge. Adding all of the minute counts together would overstate the time the caller spent on the phone.
 
 | Item | What to count | Where to look in Cost |
 | --- | --- | --- |
@@ -23,30 +45,21 @@ Consider an inbound call that starts with an AI agent and transfers to a person.
 | Telephony minutes | Billable inbound or outbound minutes for the phone line carrying the call. Check the rate for the connection you used. A customer-provided line can have a different rate from a Phonely-provided line. | **Telephony Cost**, under the inbound or outbound line item |
 | Phone numbers | Numbers billed for the period, including toll-free and non-toll-free numbers where applicable. Count numbers once at their period rate. | **Telephony Cost**, under the applicable number item |
 
-### How self-serve plans count minutes
+## How calls are rounded
 
-Every self-serve plan rounds each call up to a whole minute before adding calls together. Two AI calls lasting 20 seconds each use **1 + 1 = 2 billable minutes**. Multiply those two minutes by the applicable rate to work out how much allowance they use or how much overage they generate.
+### Self-serve plans
 
-### Follow one transferred call onto an invoice
+Each call rounds up to a whole minute before calls are added together. Two 20-second AI calls use **1 + 1 = 2 billable minutes**. Multiply those two minutes by the applicable rate.
 
-Suppose an enterprise customer has used $19.60 of a $20 commitment that covers AI minutes. That leaves **$0.40** for this call. Its included AI rate is $0.20/min and its overage rate is $0.30/min. Transfers and line usage are metered separately. The quantities and rates below are illustrative. Use the billable quantities for your own call and connection.
+### Enterprise contracts
 
-| Metered activity from this call | Calculation | Additional charge |
-| --- | --- | ---: |
-| 4 inbound AI minutes | $0.40 covers 2 minutes at $0.20. The remaining 2 minutes cost 2 × $0.30. | $0.60 |
-| 2 transfer minutes | 2 × $0.05/min | $0.10 |
-| 4 inbound line minutes | 4 × $0.02/min | $0.08 |
-| **Total added by this call** | **$0.60 AI overage + $0.18 telephony** | **$0.78** |
-
-The usage view records all **4 AI minutes**. On the invoice, two of them used $0.40 of commitment already purchased. The call adds **$0.78** beyond that commitment. If this period’s invoice bills a **$20 commitment**, **one $2 phone number**, and **only the extra usage calculated above**, its subtotal is **$20 + $2 + $0.78 = $22.78**. The number charge belongs to the billing period. A second call on that number would add only its applicable usage charges.
+Use the rounding rule in your signed agreement. If it specifies whole-minute rounding, two 20-second calls use **2 billable minutes**. If it specifies per-second billing, the same calls total **40 seconds**, or **⅔ of a billable minute**. Apply your contract rate to that quantity.
 
 ## How your billing balance affects the result
 
 **Self-serve plans.** Eligible activity uses the billing account’s shared monthly allowance at each item’s included rate. Once the allowance runs out, additional eligible usage on a paid plan uses the applicable overage rate. On Free, exhausting the allowance can require an upgrade to continue using the service before the next refresh.
 
-**Enterprise contracts.** Use the rounding rule in your signed agreement. If it specifies whole-minute rounding, two 20-second calls use **2 billable minutes**. If it specifies per-second billing, the same calls total **40 seconds**, or **⅔ of a billable minute**. Multiply the resulting quantity by your contract rate.
-
-For a commitment, include applicable credits, unexpired funds rolled forward during the contract term, and the current cycle’s commitment. Use the contract’s overage rate for eligible minutes beyond those balances. A pay-as-you-go contract uses the agreed usage rate from the first billable minute. For a two-cycle rollover calculation, see [Plans and Billing](/billing-and-usage/plans-and-billing-history#committed-spend-and-rollover).
+**Enterprise contracts.** For a commitment, include applicable credits, unexpired rollover, and the current cycle’s commitment. Use the overage rate for eligible minutes beyond those balances. A pay-as-you-go contract uses the agreed usage rate from the first billable minute. For a two-cycle calculation, see [Committed spend and rollover](/billing-and-usage/plans-and-billing-history#committed-spend-and-rollover).
 
 **Two organizations sharing one allowance.** Suppose two organizations share a $50 allowance. Organization A uses $30 of eligible activity, then B uses $20. The balance for both is now **$50 − $30 − $20 = $0**. A later paid-plan call in A can incur overage even though A has used only $30 of the original allowance. Selecting all agents in A shows A’s activity. Include B when reconciling an invoice for their shared billing account.
 

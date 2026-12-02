@@ -23,12 +23,14 @@ Open **Settings > Plan & Billing** to check the dates and balances for your orga
 
 Your subscription sets the price and payment schedule for your plan. Your **usage allowance** is a dollar balance that eligible activity can use each month. The allowance refreshes monthly even when you pay for the subscription annually. Unused standard monthly allowance expires at the end of that usage cycle.
 
-| Plan | Standard monthly usage allowance | What happens when it runs out |
-| --- | ---: | --- |
-| Free | $25 | Upgrade to continue using the service, or wait for the next monthly allowance. |
-| Starter | $50 | Additional eligible usage is billed at the plan’s overage rate for each item. |
-| Professional | $150 | Additional eligible usage is billed at the plan’s overage rate for each item. |
-| Business | $400 | Additional eligible usage is billed at the plan’s overage rate for each item. |
+| Plan | Monthly usage allowance |
+| --- | ---: |
+| Free | $25 |
+| Starter | $50 |
+| Professional | $150 |
+| Business | $400 |
+
+On Free, you can upgrade or wait for the next monthly allowance when the balance runs out. On a paid plan, additional eligible usage is billed at the overage rate for each item.
 
 ### How usage draws down the allowance
 
@@ -48,18 +50,27 @@ For example, suppose you have **$2 left** and your next 15 billable AI minutes a
 
 The organization owner can use **Manage Plan** to review available plans. Check both the tier and the payment interval when deciding when a change will take effect.
 
-| Change | Effective date and effect on usage |
-| --- | --- |
-| Start an eligible Starter or Professional trial | The standard trial lasts 14 days. Switching between those tiers during the trial preserves the original end date and the value of usage already consumed. |
-| Move from a trial to Business | The trial ends immediately. Once payment succeeds, the full paid Business allowance starts. |
-| Upgrade a paid tier on the same interval | The change takes effect once any required payment succeeds. The unused balance carries into the rest of this cycle, plus a prorated increase. |
-| Switch from monthly to annual on the same tier | The payment interval changes immediately once any required payment succeeds. The usage allowance still refreshes monthly. |
-| Downgrade a paid tier or move from annual to monthly | The change takes effect at the end of the current paid subscription period. Annual to monthly follows this timing even if you also select a higher tier. |
-| Cancel a paid subscription | Cancellation is scheduled for the end of the paid period. You retain the paid plan until then and move to Free when the subscription ends. |
+| Change | When it takes effect | What happens to your allowance |
+| --- | --- | --- |
+| Start a Starter or Professional trial | At the start of the 14-day trial, if eligible | You can use the trial allowance during those 14 days. |
+| Switch between Starter and Professional during a trial | Immediately | Usage already consumed counts toward the new tier’s allowance. The original trial end date stays the same. |
+| Move from a trial to Business | The trial ends immediately | The full Business allowance starts once payment succeeds. |
+| Upgrade a paid tier on the same payment interval | Once any required payment succeeds | You keep your remaining balance and get a prorated increase for the rest of this usage cycle. |
+| Switch from monthly to annual on the same tier | Once any required payment succeeds | The allowance continues to refresh monthly. |
+| Downgrade a paid tier or switch from annual to monthly | End of the current paid period | Your current terms continue until then. This timing also applies when switching from annual to monthly and selecting a higher tier. |
+| Cancel a paid subscription | End of the current paid period | Your paid plan continues until then. The Free allowance applies when the subscription ends. |
 
-**Upgrading halfway through a usage cycle.** You move from Starter ($50 monthly allowance) to Professional ($150). You have $20 left and exactly half the usage cycle remains. The extra allowance for this cycle is ($150 − $50) × ½ = **$50**. You now have **$20 + $50 = $70** to use until the next monthly refresh, when the regular $150 allowance starts. The $70 is spending capacity. Check the plan-change invoice for the subscription payment due.
+For example, if you request a switch from annual to monthly billing on July 10 and your annual period ends on October 1, the switch takes effect on **October 1**. Your usage allowance still refreshes monthly in the meantime.
 
-If your annual paid period ends on October 1 and you request a switch to monthly billing on July 10, the switch takes effect on **October 1**. You continue receiving monthly usage allowances in the meantime.
+### If I upgrade halfway through the month, how much can I use?
+
+Suppose you upgrade from Starter ($50 a month in usage allowance) to Professional ($150). You have $20 left and exactly half your usage cycle remains.
+
+1. The increase for a full month is $150 − $50 = $100.
+2. Half the cycle remains, so you get $100 × ½ = $50 in extra allowance.
+3. Add your $20 remaining balance. **You have $70 to use for the rest of this cycle.**
+
+At the next monthly refresh, the regular $150 allowance starts. The plan-change invoice shows any subscription payment due for the upgrade.
 
 ## Enterprise contracts
 
@@ -67,20 +78,24 @@ Your signed agreement specifies how call duration converts to billable minutes, 
 
 ### Committed spend and rollover
 
-A commitment buys a balance for eligible usage. The **included rate** tells you how much of that balance a minute consumes. **Unused committed funds roll forward from cycle to cycle during the contract term**, subject to the expiry specified in your agreement. If your agreement specifies a single-cycle expiry, that portion expires at cycle end. Open **View breakdown** when available to see credits, rolled-over funds, and the current cycle’s commitment.
+Unused committed funds roll forward from cycle to cycle during the contract term, subject to the expiry in your signed agreement. If a portion has a single-cycle expiry, it expires at that cycle’s end.
 
-Eligible calls use applicable credits first, then the oldest available commitment, then the current commitment. The **overage rate** applies to eligible minutes left after those balances run out. Separately priced items follow their own contract terms.
+Suppose your agreement allows rollover and you use **$800 of a $1,000 commitment** in cycle 1. The remaining **$200** carries forward. When the next $1,000 commitment starts, **you have $1,200 available** for eligible usage.
 
-**Two cycles on one contract.** Assume a $1,000 commitment each cycle, eligible AI minutes at $0.20/min, and overage at $0.30/min. Your agreement allows rollover through both cycles.
+### When does rollover run out and overage start?
 
-| Step | Calculation | Result |
-| --- | --- | --- |
-| Cycle 1 closes | $1,000 commitment − $800 of eligible usage | **$200 rolls forward**. |
-| Cycle 2 opens | $50 eligible credit + $200 rollover + $1,000 new commitment | **$1,250 available** for eligible calls. |
-| You use 6,500 minutes in cycle 2 | The credit covers 250 minutes, rollover covers 1,000, and the new commitment covers 5,000. | **6,250 minutes covered**. |
-| The remaining minutes are billed | (6,500 − 6,250) × $0.30 | **$75 overage**. |
+Continue the same example. You now receive a $50 credit that also covers AI minutes. Your available balance is **$1,250**. Assume an included rate of $0.20/min and an overage rate of $0.30/min. For 6,500 eligible minutes, apply the balances in this order:
 
-For an invoice covering the new $1,000 commitment and that $75 overage alone, the subtotal is **$1,075**. The $200 on the opening balance was purchased in the earlier cycle. It contributes spending capacity in cycle 2 without a second purchase. Add any separately contracted charges, such as support, when comparing the example with your own invoice.
+| Balance or charge | Calculation | Minutes |
+| --- | --- | ---: |
+| Eligible credit | $50 ÷ $0.20/min | 250 covered |
+| Oldest commitment (rollover) | $200 ÷ $0.20/min | 1,000 covered |
+| Current commitment | $1,000 ÷ $0.20/min | 5,000 covered |
+| Overage | 6,500 − 6,250 covered = 250 minutes at $0.30/min | 250 billed at overage |
+
+**Cycle 2 invoice subtotal: $1,075.** The new commitment is $1,000 and the 250 overage minutes add $75. You already paid for the $200 rollover in cycle 1. This example assumes no separately contracted charges, such as support.
+
+Open **View breakdown** in Contract Terms, when available, to check your own credits, rolled-over funds, and current commitment.
 
 ### Pay as you go and proof-of-concept agreements
 
