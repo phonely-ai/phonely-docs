@@ -1,47 +1,66 @@
 ---
 title: "Usage and Cost"
-description: "Review usage by agent and channel, understand estimated costs, and compare a billing cycle with your invoice."
+description: "Follow a call from billable minutes to invoice charges, then reconcile usage across agents and organizations."
 sources:
   - "features/settings/modules/usage-and-cost/**"
-  - "phonely-db-svc/tests/unit/services/test_billing_usage_service.py"
+  - "features/settings/modules/billing/enterprise-commit-balance-sheet.tsx"
   - "phonely-db-svc/app/utils/billing_channels.py"
+  - "phonely-db-svc/app/schemas/common/billing_account.py"
+  - "phonely-db-svc/tests/unit/services/test_billing_usage_service.py"
 last-verified: "2026-12-02"
 ---
 
-Open **Settings > Usage & Cost** for the organization you want to review.
+Open **Settings > Usage & Cost** to see which agents generated usage and how that activity was priced. To explain a charge, start with the quantity for each service, apply its rate, then check how much your allowance or contract already covered.
 
-## Review usage by agent or channel
+## How a call becomes billable usage
 
-1. Choose the current or previous billing cycle, a preset range, or a custom date range. Choose a billing cycle when comparing usage with an invoice.
-2. Include all agents in the organization or select specific agents. Filter by usage type to focus on one activity, such as AI minutes or transfers.
-3. Group the results by day, week, or month. Use **Usage** to see quantities and switch to **Cost** when estimates are available.
+Consider an inbound call that starts with an AI agent and transfers to a person. The AI conversation, the transfer connection, and the phone line can each have a rate. Use the quantities for each item in your breakdown. Adding all three minute counts together would count overlapping services as extra conversation time.
 
-## Understand the cost breakdown
+| Item | What to count | Where to look in Cost |
+| --- | --- | --- |
+| AI minutes | Billable inbound or outbound minutes with the AI agent. | **AI Minutes** |
+| Transfer minutes | Billable time connected through Phonely during a warm or cold transfer. | **Telephony Cost**, under the applicable transfer item |
+| Telephony minutes | Billable inbound or outbound minutes for the phone line carrying the call. Check the rate for the connection you used. A customer-provided line can have a different rate from a Phonely-provided line. | **Telephony Cost**, under the inbound or outbound line item |
+| Phone numbers | Numbers billed for the period, including toll-free and non-toll-free numbers where applicable. Count numbers once at their period rate. | **Telephony Cost**, under the applicable number item |
 
-A single inbound call can contribute to several metrics. Time the caller spends talking to the agent counts toward **AI Minutes**. If the agent transfers the call, the connected transfer can generate **Transfer Minutes**. The phone line carrying the call can also incur a charge when Phonely provides the connection.
+### Why call duration and billed minutes can differ
 
-In the **Cost** view, **Telephony Cost** groups transfer minutes, applicable inbound and outbound line charges, and phone-number charges. Open its details to see the rate, quantity, and subtotal for each available metric. Line usage is measured in minutes. Phone numbers are charged by billing period.
+The billing account determines how call duration converts to billable minutes. With whole-minute rounding, each call rounds up separately. Two AI calls lasting 20 seconds each therefore use **1 + 1 = 2 billable minutes**. With per-second billing, those same calls total **40 seconds**, or **⅔ of a minute**. Apply the rule for your account before multiplying by the rate.
 
-### Self-serve plans
+### Follow one transferred call onto an invoice
 
-Eligible usage draws on the plan’s shared monthly allowance at the rate for each usage type. Select one agent to see its share of usage. All agents on the plan draw from the same allowance. On a paid plan, additional usage is charged at the applicable overage rate once the allowance runs out. If you exhaust the Free allowance, check **Plan & Billing** for upgrade options.
+Suppose an enterprise customer has used $19.60 of a $20 commitment that covers AI minutes. That leaves **$0.40** for this call. Its included AI rate is $0.20/min and its overage rate is $0.30/min. Transfers and line usage are metered separately. The quantities and rates below are illustrative. Use the billable quantities for your own call and connection.
 
-### Enterprise contracts
+| Metered activity from this call | Calculation | Additional charge |
+| --- | --- | ---: |
+| 4 inbound AI minutes | $0.40 covers 2 minutes at $0.20. The remaining 2 minutes cost 2 × $0.30. | $0.60 |
+| 2 transfer minutes | 2 × $0.05/min | $0.10 |
+| 4 inbound line minutes | 4 × $0.02/min | $0.08 |
+| **Total added by this call** | **$0.60 AI overage + $0.18 telephony** | **$0.78** |
 
-For a committed-spend contract, use the included and overage rates in **Contract Terms**. When comparing usage with your available balance, include unused committed funds that rolled over from earlier cycles during the contract term, plus any applicable credits. Eligible usage draws down the available balance before overage applies. For a pay-as-you-go contract, use the agreed usage rate.
+The usage view records all **4 AI minutes**. On the invoice, two of them used $0.40 of commitment already purchased. The call adds **$0.78** beyond that commitment. If this period’s invoice bills a **$20 commitment**, **one $2 phone number**, and **only the extra usage calculated above**, its subtotal is **$20 + $2 + $0.78 = $22.78**. The number charge belongs to the billing period. A second call on that number would add only its applicable usage charges.
 
-## Compare estimates with your invoice
+## How your billing balance affects the result
 
-**Cost** estimates charges for the selected activity. During the current cycle, the info popover on a usage card also shows a **forecast** when available. It projects a cycle-end total from the daily average so far. Use your issued invoice to confirm the amount billed.
+**Self-serve plans.** Eligible activity uses the billing account’s shared monthly allowance at each item’s included rate. Once the allowance runs out, additional eligible usage on a paid plan uses the applicable overage rate. On Free, exhausting the allowance can require an upgrade to continue using the service before the next refresh.
 
-If one agent’s estimated cost looks lower than the invoice total, compare the two using the same scope.
+**Enterprise contracts.** For a commitment, include applicable credits, unexpired funds rolled forward during the contract term, and the current cycle’s commitment. Use the contract’s overage rate for eligible minutes beyond those balances. A pay-as-you-go contract uses the agreed usage rate from the first billable minute. For a two-cycle rollover calculation, see [Plans and Billing](/billing-and-usage/plans-and-billing-history#committed-spend-and-rollover).
 
-1. Match the date range to the invoice’s service period.
-2. Select all agents and clear usage-type filters. If several organizations share a billing account, check which organizations the invoice covers.
-3. Compare the relevant usage lines and account for any applied allowance, committed funds, or credits. A paid self-serve subscription can also have a separate plan charge.
+**Two organizations sharing one allowance.** Suppose two organizations share a $50 allowance. Organization A uses $30 of eligible activity, then B uses $20. The balance for both is now **$50 − $30 − $20 = $0**. A later paid-plan call in A can incur overage even though A has used only $30 of the original allowance. Selecting all agents in A shows A’s activity. Include B when reconciling an invoice for their shared billing account.
 
-## Export the current view
+## Read the chart and reconcile an invoice
 
-Select **Export** to download a CSV for the current view. The export uses your date range, filters, grouping, and agent selection. To receive emails at selected monthly usage thresholds, open **Notifications**.
+| Figure | What it tells you |
+| --- | --- |
+| **Usage** | Quantities for the selected organization, dates, agents, and usage types. Group by day, week, or month to see when activity occurred. |
+| **Cost** | Estimated cost for the selected activity, when pricing data is available. Open the details to check each available rate, quantity, and subtotal. A missing estimate means the price is unavailable in this view. |
+| **Forecast** | During the current cycle, a card’s info popover projects the cycle-end result from the daily pace so far. |
+| **Invoice** | Charges issued for the invoice’s service period. These can include subscription or contract charges, metered items, and applicable adjustments. |
 
-For subscription changes, contract balances, and invoice PDFs, see [Plans and Billing](/billing-and-usage/plans-and-billing-history).
+To reconcile your own bill:
+
+1. Open **Settings > Plan & Billing > Billing History** and read the invoice’s service dates. A renewal date or the calendar month can cover a different window.
+2. In **Usage & Cost**, select the matching current or previous billing cycle, or enter those dates as a custom range. Start with all agents and clear usage-type filters. Check whether the invoice includes other organizations on the same billing account.
+3. Match each invoice item to its unit and rate. Compare AI minutes, transfer minutes, line minutes, and number counts separately. If your plan or contract changed during the period, use the rate in effect when the activity occurred.
+4. Separate the portion covered by the allowance or commitment from the portion billed as overage. Add separately priced usage and any subscription, commitment, number, or support charges shown for that period. Compare the resulting subtotal with the corresponding invoice subtotal.
+5. To investigate a difference, narrow the view to an agent or usage type and select **Export**. The CSV follows the current dates, filters, grouping, and agent selection. Use the invoice PDF from **Billing History** for the issued bill.

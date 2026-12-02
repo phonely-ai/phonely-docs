@@ -1,6 +1,6 @@
 ---
 title: "Plans and Billing"
-description: "Manage a self-serve subscription, check your enterprise contract balance, and find invoices."
+description: "Work out how much usage your plan or contract covers, when a change takes effect, and what to expect on your invoice."
 sources:
   - "features/settings/modules/billing/hybrid-plan-and-billing.tsx"
   - "features/settings/modules/billing/enterprise-plan-and-billing.tsx"
@@ -9,36 +9,85 @@ sources:
   - "components/stripe-price.tsx"
   - "app/api/get-invoices/route.ts"
   - "phonely-db-svc/app/utils/self_serve_billing_catalog.py"
+  - "phonely-db-svc/app/utils/self_serve_billing_balance.py"
   - "phonely-db-svc/tests/unit/services/test_self_serve_billing_service.py"
-  - "phonely-db-svc/app/schemas/common/billing_contract.py"
+  - "phonely-db-svc/tests/unit/services/test_metronome_billing_webhook_service.py"
+  - "phonely-db-svc/tests/unit/services/test_billing_service.py"
+  - "phonely-db-svc/tests/unit/services/test_billing_poc_service.py"
 last-verified: "2026-12-02"
 ---
 
-Open **Settings > Plan & Billing** for the organization you want to review.
+Open **Settings > Plan & Billing** to check the dates and balances for your organization. Use **Current Plan** to see where you are in the cycle and **Billing History** to check what has been invoiced.
 
 ## Self-serve plans
 
-On Free, Starter, Professional, and Business, **Current Plan** shows the plan and billing cycle. When usage data is available, the progress bar shows the percentage of your usage allowance spent this cycle. Each eligible usage type draws on that allowance at its plan rate. The allowance refreshes monthly, including on an annual subscription. Unused monthly allowance expires at the end of its cycle.
+Your subscription sets the price and payment schedule for your plan. Your **usage allowance** is a dollar balance that eligible activity can use each month. The allowance refreshes monthly even when you pay for the subscription annually. Unused standard monthly allowance expires at the end of that usage cycle.
 
-The organization owner can select **Manage Plan** to review plans and make changes, or **Update Payment Info** to update the payment method once a billing profile is connected.
+| Plan | Standard monthly usage allowance | What happens when it runs out |
+| --- | ---: | --- |
+| Free | $25 | Upgrade to continue using the service, or wait for the next monthly allowance. |
+| Starter | $50 | Additional eligible usage is billed at the plan’s overage rate for each item. |
+| Professional | $150 | Additional eligible usage is billed at the plan’s overage rate for each item. |
+| Business | $400 | Additional eligible usage is billed at the plan’s overage rate for each item. |
 
-| Change | When it takes effect |
+### How usage draws down the allowance
+
+Multiply each eligible quantity by its **included rate** to find how much allowance it uses. Once the balance runs out, multiply the uncovered quantity by the applicable **overage rate**. Agents on the same billing account share the balance. A minute count in a plan description tells you how much of one kind of usage the allowance can cover. A mix of activities with different rates can use it at a different pace.
+
+For example, suppose you have **$2 left** and your next 15 billable AI minutes are the only activity. Assume an included rate of $0.20/min and an overage rate of $0.30/min. These are example rates.
+
+1. The remaining $2 covers **10 minutes** at $0.20/min.
+2. The other **5 minutes** cost 5 × $0.30 = **$1.50 in overage**.
+3. Your usage shows **15 minutes**, your allowance balance is **$0**, and this activity adds **$1.50** to charges beyond your plan fee.
+
+**Current Plan** shows the percentage of the cycle’s allowance used when the data is available. Reaching 100% uses up the included balance. A usage notification tells recipients about activity. A **billing threshold** determines when accumulated paid usage can trigger collection, so you can receive a usage invoice before your next subscription renewal.
+
+### Trials, plan changes, and cancellation
+
+The organization owner can use **Manage Plan** to review available plans. Check both the tier and the payment interval when deciding when a change will take effect.
+
+| Change | Effective date and effect on usage |
 | --- | --- |
-| Upgrade to a higher tier on the same billing interval | During a paid subscription, the upgrade takes effect once any required payment succeeds. |
-| Downgrade to a lower tier, or switch from annual to monthly billing | At the end of the current paid subscription period. |
-| Move from a Starter or Professional trial to Business | The trial ends and payment is due immediately. |
+| Start an eligible Starter or Professional trial | The standard trial lasts 14 days. Switching between those tiers during the trial preserves the original end date and the value of usage already consumed. |
+| Move from a trial to Business | The trial ends immediately. Once payment succeeds, the full paid Business allowance starts. |
+| Upgrade a paid tier on the same interval | The change takes effect once any required payment succeeds. The unused balance carries into the rest of this cycle, plus a prorated increase. |
+| Switch from monthly to annual on the same tier | The payment interval changes immediately once any required payment succeeds. The usage allowance still refreshes monthly. |
+| Downgrade a paid tier or move from annual to monthly | The change takes effect at the end of the current paid subscription period. Annual to monthly follows this timing even if you also select a higher tier. |
+| Cancel a paid subscription | Cancellation is scheduled for the end of the paid period. You retain the paid plan until then and move to Free when the subscription ends. |
 
-Starter and Professional offer a 14-day trial to eligible accounts. On a paid plan, usage above the allowance can trigger a charge before your next subscription renewal if it reaches your billing threshold. If that payment fails, the owner can update the payment method and select **Retry Payment** when it appears.
+**Upgrading halfway through a usage cycle.** You move from Starter ($50 monthly allowance) to Professional ($150). You have $20 left and exactly half the usage cycle remains. The extra allowance for this cycle is ($150 − $50) × ½ = **$50**. You now have **$20 + $50 = $70** to use until the next monthly refresh, when the regular $150 allowance starts. The $70 is spending capacity. Check the plan-change invoice for the subscription payment due.
+
+If your annual paid period ends on October 1 and you request a switch to monthly billing on July 10, the switch takes effect on **October 1**. You continue receiving monthly usage allowances in the meantime.
 
 ## Enterprise contracts
 
-Under **Current Plan**, check your contract status and billing cycle. Organization owners and admins can review **Contract Terms** to see how calls are billed. If your organization signed a separate proof-of-concept agreement, use its agreed rates and dates. Contact your Phonely account team to change contract terms.
+Under **Contract Terms**, check whether your agreement includes committed spend or bills usage as you go. The contract term is the period your agreement is in force. A billing cycle is one period within that term. Use the cycle dates shown in **Current Plan** to match activity to your invoice.
 
-- **Committed spend.** Check the commitment amount, included minutes, included rate, and overage rate. Unused committed funds roll over from one billing cycle to the next during the contract term, subject to the expiration terms of your agreement. For example, if you use $800 of a $1,000 commitment this cycle, the remaining $200 carries forward alongside the next cycle’s commitment under those rollover terms. When **View breakdown** appears, open it to see how much comes from the current cycle, rollover, and any credits. The overage rate applies once eligible balances are used up.
-- **Pay as you go.** Check **Usage rate** for the per-minute price and **This cycle so far** for charges accrued in the current billing cycle.
+### Committed spend and rollover
 
-## Billing history and invoices
+A commitment buys a balance for eligible usage. The **included rate** tells you how much of that balance a minute consumes. **Unused committed funds roll forward from cycle to cycle during the contract term**, subject to the expiry specified in your agreement. If your agreement specifies a single-cycle expiry, that portion expires at cycle end. Open **View breakdown** when available to see credits, rolled-over funds, and the current cycle’s commitment.
 
-Organization owners and admins can use **Billing History** to find a recent invoice by date, billing period, status, or amount. Open the hosted invoice or download its PDF when the corresponding link is available. The list excludes draft and voided invoices.
+Eligible calls use applicable credits first, then the oldest available commitment, then the current commitment. The **overage rate** applies to eligible minutes left after those balances run out. Separately priced items follow their own contract terms.
 
-To investigate which agents or channels contributed to usage, or to export the filtered data as a CSV, open [Usage and Cost](/billing-and-usage/manage-agents-and-usage).
+**Two cycles on one contract.** Assume a $1,000 commitment each cycle, eligible AI minutes at $0.20/min, and overage at $0.30/min. Your agreement allows rollover through both cycles.
+
+| Step | Calculation | Result |
+| --- | --- | --- |
+| Cycle 1 closes | $1,000 commitment − $800 of eligible usage | **$200 rolls forward**. |
+| Cycle 2 opens | $50 eligible credit + $200 rollover + $1,000 new commitment | **$1,250 available** for eligible calls. |
+| You use 6,500 minutes in cycle 2 | The credit covers 250 minutes, rollover covers 1,000, and the new commitment covers 5,000. | **6,250 minutes covered**. |
+| The remaining minutes are billed | (6,500 − 6,250) × $0.30 | **$75 overage**. |
+
+For an invoice covering the new $1,000 commitment and that $75 overage alone, the subtotal is **$1,075**. The $200 on the opening balance was purchased in the earlier cycle. It contributes spending capacity in cycle 2 without a second purchase. Add any separately contracted charges, such as support, when comparing the example with your own invoice.
+
+### Pay as you go and proof-of-concept agreements
+
+With **Pay as you go**, multiply billable minutes by the **Usage rate** in Contract Terms. **This cycle so far** shows the accrued usage charge. For a signed proof-of-concept (POC), check the trial service dates, the direction of any included minutes (inbound or outbound), and the rates that apply after the POC ends. Contact your Phonely account team for changes to a signed agreement.
+
+## Invoices and payment issues
+
+Organization owners and admins can open **Billing History** and locate a recent invoice by service period, date, status, or amount. Open the hosted invoice or download its PDF when the link is available. The list excludes draft and voided invoices.
+
+On a self-serve account, the **owner** can select **Update Payment Info** once a billing profile is connected. If a usage-threshold payment fails, check the affected invoice, update the payment method, and select **Retry Payment** if it appears. Check the invoice status and whether any other payments still need attention.
+
+To trace a charge to its underlying minutes or export the filtered activity, see [Usage and Cost](/billing-and-usage/manage-agents-and-usage).
