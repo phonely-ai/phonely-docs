@@ -21,7 +21,7 @@ Open **Settings > Plan & Billing** to check the dates and balances for your orga
 
 ## Self-serve plans
 
-Your subscription sets the price and payment schedule for your plan. Your **usage allowance** is a dollar balance that eligible activity can use each month. The allowance refreshes monthly even when you pay for the subscription annually. Unused standard monthly allowance expires at the end of that usage cycle.
+The organization owner can check **Manage Plan** for the subscription price and payment interval. The amounts below are **monthly usage allowances** in USD. They show how much eligible activity the plan covers each month. The allowance refreshes monthly even when you pay for the subscription annually. Unused standard monthly allowance expires at the end of that usage cycle.
 
 | Plan | Monthly usage allowance |
 | --- | ---: |
@@ -34,17 +34,17 @@ On Free, you can upgrade or wait for the next monthly allowance when the balance
 
 ### How usage draws down the allowance
 
-On every self-serve plan, each call rounds up to the next whole minute if it ends partway through a minute. For example, a 60-second call uses one billable minute and a 61-second call uses two.
+Standard self-serve plans round each call up to a whole minute. For example, a 60-second call uses one billable minute and a 61-second call uses two.
 
 Multiply each eligible quantity by its **included rate** to find how much allowance it uses. Once the balance runs out, multiply the uncovered quantity by the applicable **overage rate**. Agents on the same billing account share the balance. A minute count in a plan description tells you how much of one kind of usage the allowance can cover. A mix of activities with different rates can use it at a different pace.
 
-For example, suppose you have **$2 left** and your next 15 billable AI minutes are the only activity. Assume an included rate of $0.20/min and an overage rate of $0.30/min. These are example rates.
+Suppose a paid plan has **$2 left** and the next 15 billable AI minutes are its only usage. For this example, use $0.20/min while the allowance lasts and $0.30/min for extra usage. For your own calculation, use the rates shown for that item in **Usage & Cost** when available.
 
 1. The remaining $2 covers **10 minutes** at $0.20/min.
 2. The other **5 minutes** cost 5 × $0.30 = **$1.50 in overage**.
 3. Your usage shows **15 minutes**, your allowance balance is **$0**, and this activity adds **$1.50** to charges beyond your plan fee.
 
-**Current Plan** shows the percentage of the cycle’s allowance used when the data is available. Reaching 100% uses up the included balance. A usage notification tells recipients about activity. A **billing threshold** determines when accumulated paid usage can trigger collection, so you can receive a usage invoice before your next subscription renewal.
+**Current Plan** shows the percentage of the cycle’s allowance used when the data is available. Once the balance is exhausted, additional eligible usage on a paid plan starts accruing charges. Collection can happen later, when accumulated charges reach the account’s **billing threshold**, even before subscription renewal.
 
 ### Trials, plan changes, and cancellation
 
@@ -78,13 +78,13 @@ Your signed agreement specifies how call duration converts to billable minutes, 
 
 ### Committed spend and rollover
 
-Unused committed funds roll forward from cycle to cycle during the contract term, subject to the expiry in your signed agreement. If a portion has a single-cycle expiry, it expires at that cycle’s end.
+Unused committed funds with rollover carry forward during the contract term until their agreed expiry. A commitment with single-cycle expiry ends with that cycle. Check **Contract Terms** for the included and overage rates that apply to your calls.
 
-Suppose your agreement allows rollover and you use **$800 of a $1,000 commitment** in cycle 1. The remaining **$200** carries forward. When the next $1,000 commitment starts, **you have $1,200 available** for eligible usage.
+Suppose your agreement provides $1,000 per full cycle, allows rollover, and you use **$800 of the $1,000 commitment** in cycle 1. The remaining **$200** carries forward. When the next $1,000 commitment starts, **you have $1,200 available** for eligible usage.
 
 ### When does rollover run out and overage start?
 
-Continue the same example. You now receive a $50 credit that also covers AI minutes. Your available balance is **$1,250**. Assume an included rate of $0.20/min and an overage rate of $0.30/min. For 6,500 eligible minutes, apply the balances in this order:
+Continue the same example. You now receive a $50 credit that also covers AI minutes. That gives you **$1,250** for eligible AI minutes. In this example the credit is used first, followed by the earlier-expiring rollover and then the new commitment. Assume your contract rates are $0.20/min for covered minutes and $0.30/min for overage. Here is how 6,500 minutes draw down those balances.
 
 | Balance or charge | Calculation | Minutes |
 | --- | --- | ---: |
@@ -93,9 +93,9 @@ Continue the same example. You now receive a $50 credit that also covers AI minu
 | Current commitment | $1,000 ÷ $0.20/min | 5,000 covered |
 | Overage | 6,500 − 6,250 covered = 250 minutes at $0.30/min | 250 billed at overage |
 
-**Cycle 2 invoice subtotal: $1,075.** The new commitment is $1,000 and the 250 overage minutes add $75. You already paid for the $200 rollover in cycle 1. This example assumes no separately contracted charges, such as support.
+**Cycle 2 invoice subtotal · $1,075.** Assume this invoice bills the full $1,000 commitment for cycle 2 plus 250 overage minutes × $0.30 = $75. The $200 rollover was billed in cycle 1. For your invoice, use the actual commitment line for the service period, including any proration for a partial first or last cycle, and add separately priced items such as support if they appear.
 
-Open **View breakdown** in Contract Terms, when available, to check your own credits, rolled-over funds, and current commitment.
+Open **View breakdown** in Contract Terms when available. With multiple balances, look for **Used first** to see which available balance applies next. The order follows each balance’s priority and terms, including expiry. Only balances eligible for the item can cover it.
 
 ### Pay as you go and proof-of-concept agreements
 
