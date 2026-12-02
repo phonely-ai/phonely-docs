@@ -23,9 +23,9 @@ Consider an inbound call that starts with an AI agent and transfers to a person.
 | Telephony minutes | Billable inbound or outbound minutes for the phone line carrying the call. Check the rate for the connection you used. A customer-provided line can have a different rate from a Phonely-provided line. | **Telephony Cost**, under the inbound or outbound line item |
 | Phone numbers | Numbers billed for the period, including toll-free and non-toll-free numbers where applicable. Count numbers once at their period rate. | **Telephony Cost**, under the applicable number item |
 
-### Why call duration and billed minutes can differ
+### How self-serve plans count minutes
 
-The billing account determines how call duration converts to billable minutes. With whole-minute rounding, each call rounds up separately. Two AI calls lasting 20 seconds each therefore use **1 + 1 = 2 billable minutes**. With per-second billing, those same calls total **40 seconds**, or **⅔ of a minute**. Apply the rule for your account before multiplying by the rate.
+Every self-serve plan rounds each call up to a whole minute before adding calls together. Two AI calls lasting 20 seconds each use **1 + 1 = 2 billable minutes**. Multiply those two minutes by the applicable rate to work out how much allowance they use or how much overage they generate.
 
 ### Follow one transferred call onto an invoice
 
@@ -44,7 +44,9 @@ The usage view records all **4 AI minutes**. On the invoice, two of them used $0
 
 **Self-serve plans.** Eligible activity uses the billing account’s shared monthly allowance at each item’s included rate. Once the allowance runs out, additional eligible usage on a paid plan uses the applicable overage rate. On Free, exhausting the allowance can require an upgrade to continue using the service before the next refresh.
 
-**Enterprise contracts.** For a commitment, include applicable credits, unexpired funds rolled forward during the contract term, and the current cycle’s commitment. Use the contract’s overage rate for eligible minutes beyond those balances. A pay-as-you-go contract uses the agreed usage rate from the first billable minute. For a two-cycle rollover calculation, see [Plans and Billing](/billing-and-usage/plans-and-billing-history#committed-spend-and-rollover).
+**Enterprise contracts.** Use the rounding rule in your signed agreement. If it specifies whole-minute rounding, two 20-second calls use **2 billable minutes**. If it specifies per-second billing, the same calls total **40 seconds**, or **⅔ of a billable minute**. Multiply the resulting quantity by your contract rate.
+
+For a commitment, include applicable credits, unexpired funds rolled forward during the contract term, and the current cycle’s commitment. Use the contract’s overage rate for eligible minutes beyond those balances. A pay-as-you-go contract uses the agreed usage rate from the first billable minute. For a two-cycle rollover calculation, see [Plans and Billing](/billing-and-usage/plans-and-billing-history#committed-spend-and-rollover).
 
 **Two organizations sharing one allowance.** Suppose two organizations share a $50 allowance. Organization A uses $30 of eligible activity, then B uses $20. The balance for both is now **$50 − $30 − $20 = $0**. A later paid-plan call in A can incur overage even though A has used only $30 of the original allowance. Selecting all agents in A shows A’s activity. Include B when reconciling an invoice for their shared billing account.
 
