@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "repository": "phonely-ai/phonely-db-svc",
-  "release": "v0.251.0",
-  "commit": "cdbfaed3e2a60d21a3ac968c79209fb0ede9edc8",
-  "contractSha256": "f2a9786ac8d0fbf8af6cfbd84d20f0c18bc477982c80c5e8529d4bf6d80a7811"
+  "release": "v0.266.0",
+  "commit": "30c0d415587377bd3ed6960a7019913b291b822e",
+  "contractSha256": "81b46f57e6af68892976054bba6bc777e4153cffc42d2e0beb1eb0c80ae547b6"
 }
