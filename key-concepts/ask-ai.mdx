@@ -31,6 +31,8 @@ sources:
   - "features/workflows/modules/editor/components/workflow-proposal-node-review-frame.tsx"
   - "features/workflows/modules/editor/context/workflow-field-review-context.tsx"
   - "app/api/assistant/**"
+  - "features/assistant/model/assistant-errors.ts"
+  - "features/workflows/ai/tools/create-workflow.ts"
   - "features/platform-reports/ui/platform-report-dialog.tsx"
   - "features/assistant/capabilities/modules/workspace/server.ts"
   - "features/workflows/ai/runtime/server-tools.ts"
@@ -144,6 +146,8 @@ Each file shows its progress, such as **Uploading**, and a file that Ask AI coul
 
 Attachments supplement the current page context; they do not change which agents or organization data you are allowed to access.
 
+If Ask AI says your message was too large to save, split your request into smaller messages and send them separately.
+
 ## Report an Ask AI issue
 
 Open **More Ask AI options** and select **Report Ask AI issue** to report the current conversation. To report a specific response, point to it and select the bug icon beneath it. Phonely includes the relevant conversation diagnostics to help investigate the issue.
@@ -151,6 +155,8 @@ Open **More Ask AI options** and select **Report Ask AI issue** to report the cu
 If you are asked to share identifiers separately, select **Copy diagnostic details** from **More Ask AI options**. See [Report Issues and Ideas](/get-started/report-issues-and-ideas) for attachment limits, included context, and guidance on writing a useful report.
 
 ## Choose how flow changes are applied
+
+To start a new inbound flow, ask Ask AI to create one on the current agent. Once you approve the plan, Ask AI creates a blank draft with the flow turned off. You can then ask it to add blocks and review the result before publishing.
 
 Ask AI can read and edit a flow you name without opening it first, including other inbound and outbound flows on the agent. When it finishes a batch of changes, it opens the resulting flow so you can review it. Navigating yourself, or using **Stop**, cancels that automatic navigation.
 
