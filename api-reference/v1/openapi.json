@@ -1695,6 +1695,14 @@
             "description": "A short summary from call analysis.",
             "title": "Summary"
           },
+          "topics": {
+            "description": "The call's topics, as labels, in order; read-only.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Topics",
+            "type": "array"
+          },
           "type": {
             "anyOf": [
               {
@@ -1783,6 +1791,7 @@
           "outcome",
           "sentiment",
           "summary",
+          "topics",
           "campaign_id",
           "is_read",
           "user_review",
@@ -2282,6 +2291,14 @@
             "description": "A short summary from call analysis.",
             "title": "Summary"
           },
+          "topics": {
+            "description": "The call's topics, as labels, in order; read-only.",
+            "items": {
+              "type": "string"
+            },
+            "title": "Topics",
+            "type": "array"
+          },
           "type": {
             "anyOf": [
               {
@@ -2355,6 +2372,7 @@
           "outcome",
           "sentiment",
           "summary",
+          "topics",
           "campaign_id",
           "is_read",
           "user_review",
@@ -2525,7 +2543,7 @@
         "additionalProperties": false,
         "properties": {
           "code": {
-            "description": "What went wrong, stable and machine-readable. Known values: `validation_failed`, `invalid_cursor`, `invalid_api_key`, `insufficient_access`, `organization_mismatch`, `forbidden`, `not_found`, `method_not_allowed`, `conflict`, `agent_limit_reached`, `agent_too_large`, `sms_setup_required`, `opportunity_analysis_not_set_up`, `precondition_failed`, `payload_too_large`, `unsupported_media_type`, `precondition_required`, `rate_limited`, `internal_error`, `knowledge_processing_failed`, `bad_gateway`, `service_unavailable`, `gateway_timeout`, `query_timeout`. More can be added, so handle values you don't recognize.",
+            "description": "What went wrong, stable and machine-readable. Known values: `validation_failed`, `invalid_cursor`, `invalid_api_key`, `insufficient_access`, `organization_mismatch`, `forbidden`, `not_found`, `method_not_allowed`, `conflict`, `agent_limit_reached`, `agent_too_large`, `sms_setup_required`, `opportunity_analysis_not_set_up`, `billing_period_unavailable`, `precondition_failed`, `payload_too_large`, `unsupported_media_type`, `precondition_required`, `rate_limited`, `internal_error`, `knowledge_processing_failed`, `bad_gateway`, `service_unavailable`, `gateway_timeout`, `query_timeout`. More can be added, so handle values you don't recognize.",
             "title": "Code",
             "type": "string",
             "x-extensible-enum": [
@@ -2542,6 +2560,7 @@
               "agent_too_large",
               "sms_setup_required",
               "opportunity_analysis_not_set_up",
+              "billing_period_unavailable",
               "precondition_failed",
               "payload_too_large",
               "unsupported_media_type",
@@ -4858,13 +4877,13 @@
             "type": "string"
           },
           "period_end_at": {
-            "description": "End of the time range, exclusive: `occurred_before`.",
+            "description": "End of the time range, exclusive: `occurred_before`, or the billing cycle's end.",
             "format": "date-time",
             "title": "Period End At",
             "type": "string"
           },
           "period_start_at": {
-            "description": "Start of the time range, inclusive: `occurred_from`.",
+            "description": "Start of the time range, inclusive: `occurred_from`, or the billing cycle's start.",
             "format": "date-time",
             "title": "Period Start At",
             "type": "string"
@@ -4880,6 +4899,15 @@
         ],
         "title": "Usage",
         "type": "object"
+      },
+      "UsageBillingPeriod": {
+        "description": "A billing cycle, as the web app shows it, in place of an explicit time range. Known values: `current`, `previous`. More can be added, so handle values you don't recognize.",
+        "title": "UsageBillingPeriod",
+        "type": "string",
+        "x-extensible-enum": [
+          "current",
+          "previous"
+        ]
       },
       "UsageGroupBy": {
         "description": "How to split the usage: one item per agent. Known values: `agent_id`. More can be added, so handle values you don't recognize.",
@@ -6350,7 +6378,7 @@
     },
     "/v1/agents/{id}/duplicate": {
       "post": {
-        "description": "Copy an agent, with its flows and knowledge, into the same organization.\n\nTakes no request body. The copy is named `<name> (Copy)`; rename it with `PATCH /v1/agents/{id}`. A 403\n`agent_limit_reached` means the organization's plan has no room for another agent.",
+        "description": "Copy an agent, with its flows and knowledge, into the same organization.\n\nTakes no request body. The copy is named `<name> (Copy)`. A 403 `agent_limit_reached` means the organization's\nplan has no room for another agent.",
         "operationId": "duplicate_agent",
         "parameters": [
           {
@@ -7469,6 +7497,8 @@
         "tags": [
           "Knowledge sources"
         ],
+        "x-max-request-bytes": 26279936,
+        "x-mcp-tool": false,
         "x-permission": "write_knowledge",
         "x-rate-class": "expensive",
         "x-scope": "organization",
@@ -7477,7 +7507,7 @@
     },
     "/v1/agents/{id}/organization": {
       "get": {
-        "description": "The organization an agent belongs to, for when you have the agent's ID but not its organization, such as\nfrom a link to the agent in the web app. Send it as `Phonely-Organization` on the requests that follow.\n\nIt's found only in an organization you can act in, and only for an agent there that `GET /v1/agents/{id}`\nwouldn't answer with a 404; anything else is a 404, the same answer as an agent that doesn't exist.",
+        "description": "The organization an agent belongs to, found from the agent's ID alone, such as the ID in a link to the\nagent in the web app.\n\nIt's found only in an organization you can act in, and only for an agent there that `GET /v1/agents/{id}`\nwouldn't answer with a 404; anything else is a 404, the same answer as an agent that doesn't exist.",
         "operationId": "get_agent_organization",
         "parameters": [
           {
@@ -8651,6 +8681,27 @@
             }
           },
           {
+            "description": "Only calls with any of these topics, as calls report them in `topics`. Repeat for several, at most 200.",
+            "in": "query",
+            "name": "topics",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only calls with any of these topics, as calls report them in `topics`. Repeat for several, at most 200.",
+              "title": "Topics"
+            }
+          },
+          {
             "description": "Only calls that took part in this A/B experiment, on either arm, as a call's `experiment_ids` reports it.",
             "in": "query",
             "name": "experiment_id",
@@ -9103,6 +9154,27 @@
             }
           },
           {
+            "description": "Only calls with any of these topics, as calls report them in `topics`. Repeat for several, at most 200.",
+            "in": "query",
+            "name": "topics",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only calls with any of these topics, as calls report them in `topics`. Repeat for several, at most 200.",
+              "title": "Topics"
+            }
+          },
+          {
             "description": "Only calls that took part in this A/B experiment, on either arm, as a call's `experiment_ids` reports it.",
             "in": "query",
             "name": "experiment_id",
@@ -9463,7 +9535,7 @@
         "x-stability-level": "stable"
       },
       "patch": {
-        "description": "Set a call's post-call outcome: what happened, a number for it, and data to attach.\n\nSend only the fields to change: `null` clears one, and `custom_metadata` replaces the whole object. A new\n`custom_outcome` is added to the agent's list of post-call outcomes. Answers with the updated call. To find a\ncall by the customer's number, list the agent's calls with `customer_phone_number` and `limit=1`: the newest\ncall comes first.",
+        "description": "Set a call's post-call outcome: what happened, a number for it, and data to attach.\n\nSend only the fields to change: `null` clears one, and `custom_metadata` replaces the whole object. A new\n`custom_outcome` is added to the agent's list of post-call outcomes. Answers with the updated call.",
         "operationId": "update_call",
         "parameters": [
           {
@@ -9783,7 +9855,7 @@
     },
     "/v1/calls/{id}/organization": {
       "get": {
-        "description": "The organization a call belongs to, for when you have the call's ID but not its organization, such as from\na link to the call in the web app. Send it as `Phonely-Organization` on the requests that follow.\n\nIt's found only in an organization you can act in, and only for a call there that `GET /v1/calls/{id}` wouldn't\nanswer with a 404; anything else is a 404, the same answer as a call that doesn't exist.",
+        "description": "The organization a call belongs to, found from the call's ID alone, such as the ID in a link to the call\nin the web app.\n\nIt's found only in an organization you can act in, and only for a call there that `GET /v1/calls/{id}` wouldn't\nanswer with a 404; anything else is a 404, the same answer as a call that doesn't exist.",
         "operationId": "get_call_organization",
         "parameters": [
           {
@@ -10085,7 +10157,7 @@
     },
     "/v1/calls/{id}/transcript": {
       "get": {
-        "description": "Everything that happened on a call, step by step: the turns the agent and the customer spoke, the flows it\nentered and the blocks it chose, the variables it stored, the knowledge it retrieved, the actions the flow ran,\nand events on the line such as transfers. To read only what was said, get the call's conversation\n(`GET /v1/calls/{id}/conversation`).\n\nEach entry sets the one object its `type` names. A call in progress has a partial transcript.\n\nActions include recorded details for API requests, code, transfers, texts, emails, and more. Request details\nmay contain template placeholders. Credentials Phonely recognizes are replaced with `***`: by their name (such\nas `api_key` or `password`) or their format (such as a Stripe or OpenAI key). This is best effort: a secret under\na name and in a format that don't say so can show, so keep credentials in a block's headers: every header value\nexcept plain ones such as `Content-Type` is always masked.",
+        "description": "Everything that happened on a call, step by step: the turns the agent and the customer spoke, the flows it\nentered and the blocks it chose, the variables it stored, the knowledge it retrieved, the actions the flow ran,\nand events on the line such as transfers. The call's conversation (`GET /v1/calls/{id}/conversation`) holds only\nwhat was said.\n\nEach entry sets the one object its `type` names. A call in progress has a partial transcript.\n\nActions include recorded details for API requests, code, transfers, texts, emails, and more. Request details\nmay contain template placeholders. Credentials Phonely recognizes are replaced with `***`: by their name (such\nas `api_key` or `password`) or their format (such as a Stripe or OpenAI key). This is best effort: a secret under\na name and in a format that don't say so can show, so keep credentials in a block's headers: every header value\nexcept plain ones such as `Content-Type` is always masked.",
         "operationId": "get_call_transcript",
         "parameters": [
           {
@@ -10882,6 +10954,7 @@
         "tags": [
           "Knowledge sources"
         ],
+        "x-mcp-tool": false,
         "x-permission": "read_knowledge",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -11202,7 +11275,7 @@
     },
     "/v1/organizations/{id}/usage": {
       "get": {
-        "description": "The organization's usage in a time range, one line item per kind of usage.\n\nWithout `group_by`, the list holds one item: the organization's total, or the agent's with\n`agent_id`. With `group_by=agent_id`, it holds one item per agent that used anything in the\nrange, ordered by `agent_id` and paged; their line items add up to the total. Line items cover the\nkinds of usage `type` lists, and more kinds can be added.",
+        "description": "The organization's usage in a time range, one line item per kind of usage.\n\nThe range is either `occurred_from` and `occurred_before`, or a `billing_period`: the billing cycle\nthe web app shows, such as the previous one. The item's `period_start_at` and `period_end_at` give\nthe range used. The quantities are usage, not charges: included allowances, overage and prices\naren't applied.\n\nWithout `group_by`, the list holds one item: the organization's total, or the agent's with\n`agent_id`. With `group_by=agent_id`, it holds one item per agent that used anything in the\nrange, ordered by `agent_id` and paged; their line items add up to the total. Line items cover the\nkinds of usage `type` lists, and more kinds can be added.",
         "operationId": "list_organization_usage",
         "parameters": [
           {
@@ -11217,27 +11290,59 @@
             }
           },
           {
-            "description": "Usage at or after this time (ISO 8601 with a timezone).",
+            "description": "Usage at or after this time (ISO 8601 with a timezone). Required without `billing_period`.",
             "in": "query",
             "name": "occurred_from",
-            "required": true,
+            "required": false,
             "schema": {
-              "description": "Usage at or after this time (ISO 8601 with a timezone).",
-              "format": "date-time",
-              "title": "Occurred From",
-              "type": "string"
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Usage at or after this time (ISO 8601 with a timezone). Required without `billing_period`.",
+              "title": "Occurred From"
             }
           },
           {
-            "description": "Usage before this time (ISO 8601 with a timezone). At most 366 days after `occurred_from`.",
+            "description": "Usage before this time (ISO 8601 with a timezone). At most 366 days after `occurred_from`. Required without `billing_period`.",
             "in": "query",
             "name": "occurred_before",
-            "required": true,
+            "required": false,
             "schema": {
-              "description": "Usage before this time (ISO 8601 with a timezone). At most 366 days after `occurred_from`.",
-              "format": "date-time",
-              "title": "Occurred Before",
-              "type": "string"
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Usage before this time (ISO 8601 with a timezone). At most 366 days after `occurred_from`. Required without `billing_period`.",
+              "title": "Occurred Before"
+            }
+          },
+          {
+            "description": "A billing cycle as the web app shows it, in place of `occurred_from` and `occurred_before`.",
+            "in": "query",
+            "name": "billing_period",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/UsageBillingPeriod"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "A billing cycle as the web app shows it, in place of `occurred_from` and `occurred_before`.",
+              "title": "Billing Period"
             }
           },
           {
@@ -11394,6 +11499,16 @@
               }
             },
             "description": "The resource doesn't exist, or belongs to another organization."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "`billing_period_unavailable`: the organization has no billing cycle, as on legacy billing, its cycle can't be determined, or it has no previous cycle yet."
           },
           "429": {
             "content": {
