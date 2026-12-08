@@ -6,8 +6,8 @@
       "sourcePrefix": "",
       "rootEnv": "PHONELY_FRONTEND_ROOT",
       "accountedThrough": {
-        "label": "v0.286.0",
-        "commit": "25e468a7a419fd93f2864215bbf35eccbeeab483"
+        "label": "v0.291.0",
+        "commit": "b10530d659954a95a50a96d1a121ad1e3d35bbdd"
       }
     },
     {
@@ -27,8 +27,8 @@
       "sourcePrefix": "phonely-db-svc/",
       "rootEnv": "PHONELY_DB_SVC_ROOT",
       "accountedThrough": {
-        "label": "v0.247.0",
-        "commit": "0c87f7bfdb287f269333e1663246ec487283199b"
+        "label": "v0.268.0",
+        "commit": "f18093470f1b951f2b30732034cb0f7d179c0319"
       }
     }
   ],
@@ -2708,6 +2708,211 @@
           "status": "not-public",
           "pages": [],
           "note": "Internal tests, dependency and tooling updates, and release housekeeping with no customer-facing documentation impact."
+        }
+      ]
+    },
+    {
+      "id": "phonely-frontend-v0.291.0-b10530d659954a95a50a96d1a121ad1e3d35bbdd",
+      "repository": "phonely-frontend",
+      "issue": "PHO-9239",
+      "reviewedOn": "2026-12-08",
+      "fromExclusive": {
+        "label": "v0.286.0",
+        "commit": "25e468a7a419fd93f2864215bbf35eccbeeab483"
+      },
+      "throughInclusive": {
+        "label": "v0.291.0",
+        "commit": "b10530d659954a95a50a96d1a121ad1e3d35bbdd"
+      },
+      "dispositions": [
+        {
+          "id": "fe-home-enterprise-setup",
+          "status": "docs-updated",
+          "pages": [
+            "get-started/home-overview"
+          ],
+          "note": "Home shows its setup message to Enterprise members who cannot yet access any agents. The overview returns once an agent is available to them in any organization."
+        },
+        {
+          "id": "fe-ask-ai-message-too-large",
+          "status": "docs-updated",
+          "pages": [
+            "key-concepts/ask-ai"
+          ],
+          "note": "Ask AI now explains when a chat message was too large to save and suggests splitting the request. The Ask AI page documents the message and the recovery step."
+        },
+        {
+          "id": "fe-ask-ai-create-flow-drafts",
+          "status": "needs-doc-update",
+          "pages": [
+            "key-concepts/ask-ai"
+          ],
+          "note": "The Ask AI page now covers creating a blank inbound draft after plan approval. Review the question-card approval and numeric-answer guidance separately."
+        },
+        {
+          "id": "fe-ask-ai-wait-updates-and-picker",
+          "status": "needs-doc-update",
+          "pages": [
+            "blocks/common-settings",
+            "key-concepts/flow-canvas-controls"
+          ],
+          "note": "Ask AI now defaults routine wait updates to Promptable, and the post-call block picker groups Actions and Integrations in its right column. The block settings and canvas pages should be checked against the picker before the wording is changed."
+        },
+        {
+          "id": "fe-ask-ai-behavior-guidance",
+          "status": "no-doc-change",
+          "pages": [
+            "key-concepts/ask-ai"
+          ],
+          "note": "Ask AI's guidance changed so it knows whether a flow is on and has a published version, where calls are run and which targeting rule applies, how past calls differ from requested agent behavior, how failed live-call actions recover, and that calls are already greeted in other flows. These refine answer quality and add no new controls or labels. A wording-only prompt change was made and then reverted."
+        },
+        {
+          "id": "fe-experiments",
+          "status": "needs-doc-update",
+          "pages": [
+            "testing/ab-testing"
+          ],
+          "note": "Track guardrails, voice, settings, guidelines, knowledge variants, outbound calls and the restored Re-run as new test action in the dedicated Experiments documentation review."
+        },
+        {
+          "id": "fe-test-suite-dialer-and-layout",
+          "status": "needs-doc-update",
+          "pages": [
+            "testing/simulation-testing"
+          ],
+          "note": "Test Suite setup keeps calls from an inbound agent that a dialer connects to leads and shows upload-stage failures. An open example call's transcript now stays inside its card, and Agent QA builds test cases in chunks so large scenarios no longer fail at Building test cases. The Unit Testing page is carried as unresolved and stays pending."
+        },
+        {
+          "id": "fe-call-outcome-patch-route",
+          "status": "no-doc-change",
+          "pages": [
+            "api-reference/endpoint/set-post-call-outcome"
+          ],
+          "note": "The Set Post-Call Outcome route now saves through db-svc. Its request fields and success response are unchanged, and the page text still matches. Only error handling changed: a validation problem returns a 422 with its message, and other failures return a generic error."
+        },
+        {
+          "id": "fe-call-list-v1-and-performance-hover",
+          "status": "no-doc-change",
+          "pages": [
+            "call-history/overview",
+            "performance"
+          ],
+          "note": "Call History and related views read calls from the v1 call endpoints, 100 calls a page with counts loaded separately. The page does not describe paging, so nothing is stale. A Performance chart's hover breakdown no longer slides under a neighboring card after you click into it."
+        },
+        {
+          "id": "fe-payment-block-environment",
+          "status": "needs-doc-update",
+          "pages": [
+            "blocks/common-settings"
+          ],
+          "note": "Document the Sandbox and Production options when configuring the Generic payment provider."
+        },
+        {
+          "id": "fe-platform-staff-tools",
+          "status": "not-public",
+          "pages": [],
+          "note": "Staff administration tools changed. The customer workflow is unchanged."
+        },
+        {
+          "id": "fe-internal-ask-ai-and-agent-source",
+          "status": "not-public",
+          "pages": [],
+          "note": "Internal Ask AI session handling and read changes, and recording which deployment last edited an agent. No customer-visible behavior changed."
+        },
+        {
+          "id": "fe-internal-platform-and-tooling",
+          "status": "not-public",
+          "pages": [],
+          "note": "Internal engineering work: model-provider routing that is off by default, CI and test changes, dependency security updates, loading performance for admin lists, a bug-fix skill for the team, and changelog dating."
+        },
+        {
+          "id": "fe-release-merges",
+          "status": "not-public",
+          "pages": [],
+          "note": "Branch merges and release rollups. Their customer-facing content is accounted for under the individual change dispositions in this review."
+        }
+      ]
+    },
+    {
+      "id": "phonely-db-svc-v0.268.0-f18093470f1b951f2b30732034cb0f7d179c0319",
+      "repository": "phonely-db-svc",
+      "issue": "PHO-9239",
+      "reviewedOn": "2026-12-08",
+      "fromExclusive": {
+        "label": "v0.247.0",
+        "commit": "0c87f7bfdb287f269333e1663246ec487283199b"
+      },
+      "throughInclusive": {
+        "label": "v0.268.0",
+        "commit": "f18093470f1b951f2b30732034cb0f7d179c0319"
+      },
+      "dispositions": [
+        {
+          "id": "db-api-v1-public-reference",
+          "status": "needs-doc-update",
+          "pages": [
+            "api-reference/v1/changelog",
+            "api-reference/v1/overview"
+          ],
+          "note": "The separate reference sync covered the schema through v0.266.0. The v0.268.0 window also includes agent creation from starters. Check the customer-facing changelog and overview against the next reference sync."
+        },
+        {
+          "id": "db-experiments",
+          "status": "needs-doc-update",
+          "pages": [
+            "testing/ab-testing"
+          ],
+          "note": "Experiments gained guardrails, count rules, agent-setting variants and outbound calls, and an experiment's name is returned in the assistant setup answer. The A/B Testing page is carried as unresolved and stays pending."
+        },
+        {
+          "id": "db-billing-and-poc",
+          "status": "needs-doc-update",
+          "pages": [
+            "billing-and-usage/plans-and-billing-history"
+          ],
+          "note": "Billing changes include usage alerts emailed from combined commit-and-credit alerts, a fix for prepaid invoices with usage rounded to zero, downgrade scheduling repairs, rollover credit reconciliation, routed call minutes in usage ingest, and plan-gated features and assistant setup entitlements now decided by the organization's plan instead of its owner's plan. The Plans and Billing page is carried as unresolved and stays pending until the plan wording is confirmed."
+        },
+        {
+          "id": "db-voices-admin",
+          "status": "not-public",
+          "pages": [],
+          "note": "Voice changes: admin endpoints to inspect voice usage and delete voices with a fallback, and where voice records are stored and who added them. These are platform admin and storage work with no customer-facing change."
+        },
+        {
+          "id": "db-poc-staff-billing",
+          "status": "not-public",
+          "pages": [],
+          "note": "Proof-of-concept contract, payer, billing email, HubSpot deal, signer ownership and claim-link retirement work. It is used by Phonely staff and has no customer-facing page."
+        },
+        {
+          "id": "db-ai-apps-and-mcp",
+          "status": "not-public",
+          "pages": [],
+          "note": "Changes to the connector used by AI apps and Ask AI sessions: instructions, protections for patient-identifying data on HIPAA agents, tool annotations, directory review readiness, sign-in handling for ChatGPT and flow editing through Ask AI. The published AI-apps page lists no changed tool names or behavior from this range, and the supported public schema does not include these routes."
+        },
+        {
+          "id": "db-calls-storage-cutover",
+          "status": "not-public",
+          "pages": [],
+          "note": "Call records, call topics, transfer rooms, timestamps and custom-outcome writes moving to Postgres, including a revert and re-land of topic handling. These are internal storage changes with no change to customer-facing behavior."
+        },
+        {
+          "id": "db-accounts-and-sync-storage",
+          "status": "not-public",
+          "pages": [],
+          "note": "Internal data storage and synchronization changes."
+        },
+        {
+          "id": "db-readiness-numbers-and-internal-routes",
+          "status": "not-public",
+          "pages": [],
+          "note": "Internal operations and service readiness changes."
+        },
+        {
+          "id": "db-performance-ci-tests-and-releases",
+          "status": "not-public",
+          "pages": [],
+          "note": "Internal performance, testing and release maintenance."
         }
       ]
     }

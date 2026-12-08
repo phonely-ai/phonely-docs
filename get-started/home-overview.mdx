@@ -5,6 +5,7 @@ sources:
   - "features/home/ui/home-page.tsx"
   - "features/home/ui/home-intro-section.tsx"
   - "features/home/ui/home-chat.tsx"
+  - "features/home/ui/home-agent-setup-state.tsx"
   - "features/home/ui/home-activity-section.tsx"
   - "features/home/ui/home-live-calls-popover.tsx"
   - "features/home/ui/home-resolved-outcomes-popover.tsx"
@@ -12,7 +13,7 @@ sources:
   - "features/home/model/overview/mapper.ts"
   - "features/home/ui/primitives/date-range-selector.tsx"
   - "features/home/ui/primitives/multi-agent-selector.tsx"
-last-verified: "2026-11-25"
+last-verified: "2026-12-08"
 ---
 
 Home combines two starting points: an Ask AI prompt for product or agent work, and an overview of recent call activity. Use it when you want to begin with a question or check activity across several agents without opening each agent first.
@@ -20,6 +21,10 @@ Home combines two starting points: an Ask AI prompt for product or agent work, a
 <Frame>
   ![Home with the Ask AI prompt and the beginning of the call activity overview](/assets/home-overview.png)
 </Frame>
+
+## When you don’t have an agent yet
+
+If you belong to an Enterprise organization and don’t yet have access to any agents, Home shows **Your agent is being set up**. Once you can access an agent in any of your organizations, Home shows the overview.
 
 ## Ask AI from Home
 
