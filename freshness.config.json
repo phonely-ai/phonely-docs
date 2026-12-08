@@ -2727,9 +2727,11 @@
       "dispositions": [
         {
           "id": "fe-home-enterprise-setup",
-          "status": "not-public",
-          "pages": [],
-          "note": "Managed onboarding is outside the scope of the self-serve Home guide."
+          "status": "docs-updated",
+          "pages": [
+            "get-started/home-overview"
+          ],
+          "note": "Home shows its setup message to Enterprise members who cannot yet access any agents. The overview returns once an agent is available to them in any organization."
         },
         {
           "id": "fe-ask-ai-message-too-large",

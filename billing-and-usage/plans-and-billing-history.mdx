@@ -1,8 +1,10 @@
 ---
 title: "Plans and Billing"
-description: "Work out how much usage your plan covers, when a change takes effect, and what to expect on your invoice."
+description: "Work out how much usage your plan or contract covers, when a change takes effect, and what to expect on your invoice."
 sources:
   - "features/settings/modules/billing/hybrid-plan-and-billing.tsx"
+  - "features/settings/modules/billing/enterprise-plan-and-billing.tsx"
+  - "features/settings/modules/billing/enterprise-commit-balance-sheet.tsx"
   - "features/settings/modules/billing/billing-view-model.ts"
   - "components/stripe-price.tsx"
   - "app/api/get-invoices/route.ts"
@@ -11,6 +13,7 @@ sources:
   - "phonely-db-svc/tests/unit/services/test_self_serve_billing_service.py"
   - "phonely-db-svc/tests/unit/services/test_metronome_billing_webhook_service.py"
   - "phonely-db-svc/tests/unit/services/test_billing_service.py"
+  - "phonely-db-svc/tests/unit/services/test_billing_poc_service.py"
 last-verified: "2026-12-02"
 ---
 
@@ -68,6 +71,35 @@ Suppose you upgrade from Starter ($50 a month in usage allowance) to Professiona
 3. Add your $20 remaining balance. **You have $70 to use for the rest of this cycle.**
 
 At the next monthly refresh, the regular $150 allowance starts. The plan-change invoice shows any subscription payment due for the upgrade.
+
+## Enterprise contracts
+
+Your signed agreement specifies how call duration converts to billable minutes, including whether each call rounds up. Under **Contract Terms**, check whether your agreement includes committed spend or bills usage as you go. The contract term is the period your agreement is in force. A billing cycle is one period within that term. Use the cycle dates shown in **Current Plan** to match activity to your invoice.
+
+### Committed spend and rollover
+
+Unused committed funds with rollover carry forward during the contract term until their agreed expiry. A commitment with single-cycle expiry ends with that cycle. Check **Contract Terms** for the included and overage rates that apply to your calls.
+
+Suppose your agreement provides $1,000 per full cycle, allows rollover, and you use **$800 of the $1,000 commitment** in cycle 1. The remaining **$200** carries forward. When the next $1,000 commitment starts, **you have $1,200 available** for eligible usage.
+
+### When does rollover run out and overage start?
+
+Continue the same example. You now receive a $50 credit that also covers AI minutes. That gives you **$1,250** for eligible AI minutes. In this example the credit is used first, followed by the earlier-expiring rollover and then the new commitment. Assume your contract rates are $0.20/min for covered minutes and $0.30/min for overage. Here is how 6,500 minutes draw down those balances.
+
+| Balance or charge | Calculation | Minutes |
+| --- | --- | ---: |
+| Eligible credit | $50 ÷ $0.20/min | 250 covered |
+| Oldest commitment (rollover) | $200 ÷ $0.20/min | 1,000 covered |
+| Current commitment | $1,000 ÷ $0.20/min | 5,000 covered |
+| Overage | 6,500 − 6,250 covered = 250 minutes at $0.30/min | 250 billed at overage |
+
+**Cycle 2 invoice subtotal · $1,075.** Assume this invoice bills the full $1,000 commitment for cycle 2 plus 250 overage minutes × $0.30 = $75. The $200 rollover was billed in cycle 1. For your invoice, use the actual commitment line for the service period, including any proration for a partial first or last cycle, and add separately priced items such as support if they appear.
+
+Open **View breakdown** in Contract Terms when available. With multiple balances, look for **Used first** to see which available balance applies next. The order follows each balance’s priority and terms, including expiry. Only balances eligible for the item can cover it.
+
+### Pay as you go and proof-of-concept agreements
+
+With **Pay as you go**, multiply billable minutes by the **Usage rate** in Contract Terms. **This cycle so far** shows the accrued usage charge. For a signed proof-of-concept (POC), check the trial service dates, the direction of any included minutes (inbound or outbound), and the rates that apply after the POC ends. Contact your Phonely account team for changes to a signed agreement.
 
 ## Invoices and payment issues
 
