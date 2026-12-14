@@ -3,7 +3,11 @@ title: "List Calls"
 description: "List and filter calls for an accessible agent."
 sources:
   - "app/api/calls/[agentId]/route.ts"
-last-verified: "2026-08-10"
+  - "lib/supabase-server.ts"
+  - "features/calls/api/call-experiments-server.ts"
+  - "phonely-db-svc/app/schemas/public/call.py"
+  - "phonely-db-svc/app/schemas/common/experiment.py"
+last-verified: "2026-12-14"
 openapi: "GET /calls/{agentId}"
 ---
 
@@ -11,6 +15,16 @@ Returns a paginated list of calls for an agent. Authentication must grant access
 
 Repeat array query parameters such as `status`, `sentiment`, `call_type`, `outcome`, `ended_reason`, and `mode` to include multiple values. Dates use ISO 8601 date-time values, and durations are measured in seconds.
 
-Use `campaign_id` or `ab_test_id` to restrict results to a campaign or A/B test.
+Use `campaign_id` or `ab_test_id` to restrict results to a campaign or classic A/B test.
 
 The response's `total` is the number of matching calls before `limit` and `offset` are applied.
+
+## Read topics and experiment results
+
+Each call's `c_topic` contains its topic labels joined by commas. In [API v1](/api-reference/v1/migrate-from-legacy#call-fields), `topics` is an array.
+
+For tests created in **Experiments**, read each call's `experiments` array. An empty array means no assignment information was returned.
+
+- `experiment_id` and `experiment_name` identify the experiment. `variant_key` identifies the assigned version, with `A` for the base.
+- If `apply_status` is `failed`, the call ran the base version.
+- Check `status` before including a call in results. Only `counted` calls contribute. `success` indicates whether the call met the primary goal. A null value means there is no score.

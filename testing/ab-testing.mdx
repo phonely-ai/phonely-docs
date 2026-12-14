@@ -1,6 +1,6 @@
 ---
-title: "A/B Testing"
-description: "Compare a control agent with a variant using live call traffic."
+title: "Experiments and A/B Testing"
+description: "Compare changes on live calls and manage existing classic A/B tests."
 sources:
   - "features/testing/modules/ab-test/**"
   - "features/testing/modules/variant-mode/**"
@@ -13,16 +13,47 @@ sources:
   - "features/workflows/modules/editor/hooks/use-ab-test-publish-guard.tsx"
   - "phonely-db-svc/app/ab_testing/promotion.py"
   - "phonely-db-svc/app/services/ab_test_promotion_service.py"
-last-verified: "2026-11-09"
+  - "config/sidebar-navigation.ts"
+  - "features/experiments/ui/experiments-page/experiments-page.tsx"
+  - "features/experiments/ui/new-test-chooser/new-test-chooser.tsx"
+  - "features/experiments/ui/how-experiments-work/how-experiments-work.tsx"
+  - "features/experiments/modules/detail/experiment-detail.tsx"
+  - "features/experiments/hooks/use-can-write-experiments.ts"
+  - "features/experiments/ui/capture-step/capture-step.tsx"
+  - "features/experiments/ui/editor/experiment-what-changes-sheet.tsx"
+  - "features/experiments/model/experiment-status.ts"
+  - "features/experiments/modules/detail/experiment-setup.tsx"
+  - "features/experiments/ui/editor/experiments-header-button.tsx"
+  - "features/experiments/ui/start-sheet/start-sheet.tsx"
+last-verified: "2026-12-14"
 ---
 
-A/B Testing compares your current agent, the **Control**, with one or more **Variants** using live calls. Phonely routes the configured share of eligible calls to each variant. Each test compares its variant with the shared control using that test's own success criterion. Tests can run on the calls your agent answers, on the calls it places, or on both.
+Use **Experiments** to compare the current agent (**Base**) with a change (**Variant**) on live calls. First [test the change yourself](/flow-editor/test-and-publish) in Web Chat, Web Call, or by phone.
 
-Use [Unit Testing](/testing/simulation-testing) for repeatable generated scenarios before exposing changes to live traffic.
+## Start an experiment
 
-## Create a test
+If your plan includes testing and you can edit the agent, open **Experiments** and select **New test**.
 
-Open **Testing > A/B Testing** and create a test in **Planned**. The setup has four parts:
+1. Choose **Change a call flow** to edit blocks or **Change the agent** to test a voice, settings, guidelines, or knowledge base change.
+2. Make the change and select **Create experiment**.
+3. For a flow, review the changed blocks before confirming. Changes marked **Test** go into the experiment. Changes marked **Publish now** go live immediately.
+4. Choose a success metric and review the traffic split. If a classic A/B test is running, wait until it ends before selecting **Start experiment**.
+
+Changes to the base flow also apply to experiments. Keep other edits in mind when interpreting the results.
+
+## Try a variant
+
+In the flow editor, open **Experiments** and select **See what changes** for a running experiment. Select **Test this variant** to call it, or use the chat button beside it. If there are several variants, each button names its version. These tests don't count toward the result.
+
+## Review experiment calls
+
+For an experiment with call history, select **View calls** to inspect individual calls in [Call History](/call-history/overview). Use **Compare in Performance** to [compare the versions](/performance#compare-versions-of-an-experiment) using only calls counted toward the result.
+
+## Manage classic A/B tests
+
+If you can edit an agent with existing classic tests, open **Experiments** and select **Classic A/B tests**. Use this page to review planned, running, and completed classic tests.
+
+Each classic test compares a variant with the shared **Control** using its own success criterion. Review these settings on a planned test before directing live calls to the variant.
 
 | Step | What you configure |
 | --- | --- |
@@ -33,9 +64,9 @@ Open **Testing > A/B Testing** and create a test in **Planned**. The setup has f
 
 The category—**Voice**, **Workflow**, **Agent Settings**, **Knowledge Base**, or **Other**—labels what you intend to compare. It does not restrict which variant settings you can edit.
 
-### Choose which calls the test runs on
+### Check which calls the test runs on
 
-A **Workflow** test asks which calls it should run on. Choose one:
+For a **Workflow** test, check the call direction.
 
 | Choice | What it splits |
 | --- | --- |
@@ -72,7 +103,7 @@ Base-only controls, including phone numbers, compliance, analytics, renaming or 
 
 Make the change you want to measure, then test the variant before directing live calls to it.
 
-## Start and manage the test
+### Start a classic test
 
 Review the variant before opening the **Start test** dialog and confirming the traffic split. While a test is in progress, eligible calls are assigned to the Control or a Variant according to the traffic split.
 
@@ -116,7 +147,7 @@ Check the sync message on the test card or test details after changing the base:
 
 Messages identify the variant by its letter once it has one.
 
-## Review the result
+### Review the classic test result
 
 Open a test to compare completed calls, successful calls, and success rates for the Control and Variant. You can also open the calls assigned to either arm and inspect them in Call History.
 

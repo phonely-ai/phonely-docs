@@ -28,7 +28,10 @@ sources:
   - "features/performance/hooks/use-tv-mode.ts"
   - "features/performance/ui/performance-tv-bar.tsx"
   - "features/performance/utils/tv-mode.ts"
-last-verified: "2026-11-28"
+  - "features/performance/ai/formula-language-guide.ts"
+  - "features/performance/model/experiment-split.ts"
+  - "features/experiments/modules/detail/experiment-detail.tsx"
+last-verified: "2026-12-14"
 ---
 
 Performance turns an agent's call history into a board of cards that help you understand traffic, results, and recurring patterns.
@@ -49,13 +52,19 @@ The date range in the header applies across the active view. Open **Settings** (
 
 The gear indicates when scope refinements are active. Clear the relevant selections in Settings when you want the full view's scope again. These board-wide controls apply to every card in the view.
 
-For a question about particular outcomes, topics, end reasons, sentiments, analytics fields, or flow blocks, open the card in **Explore** and use **Only count calls where…** to set its own conditions. Save a filter when you want to reuse the same definition across cards. For example, define which calls count as a booked appointment, then use that definition on each relevant card.
+To filter one card, open it in **Explore** and use **Only count calls where…**. Save a filter to reuse it across cards, for example to count booked appointments the same way on each card.
+
+For a request or response field in an **API Request** block, choose **has a value** or **has no value**. For example, **has no value** on a booking ID includes calls where the ID was blank or missing, as well as calls where the block never ran.
 
 A flow-block filter offers three operators: **Reached**, **Never reached**, and **Dropped off**. Use **Dropped off** to count only the calls that ended on a block, which pairs with [Opportunity Analysis](/call-history/overview#understand-why-callers-left-early) when you are investigating where callers leave early.
 
 A **Numbers** filter bounds any numeric field with **is over**, **is at least**, **is under**, or **is at most**, and the bound can take decimals. Use it to count, for example, calls longer than 30 seconds or calls costing over $1.50.
 
 Older board-wide outcome, topic, end-reason, sentiment, caller-number, duration, and flow-block filters are no longer retained. Review older views before comparing their totals with earlier reports, and recreate supported conditions on the relevant cards.
+
+### Compare versions of an experiment
+
+In an experiment with call history, select **Compare in Performance** to see a chart split by **Base** and each variant. The chart includes only calls counted by that experiment. To apply the same split to a card in **Explore**, choose the experiment under **Add Breakdown**.
 
 ### Compare with another period
 

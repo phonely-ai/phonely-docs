@@ -5,15 +5,18 @@ sources:
   - "app/(main)/(routes)/agent/(routes)/[agentId]/components/content/agent-settings/components/setting-tabs/call-tagging-tab.tsx"
   - "app/(main)/(routes)/agent/(routes)/[agentId]/components/content/agent-settings/components/setting-tabs/call-topics-section.tsx"
   - "features/calls/modules/call-details/tabs/highlights/call-highlights-tab.tsx"
-  - "features/performance/**"
-last-verified: "2026-09-14"
+  - "features/calls/call-topics.ts"
+  - "features/calls/model/analytics-field-filters.ts"
+  - "features/performance/utils/drilldown-call-filters.ts"
+  - "phonely-db-svc/app/utils/call_topics.py"
+last-verified: "2026-12-14"
 ---
 
 Call topics classify what a completed conversation was about. Use them to organize Call History and compare common reasons for calls in Performance.
 
 ## Define topics
 
-Open the agent's **Settings** and select **Analytics**. On agents that already use call topics, they appear as a built-in multi-category item within **Analytics Fields**; add each topic with a name and description. Agents that have never configured topics manage classification through Analytics Fields instead and do not create new topic configuration.
+Open **Settings > Analytics** on the agent. If the agent already uses **Call Topics**, edit that field under **Analytics Fields**. Otherwise, create a custom category field to classify calls.
 
 - Use the **name** as the stable reporting label.
 - Use the **description** to explain when the topic applies.
@@ -21,13 +24,13 @@ Open the agent's **Settings** and select **Analytics**. On agents that already u
 
 For example, prefer separate topics such as `New appointment`, `Reschedule appointment`, and `Cancel appointment` when those categories lead to different operational decisions.
 
-Phonely analyzes completed calls against the agent's configured topics. A call can contain more than one topic. In reporting, two spellings that differ only by letter case are treated as the same topic.
+A completed call can have more than one topic.
 
 ## Review and use topics
 
-Topics appear in [Call History](/call-history/overview), [Call Details](/call-history/overview#review-call-details), [Performance](/performance) filters and charts, and [Data Tables](/data-tables). In a completed call's **Highlights**, you can add or remove topics when the classification needs correction.
+In [Call History](/call-history/overview), filter by topic or open a call's **Highlights** to see its topics. The labels are read-only. You can also compare topics in [Performance](/performance).
 
-When you rename or remove a configured topic, earlier calls can still contain the previous value. Review saved Performance and Data Table views that refer to it.
+When you rename an option in **Call Topics**, calls classified with that option show its current label. Older calls saved with the topic name alone keep that name. Check both labels when reviewing past calls, and update saved filters that use the old name.
 
 <Tip>
   Topics describe what the call was about. Use [Call Outcome Tagging](/blocks/common-settings#call-outcome-tagging) for a result recorded by the flow, and [Post-Call Outcomes](/post-call-outcomes) for a result added later through the API.

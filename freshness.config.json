@@ -6,8 +6,8 @@
       "sourcePrefix": "",
       "rootEnv": "PHONELY_FRONTEND_ROOT",
       "accountedThrough": {
-        "label": "v0.291.0",
-        "commit": "b10530d659954a95a50a96d1a121ad1e3d35bbdd"
+        "label": "v0.292.0",
+        "commit": "f8e3f8f66dc7316b5f3021927bd244c9c4668e16"
       }
     },
     {
@@ -27,8 +27,8 @@
       "sourcePrefix": "phonely-db-svc/",
       "rootEnv": "PHONELY_DB_SVC_ROOT",
       "accountedThrough": {
-        "label": "v0.268.0",
-        "commit": "f18093470f1b951f2b30732034cb0f7d179c0319"
+        "label": "v0.281.0",
+        "commit": "6c5d479165dd8d1f8dde92dcb3559b35a5107449"
       }
     }
   ],
@@ -2913,6 +2913,213 @@
           "status": "not-public",
           "pages": [],
           "note": "Internal performance, testing and release maintenance."
+        }
+      ]
+    },
+    {
+      "id": "phonely-frontend-v0.292.0-f8e3f8f66dc7316b5f3021927bd244c9c4668e16",
+      "repository": "phonely-frontend",
+      "issue": "PHO-9239",
+      "reviewedOn": "2026-12-14",
+      "fromExclusive": {
+        "label": "v0.291.0",
+        "commit": "b10530d659954a95a50a96d1a121ad1e3d35bbdd"
+      },
+      "throughInclusive": {
+        "label": "v0.292.0",
+        "commit": "f8e3f8f66dc7316b5f3021927bd244c9c4668e16"
+      },
+      "dispositions": [
+        {
+          "id": "knowledge-sources",
+          "status": "docs-updated",
+          "pages": [
+            "call-history/overview"
+          ],
+          "note": "Explained how to find source files and retrieved text for an answer."
+        },
+        {
+          "id": "topic-labels",
+          "status": "docs-updated",
+          "pages": [
+            "call-history/overview",
+            "call-topics",
+            "api-reference/v1/migrate-from-legacy",
+            "api-reference/endpoint/list-calls"
+          ],
+          "note": "Documented topic labels, filters and the difference between legacy and API v1 responses."
+        },
+        {
+          "id": "publish-review",
+          "status": "docs-updated",
+          "pages": [
+            "flow-editor/test-and-publish"
+          ],
+          "note": "Explained how to review and publish a draft after it changes."
+        },
+        {
+          "id": "agent-setup",
+          "status": "docs-updated",
+          "pages": [
+            "get-started/quick-start",
+            "agent-design/overview",
+            "settings/delete-agents"
+          ],
+          "note": "Updated the starting flow and explained what is removed when deleting agents."
+        },
+        {
+          "id": "testing-navigation",
+          "status": "docs-updated",
+          "pages": [
+            "testing/ab-testing",
+            "flow-editor/test-and-publish"
+          ],
+          "note": "Redirected the retired Unit Testing guide to the current test options."
+        },
+        {
+          "id": "performance-filters",
+          "status": "docs-updated",
+          "pages": [
+            "performance"
+          ],
+          "note": "Explained which calls match a missing API Request field."
+        },
+        {
+          "id": "experiments",
+          "status": "docs-updated",
+          "pages": [
+            "testing/ab-testing",
+            "call-history/overview",
+            "performance",
+            "api-reference/endpoint/list-calls"
+          ],
+          "note": "Distinguished new experiments from classic A/B tests and explained how to compare calls by version."
+        },
+        {
+          "id": "test-suite-guidance",
+          "status": "needs-doc-update",
+          "pages": [
+            "flow-editor/test-and-publish"
+          ],
+          "note": "Confirm availability before documenting test suite reports and pass rates."
+        },
+        {
+          "id": "other-maintenance",
+          "status": "not-public",
+          "pages": [],
+          "note": "No customer instructions changed."
+        }
+      ]
+    },
+    {
+      "id": "phonely-db-svc-v0.281.0-6c5d479165dd8d1f8dde92dcb3559b35a5107449",
+      "repository": "phonely-db-svc",
+      "issue": "PHO-9239",
+      "reviewedOn": "2026-12-14",
+      "fromExclusive": {
+        "label": "v0.268.0",
+        "commit": "f18093470f1b951f2b30732034cb0f7d179c0319"
+      },
+      "throughInclusive": {
+        "label": "v0.281.0",
+        "commit": "6c5d479165dd8d1f8dde92dcb3559b35a5107449"
+      },
+      "dispositions": [
+        {
+          "id": "new-agent-flow",
+          "status": "already-covered",
+          "pages": [
+            "get-started/quick-start",
+            "agent-design/overview"
+          ],
+          "note": "The setup guides describe the greeting and access to agent knowledge."
+        },
+        {
+          "id": "agent-copy",
+          "status": "already-covered",
+          "pages": [
+            "api-reference/v1/migrate-from-legacy"
+          ],
+          "note": "The API reference covers copying agents between organizations."
+        },
+        {
+          "id": "agent-deletion",
+          "status": "already-covered",
+          "pages": [
+            "settings/delete-agents"
+          ],
+          "note": "The deletion guide covers number release and call retention."
+        },
+        {
+          "id": "call-exports",
+          "status": "no-doc-change",
+          "pages": [
+            "call-topics"
+          ],
+          "note": "Export improvements do not change how customers export calls."
+        },
+        {
+          "id": "testing-navigation",
+          "status": "already-covered",
+          "pages": [
+            "flow-editor/test-and-publish"
+          ],
+          "note": "The testing guide covers the supported alternatives."
+        },
+        {
+          "id": "experiment-results",
+          "status": "docs-updated",
+          "pages": [
+            "api-reference/endpoint/list-calls",
+            "call-history/overview"
+          ],
+          "note": "Documented assignments, scoring and exclusions."
+        },
+        {
+          "id": "experiment-setup",
+          "status": "needs-doc-update",
+          "pages": [
+            "testing/ab-testing"
+          ],
+          "note": "Detailed guidance on guardrails and eligibility for outbound calls remains open."
+        },
+        {
+          "id": "usage-notifications",
+          "status": "needs-doc-update",
+          "pages": [
+            "billing-and-usage/plans-and-billing-history"
+          ],
+          "note": "Confirm the rollout and plan eligibility before documenting usage alert recipients."
+        },
+        {
+          "id": "usage",
+          "status": "no-doc-change",
+          "pages": [
+            "billing-and-usage/manage-agents-and-usage"
+          ],
+          "note": "Phone number reporting requires no change to usage instructions."
+        },
+        {
+          "id": "voice-selection",
+          "status": "no-doc-change",
+          "pages": [
+            "agent-design/voice/overview"
+          ],
+          "note": "Voice selection steps are unchanged."
+        },
+        {
+          "id": "assistant-setup",
+          "status": "no-doc-change",
+          "pages": [
+            "key-concepts/ask-ai"
+          ],
+          "note": "No change to the steps for using Ask AI in the web app."
+        },
+        {
+          "id": "other-maintenance",
+          "status": "not-public",
+          "pages": [],
+          "note": "No customer instructions changed."
         }
       ]
     }
