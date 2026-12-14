@@ -4,7 +4,9 @@ description: "Review organization agents, export their usage, or permanently del
 sources:
   - "features/settings/modules/agents/agents-table/**"
   - "services/agents/**"
-last-verified: "2026-08-10"
+  - "features/agents/api/agent-lifecycle.ts"
+  - "phonely-db-svc/app/services/agent_deletion_service.py"
+last-verified: "2026-12-14"
 ---
 
 Open **Settings > Agents** to review the agents in the current organization. The table includes identifying and operational details such as the agent name, phone number, agent ID, monthly call minutes, and last update time. Some columns depend on your access level and table settings.
@@ -15,10 +17,14 @@ Use **Export Usage** to download usage data for the agents in the table. For int
 
 ## Delete agents
 
-1. Select the checkbox beside each agent you want to remove.
-2. Select **Delete agents** in the selection toolbar.
-3. Review the selected agents and confirm **Delete agents**.
+Organization owners and admins can delete agents.
 
 <Warning>
-  Deleting an agent is permanent. Confirm that you no longer need its configuration or associated resources before continuing.
+  Deleting an agent is permanent. Phonely releases its phone numbers and removes its flows, guidelines, and knowledge. Past call records are kept.
 </Warning>
+
+1. Select the checkbox beside each agent you want to remove.
+2. Select **Delete agents** in the selection toolbar.
+3. Review your selection and confirm **Delete agents**.
+
+If Phonely reports that it couldn't release a phone number, it keeps the affected agent. Check which agents remain before trying again.

@@ -1,12 +1,12 @@
 ---
 title: "Quick Start"
-description: "Customize the agent and starter flow created during onboarding, then test and improve your first call experience."
+description: "Customize the agent created during onboarding, build its flow, then test and improve your first call experience."
 sources:
   - "features/onboard/ui/onboard-page.tsx"
   - "features/onboard/components/steps/call-initial-agent-step.tsx"
   - "features/onboard/components/steps/customize-agent-step.tsx"
   - "components/agent-creation-handler.tsx"
-  - "features/workflows/model/factories/create-initial-agent-workflow.ts"
+  - "features/agents/api/agent-lifecycle.ts"
   - "features/workflows/model/execution-stage.ts"
   - "features/workflows/modules/editor/**"
   - "features/workflows/modules/editor/components/controls/save-button-group.tsx"
@@ -14,25 +14,17 @@ sources:
   - "features/workflows/ai/prompt/workflows-prompt-fragment.ts"
   - "features/chat/test/**"
   - "app/(main)/(routes)/agent/(routes)/[agentId]/components/menu/test-agent-button.tsx"
-last-verified: "2026-08-03"
+  - "phonely-db-svc/app/utils/workflow_starters.py"
+last-verified: "2026-12-14"
 ---
 
-Onboarding creates your organization, first agent, and a starter flow, then gives you a chance to call and customize that agent. Quick Start begins from that existing setup: your next job is to make the starter agent accurate for your business and reliable for one useful call experience.
+Start with the agent created during onboarding. If you're joining an existing workspace, select the agent you want to configure.
 
 ## Understand the starting point
 
-Your first agent includes a flow that can:
+Your first flow starts with a greeting. The default onboarding greeting is “Thank you for calling! How can I help you today?”
 
-- Answer business questions using connected knowledge
-- Collect the caller's name, phone number, and reason for calling when follow-up is needed
-- End the call after the caller has no more questions
-- Send a post-call email notification to the email used during onboarding
-
-Treat this as a working starting point, not a finished production agent. Review every instruction, destination, and fallback before using it with customers.
-
-<Info>
-  You do not need to create another agent just to follow this guide. If you are joining an existing workspace, select the agent you want to configure before continuing.
-</Info>
+The flow can use your agent's knowledge base. To collect caller details or send a follow-up email, add those steps to the flow.
 
 ## Learn the parts of an agent
 
@@ -86,9 +78,9 @@ Listen to the agent's current voice and confirm it fits the callers and situatio
 
 Keep shared behavior here. Instructions that apply only at one point in a call belong in that flow block instead.
 
-## 4. Customize the starter flow
+## 4. Build the flow
 
-Open **Call Flows**, select the starter flow, and trace it from the incoming-call trigger to each ending. Update the smallest complete path for your first call goal before adding more branches.
+Open **Call Flows** and select the agent's flow. Start with one complete conversation. For example, to take a message, ask for the caller's name, callback number, and reason for calling. Confirm the details before ending the call.
 
 For each block, confirm:
 

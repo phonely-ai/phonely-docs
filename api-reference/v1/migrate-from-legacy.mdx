@@ -17,7 +17,8 @@ sources:
   - "app/api/list-voices/**"
   - "app/api/import-number/**"
   - "app/api/agent-generations/**"
-last-verified: "2026-11-19"
+  - "services/admin-services/call-admin-service.ts"
+last-verified: "2026-12-14"
 ---
 
 The [legacy API](/api-reference/introduction) keeps working, so you can move to API v1 at your own pace. Both APIs read and change the same agents and calls, so you can move one endpoint at a time.
@@ -102,7 +103,8 @@ By default, the API v1 list shows calls whose `status` is `completed`, `ended`, 
 | `recordingUrl` | `GET /v1/calls/{id}/recording` |
 | `agentName` | `name` from `GET /v1/agents/{id}` |
 | `callStartedDateString`, `callEndedDateString` | Not returned. Format `started_at` and `ended_at` as you need. |
-| `topic`, `ai_success`, `dashboardUrl` | Not returned. |
+| `topic` | `topics`, a read-only array of topic labels. |
+| `ai_success`, `dashboardUrl` | Not returned. |
 
 ### Post-call outcome
 

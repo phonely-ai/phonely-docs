@@ -167,7 +167,6 @@
             "group": "TEST YOUR AGENT",
             "icon": "flask-conical",
             "pages": [
-              "testing/simulation-testing",
               "testing/ab-testing"
             ]
           },
@@ -364,6 +363,10 @@
     "/css/variables-table-alignment.css"
   ],
   "redirects": [
+    {
+      "source": "/testing/simulation-testing",
+      "destination": "/flow-editor/test-and-publish"
+    },
     {
       "source": "/billing-and-usage/usage-notifications",
       "destination": "/settings/overview"

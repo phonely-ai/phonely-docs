@@ -11,18 +11,19 @@ sources:
   - "features/agents/modules/guidelines/**"
   - "features/agents/modules/voice-picker/**"
   - "app/(main)/(routes)/agent/(routes)/[agentId]/components/content/knowledge-base/**"
-  - "features/workflows/model/factories/create-initial-agent-workflow.ts"
+  - "features/agents/api/agent-lifecycle.ts"
   - "features/workflows/modules/editor/components/flow-settings-modal.tsx"
   - "app/(main)/(routes)/agent/(routes)/[agentId]/components/content/agent-settings/components/setting-tabs/phone-numbers-tab.tsx"
   - "app/(main)/(routes)/agent/(routes)/[agentId]/components/content/agent-settings/components/blocked-phone-numbers-section.tsx"
   - "services/agents/blocked-numbers.ts"
-last-verified: "2026-11-16"
+  - "phonely-db-svc/app/utils/workflow_starters.py"
+last-verified: "2026-12-14"
 ---
 
 Agent Setup brings together the shared parts of one agent: how it sounds, how it should behave, what it knows, and the settings that apply across its calls. The agent's flows then determine what happens before, during, and after each call.
 
 <Tip>
-  If you completed onboarding, start with the agent and starter flow Phonely created for you. You do not need to create another agent to begin configuring it.
+  Onboarding creates your first agent with a greeting. Open its flow to add conversation steps and actions.
 </Tip>
 
 ## Understand the parts of an agent
@@ -74,7 +75,7 @@ An older entry flagged as missing its country code does not match incoming calls
 1. Review the agent created during onboarding.
 2. Choose a Voice and define the agent's Guidelines.
 3. Add only the knowledge sources the agent needs.
-4. Review the starter flow and adjust its conversation and actions.
-5. Review Agent Settings, then publish and test the flow before using it for live calls.
+4. Build the flow around your first call goal.
+5. Review Agent Settings and test the draft. After publishing, test the live version.
 
 For the complete first-call process, follow [Quick Start](/get-started/quick-start).

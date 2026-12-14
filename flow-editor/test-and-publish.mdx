@@ -20,7 +20,7 @@ sources:
   - "app/(main)/(routes)/agent/(routes)/[agentId]/components/menu/test-agent-button.tsx"
   - "features/workflows/modules/editor/hooks/use-live-test-block-follow.ts"
   - "features/workflows/modules/editor/hooks/use-follow-live-test-workflow.ts"
-last-verified: "2026-11-25"
+last-verified: "2026-12-14"
 ---
 
 Test the current draft while editing, then publish and switch the test to the live version. This separates fast feedback on unpublished changes from verification of the version callers will use.
@@ -106,9 +106,11 @@ Open the [Flow Checklist](/workflow-checklist) and resolve every error on a bloc
 
 Publishing can be unavailable when the flow has block errors, a block is not included in the current plan, your role cannot edit the flow, or a newer collaboration update must be resolved.
 
-Select the main **Publish** button to run a quick AI review. Its findings are advisory: inspect them in the Flow Checklist, ask Ask AI to help, or choose **Publish anyway** after deciding the draft is ready. The review waits up to eight seconds. If it is unavailable or not ready by then, publishing continues without it. Deterministic block errors still prevent publishing.
+Select **Publish** to run a quick AI review. If the review finds a problem, inspect it in the Flow Checklist, use Ask AI to investigate, or select **Publish anyway** if you're ready. If the review is unavailable or takes longer than eight seconds, publishing continues without it. Block errors still prevent publishing.
 
-On a flow that already has a published version, the review reports only serious problems that your draft introduces, worsens, or makes reachable. It does not repeat problems that were already there. It also reports a **Talk** exit that cannot be taken, such as an exit that requires a value the caller is never asked for or has refused to give. See [Require variables per exit](/blocks/flow-blocks/talk#require-variables-per-exit).
+If you see **The flow changed during the review**, the draft wasn't published. Check the latest changes and select **Publish** again.
+
+For a flow with a published version, the review focuses on serious problems that the draft introduces, makes worse, or makes reachable. For example, a **Talk** exit might require a value the caller is never asked for. See [Require variables per exit](/blocks/flow-blocks/talk#require-variables-per-exit).
 
 Publishing creates a version from the current draft and makes it live. The adjacent menu provides related version actions:
 

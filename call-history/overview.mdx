@@ -14,25 +14,22 @@ sources:
   - "features/calls/assistant-capability/lib/call-analysis-handoff.ts"
   - "features/calls/assistant-capability/services/get-call-details.ts"
   - "features/calls/model/runtime-trace/ivr-inputs.ts"
-  - "features/calls/model/call-topics.ts"
-last-verified: "2026-11-09"
+  - "features/calls/call-topics.ts"
+  - "features/calls/hooks/use-call-history-url-sync.ts"
+  - "features/experiments/modules/detail/experiment-detail.tsx"
+  - "features/calls/utils/call-experiment-text.ts"
+last-verified: "2026-12-14"
 ---
 
 Call History is the record of an agent's phone and web conversations. Use it to find a call, understand what happened, and inspect how the flow ran.
 
 ## Find a call
 
-Search by phone number or words from the call, or filter the list by fields such as:
+Search by phone number or words from the call. You can also filter by date, duration, call type, mode, status, end reason, outcome, topic, or sentiment.
 
-- date and duration;
-- call type and mode;
-- status and end reason;
-- outcome, topic, and sentiment; and
-- prompt version (admin only).
+Under **Analytics Fields**, select a category and the options you want to match. When topics are available, **Call Topics** appears first. The list includes older topic names, and the page link keeps your topic selection. You can still filter past calls by disabled categories and options.
 
-The filter popup groups configured category choices under **Analytics Fields**. Existing **Call Topics** appears alongside custom fields. Select the field's options to find matching calls; fields or options that have been disabled can still be used to find their historical calls. Numeric fields and Opportunity Analysis do not appear in this popup; Opportunity Analysis has its own review panel below.
-
-When you open Call History from a running A/B test, a capsule at the top of the list shows the selected test's name. Use its menu to switch between **All calls**, **Control calls**, and **Variant calls**, or to switch to another A/B test.
+Open an experiment and select **View calls**. In Call History, use the experiment menu to see all its calls or narrow the list to one version. For a classic A/B test, use the test menu to switch between all calls, the control, and the variant.
 
 Unanswered outbound dials show their specific telephony result instead of a generic failure: **No Answer**, **Busy**, and **Failed to Connect** appear as end reasons in the list and in a call's details, and you can filter for them alongside **Voicemail**.
 
@@ -44,12 +41,16 @@ Call Details keeps the transcript beside two review tabs:
 
 | Tab | Use it for |
 | --- | --- |
-| **Highlights** | Summary, sentiment, caller and end details, topics, outcome, actions, and time spent in blocks. Topics use the agent's Call Topics analytics field result when the call has one |
+| **Highlights** | Summary, sentiment, caller and end details, topics, outcome, actions, and time spent in blocks. Topics are read-only. **None** means the call has no topics |
 | **Blocks** | The ordered blocks and actions recorded while the call ran, including stored variables and available execution details |
+
+For a call in an experiment, **Highlights** shows the assigned version and, when scored, whether the call met the goal. In the call list, **Ran the Base** means the change couldn't be applied. **Not counted** means the experiment excluded the call from its results.
 
 For a completed call, use the audio player to hear the conversation while following the transcript. Transcript event separators identify non-conversational events where available. When the agent hangs up after completing a warm transfer, the transcript labels that step **Phonely Left Call** rather than **User Left Call**. When the agent navigated a phone menu during a warm transfer, the transfer step also lists the **IVR inputs** it sent, such as the digits it pressed or the phrases it spoke, with the time of each.
 
 Select a block or duration segment to move to the corresponding part of the transcript. This is useful when one Talk block contains several caller and agent turns.
+
+When a reply has knowledge base sources, hover over the source count in the transcript to see the file names. Each file counts once. In **Blocks**, open **References** for that reply to read the retrieved text. If only file names were recorded, you'll see those instead.
 
 In **Blocks**, a [**Code**](/blocks/data-and-automation-blocks/code) block's recorded data lists its **Inputs** first, then its **Output**, as separate labeled sections, with its standard output and error and the remaining execution details below. When a block did not record inputs, it says so instead.
 
@@ -63,11 +64,7 @@ Turn Opportunity Analysis on from the agent's **Settings > Analytics** tab. Choo
 
 ## Correct call classifications
 
-In **Highlights**, you can correct the detected sentiment. Calls using the legacy topic selector also let you add or remove configured topics. These changes update the call record used by filters and reporting.
-
-When a call has a result from the agent's **Call Topics** analytics field, Highlights shows those topics as read-only labels. Calls without that field result retain the legacy topic selector.
-
-If call review is enabled for your role, mark the call as a success or error after reviewing it. Calls flagged for review also show their review reasons and status.
+In **Highlights**, you can correct the sentiment used by filters and reports. To change how future calls are classified by topic, edit the agent's [Call Topics](/call-topics).
 
 ## Analyze a call with Ask AI
 
