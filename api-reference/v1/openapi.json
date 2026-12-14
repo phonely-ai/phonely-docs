@@ -665,6 +665,44 @@
         "title": "AgentComplianceSettingsUpdate",
         "type": "object"
       },
+      "AgentCreate": {
+        "additionalProperties": false,
+        "description": "A new agent.",
+        "properties": {
+          "greeting": {
+            "anyOf": [
+              {
+                "maxLength": 1000,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What the agent says when it answers a call: 1 to 1000 characters, without spaces at either end, which are dropped. Left out: `Thank you for calling <name>! How can I help you today?`",
+            "title": "Greeting"
+          },
+          "name": {
+            "description": "The name shown in the web app: 1 to 50 characters, without spaces at either end, which are dropped. It needn't be unique.",
+            "maxLength": 50,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "time_zone": {
+            "description": "The agent's time zone, as an IANA name such as `America/Los_Angeles`.",
+            "title": "Time Zone",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "time_zone"
+        ],
+        "title": "AgentCreate",
+        "type": "object"
+      },
       "AgentGuidelines": {
         "additionalProperties": false,
         "description": "How an agent behaves in conversation: its guideline sections and response style.",
@@ -1210,7 +1248,7 @@
                 "type": "null"
               }
             ],
-            "description": "The option's ID: lowercase letters, digits and underscores. Leave it out for a new option to get one made from its label. Keep an existing option's ID, or it becomes a new option.",
+            "description": "The option's ID: lowercase letters, digits and underscores. Send an existing option's ID to keep it; leave it out for a new option, and Phonely makes one from its label. An ID no option has is refused.",
             "title": "Id"
           },
           "is_enabled": {
@@ -1255,7 +1293,7 @@
                 "type": "null"
               }
             ],
-            "description": "The field's ID: lowercase letters, digits and underscores. Leave it out for a new field to get one made from its label. Keep an existing field's ID, or it becomes a new field.",
+            "description": "The field's ID: lowercase letters, digits and underscores. Send an existing field's ID to keep it; leave it out for a new field, and Phonely makes one from its label. An ID no field has is refused.",
             "title": "Id"
           },
           "is_enabled": {
@@ -1472,15 +1510,18 @@
                 "type": "null"
               }
             ],
-            "description": "The A/B arm that handled the call: `a`, the control, or `b`, the variant. `null` when the call took part in no experiment. Known values: `a`, `b`. More can be added, so handle values you don't recognize.",
+            "description": "The A/B arm that handled the call: `a`, the control, or `b` to `e`, a variant. `null` when the call took part in no experiment. Known values: `a`, `b`, `c`, `d`, `e`. More can be added, so handle values you don't recognize.",
             "title": "Experiment Arm",
             "x-extensible-enum": [
               "a",
-              "b"
+              "b",
+              "c",
+              "d",
+              "e"
             ]
           },
           "experiment_ids": {
-            "description": "The A/B experiments the call took part in: one on the variant arm, every experiment it was the shared control call of on the control arm. Empty when none.",
+            "description": "The A/B experiments the call took part in: one on a variant arm, every experiment it was the shared control call of on the control arm. Empty when none.",
             "items": {
               "type": "string"
             },
@@ -2168,15 +2209,18 @@
                 "type": "null"
               }
             ],
-            "description": "The A/B arm that handled the call: `a`, the control, or `b`, the variant. `null` when the call took part in no experiment. Known values: `a`, `b`. More can be added, so handle values you don't recognize.",
+            "description": "The A/B arm that handled the call: `a`, the control, or `b` to `e`, a variant. `null` when the call took part in no experiment. Known values: `a`, `b`, `c`, `d`, `e`. More can be added, so handle values you don't recognize.",
             "title": "Experiment Arm",
             "x-extensible-enum": [
               "a",
-              "b"
+              "b",
+              "c",
+              "d",
+              "e"
             ]
           },
           "experiment_ids": {
-            "description": "The A/B experiments the call took part in: one on the variant arm, every experiment it was the shared control call of on the control arm. Empty when none.",
+            "description": "The A/B experiments the call took part in: one on a variant arm, every experiment it was the shared control call of on the control arm. Empty when none.",
             "items": {
               "type": "string"
             },
@@ -5310,6 +5354,153 @@
         "x-permission": "read_agent",
         "x-scope": "organization",
         "x-stability-level": "stable"
+      },
+      "post": {
+        "description": "Create an agent. It starts with one flow that holds only its greeting. Add flows with\n`POST /v1/agents/{id}/flows`, or build and change them with Ask AI (`POST /v1/agents/{id}/assistant-sessions`);\ngive it a phone number in the web app.\n\nA 403 `agent_limit_reached` means the organization's plan has no room for another agent.",
+        "operationId": "create_agent",
+        "parameters": [
+          {
+            "description": "Optional. Must be the key's org.",
+            "in": "header",
+            "name": "Phonely-Organization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional. Must be the key's org.",
+              "title": "Phonely-Organization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Agent"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Phonely-Organization": {
+                "description": "The authorized organization for this request.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request is invalid: a malformed body, a bad or unknown field, or an unknown query parameter."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The API key is missing, invalid or revoked.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Always `Bearer`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "A read-only key can't make changes, and `Phonely-Organization` must name the key's organization."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limited. Retry after the number of seconds in `Retry-After`.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the request can be retried.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An unexpected error. Contact support with the request ID."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication, authorization or another required service is temporarily unavailable; or, as `query_timeout`, a read matched too much to finish in time: narrow its filters rather than retrying it as sent."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Create an agent",
+        "tags": [
+          "Agents"
+        ],
+        "x-permission": "write_agent",
+        "x-scope": "organization",
+        "x-stability-level": "beta",
+        "x-mint": {
+          "metadata": {
+            "tag": "Beta"
+          }
+        }
       }
     },
     "/v1/agents/{id}": {
@@ -6378,7 +6569,7 @@
     },
     "/v1/agents/{id}/duplicate": {
       "post": {
-        "description": "Copy an agent, with its flows and knowledge, into the same organization.\n\nTakes no request body. The copy is named `<name> (Copy)`. A 403 `agent_limit_reached` means the organization's\nplan has no room for another agent.",
+        "description": "Copy an agent, with its flows and knowledge, into this organization. The agent can be in any organization\nwhere you can change agents, this one included.\n\nTakes no request body. The copy is named `<name> (Copy)`. A 403 `agent_limit_reached` means this organization's\nplan has no room for another agent.",
         "operationId": "duplicate_agent",
         "parameters": [
           {
@@ -8702,7 +8893,7 @@
             }
           },
           {
-            "description": "Only calls that took part in this A/B experiment, on either arm, as a call's `experiment_ids` reports it.",
+            "description": "Only calls that took part in this A/B experiment, on any arm, as a call's `experiment_ids` reports it.",
             "in": "query",
             "name": "experiment_id",
             "required": false,
@@ -8716,7 +8907,7 @@
                   "type": "null"
                 }
               ],
-              "description": "Only calls that took part in this A/B experiment, on either arm, as a call's `experiment_ids` reports it.",
+              "description": "Only calls that took part in this A/B experiment, on any arm, as a call's `experiment_ids` reports it.",
               "title": "Experiment Id"
             }
           },
@@ -9175,7 +9366,7 @@
             }
           },
           {
-            "description": "Only calls that took part in this A/B experiment, on either arm, as a call's `experiment_ids` reports it.",
+            "description": "Only calls that took part in this A/B experiment, on any arm, as a call's `experiment_ids` reports it.",
             "in": "query",
             "name": "experiment_id",
             "required": false,
@@ -9189,7 +9380,7 @@
                   "type": "null"
                 }
               ],
-              "description": "Only calls that took part in this A/B experiment, on either arm, as a call's `experiment_ids` reports it.",
+              "description": "Only calls that took part in this A/B experiment, on any arm, as a call's `experiment_ids` reports it.",
               "title": "Experiment Id"
             }
           },
