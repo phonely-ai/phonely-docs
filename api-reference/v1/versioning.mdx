@@ -5,7 +5,7 @@ sources:
   - "phonely-db-svc/openapi/v1.json"
   - "phonely-db-svc/app/api/v1/_core/policy.py"
   - "phonely-db-svc/app/api/v1/_core/openapi.py"
-last-verified: "2026-11-19"
+last-verified: "2026-12-16"
 ---
 
 API v1 keeps working for the integrations built on it. Most endpoints are stable: they only gain things. A few are marked **Beta** while their shape settles, and those can still change, with notice.
@@ -28,6 +28,10 @@ Endpoints marked **Beta** in the reference work and are supported, but their req
 
 - Before a breaking change to a Beta endpoint, Phonely announces it in the [changelog](/api-reference/v1/changelog) at least 14 days ahead.
 - When a Beta endpoint's shape has settled, it becomes stable, and from then on it follows the stable rules.
+
+## Enterprise availability
+
+New endpoints can reach Phonely Enterprise later than other customers. An endpoint tagged **Enterprise coming soon** in the reference isn't available on Enterprise yet. The tag is removed once it is.
 
 ## Build an integration that keeps working
 

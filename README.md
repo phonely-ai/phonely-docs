@@ -53,15 +53,19 @@ Written documentation and the generated API reference have independent rolling P
 
 - `automation/docs-freshness` owns reviewed prose, navigation and the written-doc ledger. The production web app is
   its main source, with supporting service evidence where behavior requires it. Handwritten API guides stay reviewed prose.
-- `automation/api-reference` owns only `api-reference/v1/openapi.json` and `api-reference/v1/source.json`.
-  Its input must be `phonely-db-svc`'s committed customer `openapi/v1.json` at an immutable commit confirmed serving US production.
-  OpenClaw resolves the observed production version; neither the newest release nor an image-publishing job establishes it.
+- `automation/api-reference` owns only `api-reference/v1/openapi.json`, `api-reference/v1/source.json` and
+  `api-reference/v1/availability.json`. Its input must be `phonely-db-svc`'s committed customer `openapi/v1.json` at an
+  immutable commit confirmed serving US production, and for availability the commit confirmed serving Enterprise.
+  OpenClaw resolves each observed version; neither the newest release nor an image-publishing job establishes it.
 
 The source record describes the copied contract, not the latest deployment. It is excluded from Mintlify publication.
 It is separate from the written-doc review history, so a confirmed rollback can correct the reference without reversing
 past content reviews. The initial record identifies the existing launch copy; it does not assert today's deployment.
 
-The renderer adds only Mintlify Beta badges. Never hand-edit the generated copy or obtain it from an all-tier profile.
+The renderer adds only Mintlify tags (`x-mint.metadata.tag`): `Beta` for operations db-svc marks
+`x-stability-level: beta`, and `Enterprise coming soon` for operations in the US production contract that the Enterprise
+contract lacks. An operation with both reads `Beta · Enterprise coming soon`. Other environments, such as AU, are not
+tracked. Never hand-edit the generated copy or obtain it from an all-tier profile.
 App-only operations are excluded by the upstream customer-spec generator, not filtered by a second policy here.
 
 After fetching the source at the verified commit:
@@ -71,14 +75,26 @@ node scripts/sync-v1-openapi.mjs /tmp/v1.json --release v0.231.1 --commit <full-
 node scripts/sync-v1-openapi.mjs --check /tmp/v1.json
 ```
 
+Enterprise availability updates on its own schedule, from the source at the commit confirmed serving Enterprise. It
+records which operations that contract serves in `availability.json` and re-renders the existing copy:
+
+```bash
+node scripts/sync-v1-openapi.mjs --enterprise /tmp/v1-enterprise.json --release v0.230.0 --commit <full-source-commit>
+node scripts/sync-v1-openapi.mjs --check /tmp/v1.json --enterprise /tmp/v1-enterprise.json
+```
+
+Until `availability.json` exists, no Enterprise tags are rendered. Availability is per operation (method and path); a
+field-level difference in an operation both environments serve is not tagged.
+
 The updater must also verify that the release tag resolves to that commit and recheck the confirmed production contract
 before publishing its PR. `--check` without an upstream file validates local rendering and provenance consistency;
 it cannot independently establish GitHub source identity or production readiness. CI uses that offline mode; the updater
 must use the upstream-file check as well.
 
-Production detection belongs to OpenClaw. It reads existing US container identity, running and readiness metrics from
-Datadog, requires fresh matching coverage and a consistent published version over a 15-minute observation window,
-then resolves that tag to its immutable GitHub commit. Missing data or mixed versions postpone the update.
+Production detection belongs to OpenClaw. It reads existing US and Enterprise container identity, running and readiness
+metrics from Datadog, judging each environment from its own clusters so a lagging Enterprise never blocks US updates.
+For each environment it requires fresh matching coverage and a consistent published version over a 15-minute
+observation window, then resolves that tag to its immutable GitHub commit. Missing data or mixed versions postpone the update.
 This is observed runtime evidence for a reviewed docs PR, not certification of every deployment step.
 The docs repository and its CI need no Datadog credentials, deployment adapter or config-repository changes.
 
