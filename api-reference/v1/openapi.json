@@ -703,6 +703,54 @@
         "title": "AgentCreate",
         "type": "object"
       },
+      "AgentGreeting": {
+        "additionalProperties": false,
+        "description": "The opening text for inbound calls, before variable substitution.",
+        "properties": {
+          "agent_id": {
+            "description": "The agent's ID.",
+            "title": "Agent Id",
+            "type": "string"
+          },
+          "object": {
+            "const": "agent_greeting",
+            "default": "agent_greeting",
+            "description": "The type of this object, always `agent_greeting`.",
+            "title": "Object",
+            "type": "string"
+          },
+          "text": {
+            "description": "The configured greeting text. An empty string means no greeting.",
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "object",
+          "agent_id",
+          "text"
+        ],
+        "title": "AgentGreeting",
+        "type": "object"
+      },
+      "AgentGreetingUpdate": {
+        "additionalProperties": false,
+        "description": "A replacement greeting for the default inbound flow.",
+        "properties": {
+          "text": {
+            "description": "Plain text, 1 to 1000 characters after trimming surrounding whitespace. Replaces the entire greeting, including any variables in it.",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "AgentGreetingUpdate",
+        "type": "object"
+      },
       "AgentGuidelines": {
         "additionalProperties": false,
         "description": "How an agent behaves in conversation: its guideline sections and response style.",
@@ -2587,7 +2635,7 @@
         "additionalProperties": false,
         "properties": {
           "code": {
-            "description": "What went wrong, stable and machine-readable. Known values: `validation_failed`, `invalid_cursor`, `invalid_api_key`, `insufficient_access`, `organization_mismatch`, `forbidden`, `not_found`, `method_not_allowed`, `conflict`, `agent_limit_reached`, `agent_too_large`, `sms_setup_required`, `opportunity_analysis_not_set_up`, `billing_period_unavailable`, `precondition_failed`, `payload_too_large`, `unsupported_media_type`, `precondition_required`, `rate_limited`, `internal_error`, `knowledge_processing_failed`, `bad_gateway`, `service_unavailable`, `gateway_timeout`, `query_timeout`. More can be added, so handle values you don't recognize.",
+            "description": "What went wrong, stable and machine-readable. Known values: `validation_failed`, `invalid_cursor`, `invalid_api_key`, `insufficient_access`, `organization_mismatch`, `forbidden`, `not_found`, `method_not_allowed`, `conflict`, `agent_limit_reached`, `agent_too_large`, `sms_setup_required`, `ai_tier_restricted`, `opportunity_analysis_not_set_up`, `billing_period_unavailable`, `precondition_failed`, `payload_too_large`, `unsupported_media_type`, `precondition_required`, `rate_limited`, `internal_error`, `knowledge_processing_failed`, `bad_gateway`, `service_unavailable`, `gateway_timeout`, `query_timeout`. More can be added, so handle values you don't recognize.",
             "title": "Code",
             "type": "string",
             "x-extensible-enum": [
@@ -2603,6 +2651,7 @@
               "agent_limit_reached",
               "agent_too_large",
               "sms_setup_required",
+              "ai_tier_restricted",
               "opportunity_analysis_not_set_up",
               "billing_period_unavailable",
               "precondition_failed",
@@ -2795,6 +2844,150 @@
         ],
         "title": "GuidelineSectionUpdate",
         "type": "object"
+      },
+      "Invoice": {
+        "additionalProperties": false,
+        "description": "An invoice issued to the billing account that pays for an organization.",
+        "properties": {
+          "created_at": {
+            "description": "When the invoice was created.",
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "currency": {
+            "description": "The ISO 4217 currency code in lowercase, such as `usd`.",
+            "title": "Currency",
+            "type": "string"
+          },
+          "due_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "When payment is due. `null` when the invoice is charged to a payment method automatically.",
+            "title": "Due At"
+          },
+          "hosted_invoice_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The page to view and pay the invoice on. Anyone with the link can open it. `null` when it has none.",
+            "title": "Hosted Invoice Url"
+          },
+          "id": {
+            "description": "The invoice's ID.",
+            "title": "Id",
+            "type": "string"
+          },
+          "invoice_pdf_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The invoice's PDF. Anyone with the link can open it. `null` when it has none.",
+            "title": "Invoice Pdf Url"
+          },
+          "object": {
+            "const": "invoice",
+            "default": "invoice",
+            "description": "The type of this object, always `invoice`.",
+            "title": "Object",
+            "type": "string"
+          },
+          "period_end_at": {
+            "description": "When the period whose usage it bills ends. The same as `period_start_at` on a one-off invoice.",
+            "format": "date-time",
+            "title": "Period End At",
+            "type": "string"
+          },
+          "period_start_at": {
+            "description": "When the period whose usage it bills starts. A subscription fee on it is usually for the period after.",
+            "format": "date-time",
+            "title": "Period Start At",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/InvoiceStatus",
+            "description": "`open` awaits payment, `paid` is settled, and `uncollectible` is not expected to be paid."
+          },
+          "total": {
+            "description": "The total in the currency's smallest unit, such as cents, after discounts and taxes. Negative when it credits the customer.",
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "object",
+          "id",
+          "status",
+          "created_at",
+          "due_at",
+          "period_start_at",
+          "period_end_at",
+          "total",
+          "currency",
+          "hosted_invoice_url",
+          "invoice_pdf_url"
+        ],
+        "title": "Invoice",
+        "type": "object"
+      },
+      "InvoiceList": {
+        "additionalProperties": false,
+        "description": "An organization's invoices, newest first.",
+        "properties": {
+          "data": {
+            "description": "The items on this page.",
+            "items": {
+              "$ref": "#/components/schemas/Invoice"
+            },
+            "title": "Data",
+            "type": "array"
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Pass as `cursor` to get the next page. `null` on the last page.",
+            "title": "Next Cursor"
+          }
+        },
+        "required": [
+          "data",
+          "next_cursor"
+        ],
+        "title": "InvoiceList",
+        "type": "object"
+      },
+      "InvoiceStatus": {
+        "description": "Where an issued invoice stands. Known values: `open`, `paid`, `uncollectible`. More can be added, so handle values you don't recognize.",
+        "title": "InvoiceStatus",
+        "type": "string",
+        "x-extensible-enum": [
+          "open",
+          "paid",
+          "uncollectible"
+        ]
       },
       "JsonValue": {},
       "KnowledgeSource": {
@@ -3248,6 +3441,75 @@
           "next_cursor"
         ],
         "title": "OrganizationList",
+        "type": "object"
+      },
+      "PrecallCache": {
+        "additionalProperties": false,
+        "properties": {
+          "agent_id": {
+            "description": "The agent's ID.",
+            "title": "Agent Id",
+            "type": "string"
+          },
+          "expires_at": {
+            "description": "When the cached data expires unless replaced sooner.",
+            "format": "date-time",
+            "title": "Expires At",
+            "type": "string"
+          },
+          "object": {
+            "const": "precall_cache",
+            "default": "precall_cache",
+            "description": "The type of this object, always `precall_cache`.",
+            "title": "Object",
+            "type": "string"
+          }
+        },
+        "required": [
+          "object",
+          "agent_id",
+          "expires_at"
+        ],
+        "title": "PrecallCache",
+        "type": "object"
+      },
+      "PrecallCacheCreate": {
+        "additionalProperties": false,
+        "properties": {
+          "customer_phone_number": {
+            "description": "The caller's phone number in E.164 format, such as +14155550100. For calls identified by SIP URI, use the case-sensitive caller URI instead.",
+            "title": "Customer Phone Number",
+            "type": "string"
+          },
+          "variables": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "description": "Values keyed by the exact variable names in the Webhook block. Use strings, numbers, booleans or null. The names `phoneNumber` and `agentId` are reserved.",
+            "title": "Variables",
+            "type": "object"
+          }
+        },
+        "required": [
+          "customer_phone_number"
+        ],
+        "title": "PrecallCacheCreate",
         "type": "object"
       },
       "Pronunciation": {
@@ -6748,6 +7010,396 @@
         }
       }
     },
+    "/v1/agents/{id}/greeting": {
+      "get": {
+        "description": "Return the configured greeting for ordinary inbound calls, before variable substitution.\n\nAn enabled default inbound flow (First Flow in the web app) uses its published version, or its draft if\nit has no published version. Without an enabled default inbound flow or a greeting on its trigger, the\nagent's fallback greeting applies. An empty greeting means no greeting.",
+        "operationId": "get_agent_greeting",
+        "parameters": [
+          {
+            "description": "The agent's ID.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "The agent's ID.",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional. Must be the key's org.",
+            "in": "header",
+            "name": "Phonely-Organization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional. Must be the key's org.",
+              "title": "Phonely-Organization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentGreeting"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "ETag": {
+                "description": "The resource's current version. Send it as `If-Match` to change it only if it's unchanged.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Phonely-Organization": {
+                "description": "The authorized organization for this request.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request is invalid: a malformed body, a bad or unknown field, or an unknown query parameter."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The API key is missing, invalid or revoked.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Always `Bearer`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "`Phonely-Organization` must name the key's organization."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The resource doesn't exist, or belongs to another organization."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "`conflict`: the greeting cannot be read."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limited. Retry after the number of seconds in `Retry-After`.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the request can be retried.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An unexpected error. Contact support with the request ID."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication, authorization or another required service is temporarily unavailable; or, as `query_timeout`, a read matched too much to finish in time: narrow its filters rather than retrying it as sent."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Get an agent's inbound greeting",
+        "tags": [
+          "Agents"
+        ],
+        "x-mcp-tool": false,
+        "x-permission": "read_configuration",
+        "x-scope": "organization",
+        "x-stability-level": "beta",
+        "x-mint": {
+          "metadata": {
+            "tag": "Beta"
+          }
+        }
+      },
+      "patch": {
+        "description": "Replace the greeting in the draft of the default inbound flow and return the saved text.\n\nIf the flow has a published version, publish it again in the web app for calls to use the new greeting.\nAn enabled flow without a published version uses the new greeting from the next call. This operation\nnever publishes or enables the flow.\n\nOptional `If-Match` checks the draft greeting. A tag from GET protects an unpublished edit: if the draft\ndiffers from the greeting you read, the request returns `412` without changing it.",
+        "operationId": "update_agent_greeting",
+        "parameters": [
+          {
+            "description": "The agent's ID.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "The agent's ID.",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The `ETag` from your last read: the change is made only if the resource still has it, otherwise `412`. Optional, except that a change replacing a list needs it (`428` without it).",
+            "in": "header",
+            "name": "If-Match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The `ETag` from your last read: the change is made only if the resource still has it, otherwise `412`. Optional, except that a change replacing a list needs it (`428` without it).",
+              "title": "If-Match"
+            }
+          },
+          {
+            "description": "Optional. Must be the key's org.",
+            "in": "header",
+            "name": "Phonely-Organization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional. Must be the key's org.",
+              "title": "Phonely-Organization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AgentGreetingUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AgentGreeting"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "ETag": {
+                "description": "The resource's current version. Send it as `If-Match` to change it only if it's unchanged.",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "Phonely-Organization": {
+                "description": "The authorized organization for this request.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request is invalid: a malformed body, a bad or unknown field, or an unknown query parameter."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The API key is missing, invalid or revoked.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Always `Bearer`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "A read-only key can't make changes, and `Phonely-Organization` must name the key's organization."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The resource doesn't exist, or belongs to another organization."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "`conflict`: the default inbound flow cannot be edited or saved."
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "`If-Match` isn't the resource's current `ETag`: it changed since you read it."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limited. Retry after the number of seconds in `Retry-After`.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the request can be retried.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An unexpected error. Contact support with the request ID."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication, authorization or another required service is temporarily unavailable; or, as `query_timeout`, a read matched too much to finish in time: narrow its filters rather than retrying it as sent."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Update the default inbound flow's greeting",
+        "tags": [
+          "Agents"
+        ],
+        "x-mcp-tool": false,
+        "x-permission": "write_configuration",
+        "x-scope": "organization",
+        "x-stability-level": "beta",
+        "x-mint": {
+          "metadata": {
+            "tag": "Beta"
+          }
+        }
+      }
+    },
     "/v1/agents/{id}/guidelines": {
       "get": {
         "description": "An agent's guideline sections and response style.",
@@ -7843,6 +8495,178 @@
         "x-stability-level": "stable"
       }
     },
+    "/v1/agents/{id}/precall-cache": {
+      "post": {
+        "description": "Send data before the caller connects. The agent's Webhook block can read it on matching calls for two hours.\nEach request replaces all values for this agent and caller and restarts the two hours.\nSuccess confirms the local write. Delivery to other call clusters in the same region is asynchronous\nand best effort, so send the data before placing the call.",
+        "operationId": "create_precall_cache",
+        "parameters": [
+          {
+            "description": "The agent's ID.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "The agent's ID.",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional. Must be the key's org.",
+            "in": "header",
+            "name": "Phonely-Organization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional. Must be the key's org.",
+              "title": "Phonely-Organization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PrecallCacheCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PrecallCache"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Phonely-Organization": {
+                "description": "The authorized organization for this request.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request is invalid: a malformed body, a bad or unknown field, or an unknown query parameter."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The API key is missing, invalid or revoked.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Always `Bearer`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "A read-only key can't make changes, and `Phonely-Organization` must name the key's organization."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The resource doesn't exist, or belongs to another organization."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limited. Retry after the number of seconds in `Retry-After`.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the request can be retried.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An unexpected error. Contact support with the request ID."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication, authorization or another required service is temporarily unavailable; or, as `query_timeout`, a read matched too much to finish in time: narrow its filters rather than retrying it as sent."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Cache data for an incoming call",
+        "tags": [
+          "Agents"
+        ],
+        "x-mcp-tool": false,
+        "x-overwrites": true,
+        "x-permission": "write_call",
+        "x-scope": "organization",
+        "x-stability-level": "beta",
+        "x-mint": {
+          "metadata": {
+            "tag": "Beta"
+          }
+        }
+      }
+    },
     "/v1/agents/{id}/settings": {
       "get": {
         "description": "An agent's call, compliance and advanced settings.\n\nA setting nobody has changed shows the value calls use.",
@@ -8151,7 +8975,7 @@
                 }
               }
             },
-            "description": "`sms_setup_required`: texting after calls can't be turned on before one of the agent's phone numbers is registered for texting in the web app."
+            "description": "`sms_setup_required`: texting after calls can't be turned on before one of the agent's phone numbers is registered for texting in the web app. `ai_tier_restricted`: the agent's AI tier doesn't allow a value sent; the message says what it allows."
           },
           "412": {
             "content": {
@@ -8520,6 +9344,16 @@
               }
             },
             "description": "The resource doesn't exist, or belongs to another organization."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "`ai_tier_restricted`: the agent's AI tier doesn't allow a value sent; the message says what it allows."
           },
           "412": {
             "content": {
@@ -10703,6 +11537,12 @@
             },
             "description": "Successful Response",
             "headers": {
+              "ETag": {
+                "description": "The resource's current version. Send it as `If-Match` to change it only if it's unchanged.",
+                "schema": {
+                  "type": "string"
+                }
+              },
               "Phonely-Organization": {
                 "description": "The authorized organization for this request.",
                 "schema": {
@@ -10812,7 +11652,7 @@
         "x-stability-level": "stable"
       },
       "patch": {
-        "description": "Change a knowledge source's name, its text, or whether calls use it.\n\nA file's name and content can't be changed.",
+        "description": "Change a knowledge source's name, its text, or whether calls use it.\n\nA file's name and content can't be changed. To avoid overwriting a newer edit, send the ETag from your read\nas If-Match.",
         "operationId": "update_knowledge_source",
         "parameters": [
           {
@@ -10824,6 +11664,24 @@
               "description": "The knowledge source's ID.",
               "title": "Id",
               "type": "string"
+            }
+          },
+          {
+            "description": "The `ETag` from your last read: the change is made only if the resource still has it, otherwise `412`. Optional, except that a change replacing a list needs it (`428` without it).",
+            "in": "header",
+            "name": "If-Match",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "The `ETag` from your last read: the change is made only if the resource still has it, otherwise `412`. Optional, except that a change replacing a list needs it (`428` without it).",
+              "title": "If-Match"
             }
           },
           {
@@ -10866,6 +11724,12 @@
             },
             "description": "Successful Response",
             "headers": {
+              "ETag": {
+                "description": "The resource's current version. Send it as `If-Match` to change it only if it's unchanged.",
+                "schema": {
+                  "type": "string"
+                }
+              },
               "Phonely-Organization": {
                 "description": "The authorized organization for this request.",
                 "schema": {
@@ -10921,6 +11785,16 @@
               }
             },
             "description": "The resource doesn't exist, or belongs to another organization."
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "`If-Match` isn't the resource's current `ETag`: it changed since you read it."
           },
           "429": {
             "content": {
@@ -11462,6 +12336,198 @@
         "x-permission": "read_organization",
         "x-scope": "organization",
         "x-stability-level": "stable"
+      }
+    },
+    "/v1/organizations/{id}/invoices": {
+      "get": {
+        "description": "The invoices issued to the billing account that pays for the organization, newest first. They cover every\norganization it pays for. Drafts and voided invoices aren't listed.\n\nAn API key can read them, and of the organization's people only its owner and admins.",
+        "operationId": "list_organization_invoices",
+        "parameters": [
+          {
+            "description": "The organization's ID.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "description": "The organization's ID.",
+              "title": "Id",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Invoices per page, 1 to 100.",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "description": "Invoices per page, 1 to 100.",
+              "maximum": 100,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "`next_cursor` from the previous page.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "`next_cursor` from the previous page.",
+              "title": "Cursor"
+            }
+          },
+          {
+            "description": "Optional. Must be the key's org.",
+            "in": "header",
+            "name": "Phonely-Organization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional. Must be the key's org.",
+              "title": "Phonely-Organization"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvoiceList"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Phonely-Organization": {
+                "description": "The authorized organization for this request.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request is invalid: a malformed body, a bad or unknown field, or an unknown query parameter."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The API key is missing, invalid or revoked.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Always `Bearer`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "`Phonely-Organization` must name the key's organization."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The resource doesn't exist, or belongs to another organization."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limited. Retry after the number of seconds in `Retry-After`.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the request can be retried.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An unexpected error. Contact support with the request ID."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication, authorization or another required service is temporarily unavailable; or, as `query_timeout`, a read matched too much to finish in time: narrow its filters rather than retrying it as sent."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "List an organization's invoices",
+        "tags": [
+          "Organizations"
+        ],
+        "x-permission": "read_invoices",
+        "x-scope": "organization",
+        "x-stability-level": "beta",
+        "x-mint": {
+          "metadata": {
+            "tag": "Beta"
+          }
+        }
       }
     },
     "/v1/organizations/{id}/usage": {
