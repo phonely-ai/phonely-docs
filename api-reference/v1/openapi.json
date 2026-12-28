@@ -1693,6 +1693,11 @@
             "title": "Object",
             "type": "string"
           },
+          "organization_id": {
+            "description": "The organization the call belongs to: its agent's.",
+            "title": "Organization Id",
+            "type": "string"
+          },
           "outcome": {
             "anyOf": [
               {
@@ -1869,6 +1874,7 @@
           "object",
           "id",
           "agent_id",
+          "organization_id",
           "type",
           "status",
           "ended_reason",
@@ -1977,7 +1983,7 @@
       },
       "CallCounts": {
         "additionalProperties": false,
-        "description": "How many calls match the filters, in all, by value and by agent.",
+        "description": "How many calls match the filters, in all, by value, by agent and by organization.",
         "properties": {
           "agent": {
             "description": "Matching calls by agent, most first.",
@@ -2001,6 +2007,14 @@
             "description": "The type of this object, always `call_counts`.",
             "title": "Object",
             "type": "string"
+          },
+          "organization": {
+            "description": "Matching calls by the organization the agent belongs to now, most first. Counts within one organization list only that one.",
+            "items": {
+              "$ref": "#/components/schemas/CallOrganizationCount"
+            },
+            "title": "Organization",
+            "type": "array"
           },
           "outcome": {
             "description": "Matching calls by `outcome`, most first.",
@@ -2048,7 +2062,8 @@
           "ended_reason",
           "sentiment",
           "outcome",
-          "agent"
+          "agent",
+          "organization"
         ],
         "title": "CallCounts",
         "type": "object"
@@ -2082,6 +2097,41 @@
           "next_cursor"
         ],
         "title": "CallList",
+        "type": "object"
+      },
+      "CallOrganizationCount": {
+        "additionalProperties": false,
+        "description": "How many matching calls one organization's agents had.",
+        "properties": {
+          "count": {
+            "description": "How many matching calls its agents had.",
+            "title": "Count",
+            "type": "integer"
+          },
+          "id": {
+            "description": "The organization's ID.",
+            "title": "Id",
+            "type": "string"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The organization's name. `null` when it no longer exists.",
+            "title": "Name"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "count"
+        ],
+        "title": "CallOrganizationCount",
         "type": "object"
       },
       "CallRecording": {
@@ -2304,6 +2354,11 @@
             "title": "Object",
             "type": "string"
           },
+          "organization_id": {
+            "description": "The organization the call belongs to: its agent's.",
+            "title": "Organization Id",
+            "type": "string"
+          },
           "outcome": {
             "anyOf": [
               {
@@ -2453,6 +2508,7 @@
           "object",
           "id",
           "agent_id",
+          "organization_id",
           "type",
           "status",
           "ended_reason",
@@ -3441,6 +3497,88 @@
           "next_cursor"
         ],
         "title": "OrganizationList",
+        "type": "object"
+      },
+      "PhoneNumber": {
+        "additionalProperties": false,
+        "properties": {
+          "agent_id": {
+            "description": "ID of the agent assigned to this number.",
+            "title": "Agent Id",
+            "type": "string"
+          },
+          "id": {
+            "description": "The phone number in E.164 format.",
+            "title": "Id",
+            "type": "string"
+          },
+          "is_primary": {
+            "description": "Whether this is the agent's primary number.",
+            "title": "Is Primary",
+            "type": "boolean"
+          },
+          "object": {
+            "const": "phone_number",
+            "default": "phone_number",
+            "description": "The type of this object, always `phone_number`.",
+            "title": "Object",
+            "type": "string"
+          }
+        },
+        "required": [
+          "object",
+          "id",
+          "agent_id",
+          "is_primary"
+        ],
+        "title": "PhoneNumber",
+        "type": "object"
+      },
+      "PhoneNumberImport": {
+        "additionalProperties": false,
+        "properties": {
+          "agent_id": {
+            "description": "ID of the agent that will answer calls to this number.",
+            "title": "Agent Id",
+            "type": "string"
+          },
+          "phone_number": {
+            "description": "The number in E.164 format, such as +14155550100.",
+            "pattern": "^\\+[1-9][0-9]{6,14}$",
+            "title": "Phone Number",
+            "type": "string"
+          },
+          "provider": {
+            "const": "twilio",
+            "description": "The carrier that hosts your number.",
+            "title": "Provider",
+            "type": "string"
+          },
+          "twilio_account_sid": {
+            "description": "SID of the Twilio account that holds the number.",
+            "pattern": "^AC[0-9a-fA-F]{32}$",
+            "title": "Twilio Account Sid",
+            "type": "string",
+            "writeOnly": true
+          },
+          "twilio_auth_token": {
+            "description": "Auth token for that Twilio account. Never returned.",
+            "format": "password",
+            "maxLength": 256,
+            "minLength": 1,
+            "title": "Twilio Auth Token",
+            "type": "string",
+            "writeOnly": true
+          }
+        },
+        "required": [
+          "agent_id",
+          "phone_number",
+          "provider",
+          "twilio_account_sid",
+          "twilio_auth_token"
+        ],
+        "title": "PhoneNumberImport",
         "type": "object"
       },
       "PrecallCache": {
@@ -5083,7 +5221,7 @@
             "type": "string"
           },
           "value": {
-            "description": "Its value, as recorded.",
+            "description": "Its value, as recorded. For a custom variable that the flow sets itself, it can be `***hidden: fixed variable***`, or for AI apps `***hidden: may be a fixed variable***`: the variable had a value. Credentials Phonely recognizes are replaced with `***` (best effort).",
             "title": "Value"
           }
         },
@@ -5454,7 +5592,7 @@
   "paths": {
     "/v1/agents": {
       "get": {
-        "description": "The organization's agents, ordered by name, then `id`.",
+        "description": "The organization's agents, ordered by name, then `id`, optionally only those whose name contains some text.",
         "operationId": "list_agents",
         "parameters": [
           {
@@ -5487,6 +5625,47 @@
               ],
               "description": "`next_cursor` from the previous page.",
               "title": "Cursor"
+            }
+          },
+          {
+            "description": "Only those whose name contains this, ignoring case, such as `engage` for \"Engage CX\". If nothing matches, try a shorter part, such as one word.",
+            "in": "query",
+            "name": "name_contains",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 100,
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only those whose name contains this, ignoring case, such as `engage` for \"Engage CX\". If nothing matches, try a shorter part, such as one word.",
+              "title": "Name Contains"
+            }
+          },
+          {
+            "description": "Return only these fields of each item, which keeps a long list small. Repeat for several. Without it, items are whole. Any of `object`, `id`, `name`, `phone_number`, `web_url`.",
+            "in": "query",
+            "name": "fields",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Return only these fields of each item, which keeps a long list small. Repeat for several. Without it, items are whole. Any of `object`, `id`, `name`, `phone_number`, `web_url`.",
+              "title": "Fields"
             }
           },
           {
@@ -5613,6 +5792,9 @@
         "tags": [
           "Agents"
         ],
+        "x-mcp": {
+          "tool": "get_agents"
+        },
         "x-permission": "read_agent",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -5755,6 +5937,10 @@
         "tags": [
           "Agents"
         ],
+        "x-mcp": {
+          "action": "create",
+          "tool": "change_agents"
+        },
         "x-permission": "write_agent",
         "x-scope": "organization",
         "x-stability-level": "beta",
@@ -5921,6 +6107,9 @@
         "tags": [
           "Agents"
         ],
+        "x-mcp": {
+          "tool": "get_agents"
+        },
         "x-permission": "read_agent",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -6118,6 +6307,10 @@
         "tags": [
           "Agents"
         ],
+        "x-mcp": {
+          "action": "rename",
+          "tool": "change_agents"
+        },
         "x-permission": "write_agent",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -6273,6 +6466,10 @@
         "tags": [
           "Agents"
         ],
+        "x-mcp": {
+          "include": "blocked_numbers",
+          "tool": "get_agents"
+        },
         "x-permission": "read_configuration",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -6436,6 +6633,10 @@
         "tags": [
           "Agents"
         ],
+        "x-mcp": {
+          "action": "update_blocked_numbers",
+          "tool": "change_agents"
+        },
         "x-permission": "write_configuration",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -6597,6 +6798,10 @@
         "tags": [
           "Agents"
         ],
+        "x-mcp": {
+          "include": "call_analysis",
+          "tool": "get_agents"
+        },
         "x-permission": "read_configuration",
         "x-scope": "organization",
         "x-stability-level": "beta",
@@ -6819,6 +7024,10 @@
         "tags": [
           "Agents"
         ],
+        "x-mcp": {
+          "action": "update_call_analysis",
+          "tool": "change_agents"
+        },
         "x-permission": "write_configuration",
         "x-scope": "organization",
         "x-stability-level": "beta",
@@ -6999,6 +7208,10 @@
         "tags": [
           "Agents"
         ],
+        "x-mcp": {
+          "action": "duplicate",
+          "tool": "change_agents"
+        },
         "x-permission": "write_agent",
         "x-rate-class": "expensive",
         "x-scope": "organization",
@@ -7176,7 +7389,10 @@
         "tags": [
           "Agents"
         ],
-        "x-mcp-tool": false,
+        "x-mcp": {
+          "include": "greeting",
+          "tool": "get_agents"
+        },
         "x-permission": "read_configuration",
         "x-scope": "organization",
         "x-stability-level": "beta",
@@ -7389,7 +7605,10 @@
         "tags": [
           "Agents"
         ],
-        "x-mcp-tool": false,
+        "x-mcp": {
+          "action": "update_greeting",
+          "tool": "change_agents"
+        },
         "x-permission": "write_configuration",
         "x-scope": "organization",
         "x-stability-level": "beta",
@@ -7556,6 +7775,10 @@
         "tags": [
           "Agents"
         ],
+        "x-mcp": {
+          "include": "guidelines",
+          "tool": "get_agents"
+        },
         "x-permission": "read_configuration",
         "x-scope": "organization",
         "x-stability-level": "beta",
@@ -7768,6 +7991,10 @@
         "tags": [
           "Agents"
         ],
+        "x-mcp": {
+          "action": "update_guidelines",
+          "tool": "change_agents"
+        },
         "x-permission": "write_configuration",
         "x-scope": "organization",
         "x-stability-level": "beta",
@@ -7824,6 +8051,27 @@
               ],
               "description": "`next_cursor` from the previous page.",
               "title": "Cursor"
+            }
+          },
+          {
+            "description": "Return only these fields of each item, which keeps a long list small. Repeat for several. Without it, items are whole. Any of `object`, `id`, `agent_id`, `type`, `name`, `is_active`, `url`.",
+            "in": "query",
+            "name": "fields",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Return only these fields of each item, which keeps a long list small. Repeat for several. Without it, items are whole. Any of `object`, `id`, `agent_id`, `type`, `name`, `is_active`, `url`.",
+              "title": "Fields"
             }
           },
           {
@@ -7960,6 +8208,9 @@
         "tags": [
           "Knowledge sources"
         ],
+        "x-mcp": {
+          "tool": "get_knowledge"
+        },
         "x-permission": "read_knowledge",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -8133,6 +8384,11 @@
         "tags": [
           "Knowledge sources"
         ],
+        "x-max-request-bytes": 8065536,
+        "x-mcp": {
+          "action": "add_document",
+          "tool": "change_knowledge"
+        },
         "x-permission": "write_knowledge",
         "x-rate-class": "expensive",
         "x-scope": "organization",
@@ -8141,7 +8397,7 @@
     },
     "/v1/agents/{id}/knowledge-sources/files": {
       "post": {
-        "description": "Upload a file to an agent's knowledge: one PDF, DOCX, TXT or CSV file, up to 25 MiB.",
+        "description": "Upload a file to an agent's knowledge: one PDF, DOCX, TXT or CSV file, up to 25 MiB and 2,000,000 characters of text.",
         "operationId": "create_agent_knowledge_file",
         "parameters": [
           {
@@ -8181,7 +8437,7 @@
                 "additionalProperties": false,
                 "properties": {
                   "file": {
-                    "description": "One PDF, DOCX, TXT or CSV file, at most 25 MiB.",
+                    "description": "One PDF, DOCX, TXT or CSV file, at most 25 MiB (and at most 2,000,000 characters of text).",
                     "format": "binary",
                     "type": "string"
                   }
@@ -8270,7 +8526,7 @@
                 }
               }
             },
-            "description": "`payload_too_large`: the file exceeds 25 MiB."
+            "description": "`payload_too_large`: the file exceeds 25 MiB or 2,000,000 characters of text."
           },
           "415": {
             "content": {
@@ -8341,7 +8597,10 @@
           "Knowledge sources"
         ],
         "x-max-request-bytes": 26279936,
-        "x-mcp-tool": false,
+        "x-mcp-exclusion": {
+          "detail": "Its body is a file's bytes. `change_knowledge` adds text.",
+          "reason": "binary"
+        },
         "x-permission": "write_knowledge",
         "x-rate-class": "expensive",
         "x-scope": "organization",
@@ -8490,6 +8749,10 @@
         "tags": [
           "Agents"
         ],
+        "x-mcp": {
+          "include": "organization",
+          "tool": "get_agents"
+        },
         "x-permission": "discover_organizations",
         "x-scope": "principal",
         "x-stability-level": "stable"
@@ -8655,7 +8918,10 @@
         "tags": [
           "Agents"
         ],
-        "x-mcp-tool": false,
+        "x-mcp-exclusion": {
+          "detail": "It feeds data into a live call, which only the web app and direct integrations may do.",
+          "reason": "refused"
+        },
         "x-overwrites": true,
         "x-permission": "write_call",
         "x-scope": "organization",
@@ -8823,6 +9089,10 @@
         "tags": [
           "Agents"
         ],
+        "x-mcp": {
+          "include": "settings",
+          "tool": "get_agents"
+        },
         "x-permission": "read_configuration",
         "x-scope": "organization",
         "x-stability-level": "beta",
@@ -9035,6 +9305,10 @@
         "tags": [
           "Agents"
         ],
+        "x-mcp": {
+          "action": "update_settings",
+          "tool": "change_agents"
+        },
         "x-permission": "write_configuration",
         "x-scope": "organization",
         "x-stability-level": "beta",
@@ -9201,6 +9475,10 @@
         "tags": [
           "Agents"
         ],
+        "x-mcp": {
+          "include": "voice",
+          "tool": "get_agents"
+        },
         "x-permission": "read_configuration",
         "x-scope": "organization",
         "x-stability-level": "beta",
@@ -9423,6 +9701,10 @@
         "tags": [
           "Agents"
         ],
+        "x-mcp": {
+          "action": "update_voice",
+          "tool": "change_agents"
+        },
         "x-permission": "write_configuration",
         "x-scope": "organization",
         "x-stability-level": "beta",
@@ -9435,7 +9717,7 @@
     },
     "/v1/calls": {
       "get": {
-        "description": "One agent's calls, newest first.\n\nPages follow `started_at`, newest first, then `id`; calls without a start time come last. Filters combine\nwith AND, and the values of a repeated filter combine with OR. A page that matches too much to read in time\nanswers 503 `query_timeout`: narrow the filters, such as a shorter time range for `transcript_contains`,\nrather than retrying it as sent.",
+        "description": "The organization's calls, or one agent's, newest first.\n\nPages follow `started_at`, newest first, then `id`; one agent's calls without a start time come last. Without\n`agent_id`, a list leaves out deleted agents' calls, which `GET /v1/calls/counts` counts. Filters combine\nwith AND, and the values of a repeated filter combine with OR. A page that matches too much to read in time\nanswers 503 `query_timeout`: narrow the filters, such as a shorter time range for `transcript_contains`,\nrather than retrying it as sent.\n\nTo read many calls, name the `fields` you use and ask for pages of 500: whole calls are about 250 tokens each.",
         "operationId": "list_calls",
         "parameters": [
           {
@@ -9471,15 +9753,22 @@
             }
           },
           {
-            "description": "The agent whose calls to read.",
+            "description": "Only this agent's calls. Without it, the calls of every agent in the organization, which needs `started_from`, at most 31 days before `started_before` (or now).",
             "in": "query",
             "name": "agent_id",
-            "required": true,
+            "required": false,
             "schema": {
-              "description": "The agent whose calls to read.",
-              "minLength": 1,
-              "title": "Agent Id",
-              "type": "string"
+              "anyOf": [
+                {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Only this agent's calls. Without it, the calls of every agent in the organization, which needs `started_from`, at most 31 days before `started_before` (or now).",
+              "title": "Agent Id"
             }
           },
           {
@@ -9803,6 +10092,39 @@
             }
           },
           {
+            "description": "Leave out the calls of agents with HIPAA enabled, which AI apps aren't given. Only without `agent_id`.",
+            "in": "query",
+            "name": "exclude_hipaa_agents",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Leave out the calls of agents with HIPAA enabled, which AI apps aren't given. Only without `agent_id`.",
+              "title": "Exclude Hipaa Agents",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Return only these fields of each item, which keeps a long list small. Repeat for several. Without it, items are whole. Any of `object`, `id`, `agent_id`, `organization_id`, `type`, `status`, `ended_reason`, `business_phone_number`, `customer_phone_number`, `started_at`, `ended_at`, `duration_seconds`, `outcome`, `sentiment`, `summary`, `topics`, `campaign_id`, `is_read`, `user_review`, `failure_reason`, `experiment_ids`, `experiment_arm`, `warm_transfer_started_at`, `web_url`.",
+            "in": "query",
+            "name": "fields",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Return only these fields of each item, which keeps a long list small. Repeat for several. Without it, items are whole. Any of `object`, `id`, `agent_id`, `organization_id`, `type`, `status`, `ended_reason`, `business_phone_number`, `customer_phone_number`, `started_at`, `ended_at`, `duration_seconds`, `outcome`, `sentiment`, `summary`, `topics`, `campaign_id`, `is_read`, `user_review`, `failure_reason`, `experiment_ids`, `experiment_arm`, `warm_transfer_started_at`, `web_url`.",
+              "title": "Fields"
+            }
+          },
+          {
             "description": "Optional. Must be the key's org.",
             "in": "header",
             "name": "Phonely-Organization",
@@ -9926,6 +10248,9 @@
         "tags": [
           "Calls"
         ],
+        "x-mcp": {
+          "tool": "get_calls"
+        },
         "x-permission": "read_call",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -9933,7 +10258,7 @@
     },
     "/v1/calls/counts": {
       "get": {
-        "description": "How many of the organization's calls match, or one agent's: in all, and by status, type, ended reason,\nsentiment, outcome and agent.\n\nTakes the filters of `GET /v1/calls`, with `agent_id` optional, and counts every call that list would page\nthrough. Each breakdown lists the values some matching call holds, most calls first: every one for one agent,\nthe 50 with the most for the organization. A call with no value for one, such as no sentiment yet, is in\n`total_count` but in none of that breakdown's entries. To match the web app's Performance page, set `status` to\n`completed` and `ended`, and `type` to every type but `web_call`. One agent's counts with only `status` set can be\nup to 12 minutes old. Counts that can't be read in time answer 503 `query_timeout`: narrow the filters, such as a\nshorter time range.",
+        "description": "How many of the organization's calls match, or one agent's: in all, and by status, type, ended reason,\nsentiment, outcome, agent and organization.\n\nTakes the filters of `GET /v1/calls` and counts every call that list would page through, plus, without\n`agent_id`, deleted agents' calls. Each breakdown lists the values some matching call holds, most calls first:\nevery one for one agent, the 50 with the most for the organization. A call with no value for one, such as no\nsentiment yet, is in `total_count` but in none of that breakdown's entries. To match the web app's Performance\npage, set `status` to `completed` and `ended`, and `type` to every type but `web_call`. One agent's counts with\nonly `status` set can be up to 12 minutes old. Counts that can't be read in time answer 503 `query_timeout`:\nnarrow the filters, such as a shorter time range.",
         "operationId": "get_call_counts",
         "parameters": [
           {
@@ -10276,6 +10601,18 @@
             }
           },
           {
+            "description": "Leave out the calls of agents with HIPAA enabled, which AI apps aren't given. Only without `agent_id`.",
+            "in": "query",
+            "name": "exclude_hipaa_agents",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Leave out the calls of agents with HIPAA enabled, which AI apps aren't given. Only without `agent_id`.",
+              "title": "Exclude Hipaa Agents",
+              "type": "boolean"
+            }
+          },
+          {
             "description": "Optional. Must be the key's org.",
             "in": "header",
             "name": "Phonely-Organization",
@@ -10399,6 +10736,10 @@
         "tags": [
           "Calls"
         ],
+        "x-mcp": {
+          "tool": "get_calls",
+          "view": "counts"
+        },
         "x-permission": "read_call",
         "x-rate-class": "expensive",
         "x-scope": "organization",
@@ -10555,6 +10896,9 @@
         "tags": [
           "Calls"
         ],
+        "x-mcp": {
+          "tool": "get_calls"
+        },
         "x-permission": "read_call",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -10718,6 +11062,9 @@
         "tags": [
           "Calls"
         ],
+        "x-mcp": {
+          "tool": "update_call"
+        },
         "x-permission": "write_call",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -10873,6 +11220,10 @@
         "tags": [
           "Calls"
         ],
+        "x-mcp": {
+          "include": "conversation",
+          "tool": "get_calls"
+        },
         "x-permission": "read_call",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -11020,6 +11371,10 @@
         "tags": [
           "Calls"
         ],
+        "x-mcp": {
+          "include": "organization",
+          "tool": "get_calls"
+        },
         "x-permission": "discover_organizations",
         "x-scope": "principal",
         "x-stability-level": "stable"
@@ -11175,6 +11530,10 @@
         "tags": [
           "Calls"
         ],
+        "x-mcp": {
+          "include": "recording",
+          "tool": "get_calls"
+        },
         "x-permission": "read_call",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -11182,7 +11541,7 @@
     },
     "/v1/calls/{id}/transcript": {
       "get": {
-        "description": "Everything that happened on a call, step by step: the turns the agent and the customer spoke, the flows it\nentered and the blocks it chose, the variables it stored, the knowledge it retrieved, the actions the flow ran,\nand events on the line such as transfers. The call's conversation (`GET /v1/calls/{id}/conversation`) holds only\nwhat was said.\n\nEach entry sets the one object its `type` names. A call in progress has a partial transcript.\n\nActions include recorded details for API requests, code, transfers, texts, emails, and more. Request details\nmay contain template placeholders. Credentials Phonely recognizes are replaced with `***`: by their name (such\nas `api_key` or `password`) or their format (such as a Stripe or OpenAI key). This is best effort: a secret under\na name and in a format that don't say so can show, so keep credentials in a block's headers: every header value\nexcept plain ones such as `Content-Type` is always masked.",
+        "description": "Everything that happened on a call, step by step: the turns the agent and the customer spoke, the flows it\nentered and the blocks it chose, the variables it stored, the knowledge it retrieved, the actions the flow ran,\nand events on the line such as transfers. The call's conversation (`GET /v1/calls/{id}/conversation`) holds only\nwhat was said.\n\nEach entry sets the one object its `type` names. A call in progress has a partial transcript.\n\nActions include recorded details for API requests, code, transfers, texts, emails, and more. Request details\nmay contain template placeholders. Credentials Phonely recognizes are replaced with `***`: by their name (such\nas `api_key` or `password`) or their format (such as a Stripe or OpenAI key). This is best effort: a secret under\na name and in a format that don't say so can show, so keep credentials in a block's headers: every header value\nexcept plain ones such as `Content-Type` is always masked. The value of a custom variable that the flow sets itself\nis `***hidden: fixed variable***` when the call ran a published version of the flow. For a call that ran a draft, AI\napps get `***hidden: may be a fixed variable***` for a value that the call isn't known to have collected.",
         "operationId": "get_call_transcript",
         "parameters": [
           {
@@ -11330,6 +11689,10 @@
         "tags": [
           "Calls"
         ],
+        "x-mcp": {
+          "include": "transcript",
+          "tool": "get_calls"
+        },
         "x-permission": "read_call",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -11488,6 +11851,10 @@
         "tags": [
           "Knowledge sources"
         ],
+        "x-mcp": {
+          "action": "knowledge_source",
+          "tool": "delete"
+        },
         "x-permission": "write_knowledge",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -11647,6 +12014,9 @@
         "tags": [
           "Knowledge sources"
         ],
+        "x-mcp": {
+          "tool": "get_knowledge"
+        },
         "x-permission": "read_knowledge",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -11854,6 +12224,11 @@
         "tags": [
           "Knowledge sources"
         ],
+        "x-max-request-bytes": 8065536,
+        "x-mcp": {
+          "action": "update",
+          "tool": "change_knowledge"
+        },
         "x-permission": "write_knowledge",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -12019,7 +12394,10 @@
         "tags": [
           "Knowledge sources"
         ],
-        "x-mcp-tool": false,
+        "x-mcp": {
+          "include": "download",
+          "tool": "get_knowledge"
+        },
         "x-permission": "read_knowledge",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -12060,6 +12438,27 @@
               ],
               "description": "`next_cursor` from the previous page.",
               "title": "Cursor"
+            }
+          },
+          {
+            "description": "Return only these fields of each item, which keeps a long list small. Repeat for several. Without it, items are whole. Any of `object`, `id`, `name`.",
+            "in": "query",
+            "name": "fields",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Return only these fields of each item, which keeps a long list small. Repeat for several. Without it, items are whole. Any of `object`, `id`, `name`.",
+              "title": "Fields"
             }
           },
           {
@@ -12178,6 +12577,9 @@
         "tags": [
           "Organizations"
         ],
+        "x-mcp": {
+          "tool": "get_organizations"
+        },
         "x-permission": "discover_organizations",
         "x-scope": "principal",
         "x-stability-level": "stable"
@@ -12333,6 +12735,9 @@
         "tags": [
           "Organizations"
         ],
+        "x-mcp": {
+          "tool": "get_organizations"
+        },
         "x-permission": "read_organization",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -12384,6 +12789,27 @@
               ],
               "description": "`next_cursor` from the previous page.",
               "title": "Cursor"
+            }
+          },
+          {
+            "description": "Return only these fields of each item, which keeps a long list small. Repeat for several. Without it, items are whole. Any of `object`, `id`, `status`, `created_at`, `due_at`, `period_start_at`, `period_end_at`, `total`, `currency`, `hosted_invoice_url`, `invoice_pdf_url`.",
+            "in": "query",
+            "name": "fields",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Return only these fields of each item, which keeps a long list small. Repeat for several. Without it, items are whole. Any of `object`, `id`, `status`, `created_at`, `due_at`, `period_start_at`, `period_end_at`, `total`, `currency`, `hosted_invoice_url`, `invoice_pdf_url`.",
+              "title": "Fields"
             }
           },
           {
@@ -12520,6 +12946,10 @@
         "tags": [
           "Organizations"
         ],
+        "x-mcp": {
+          "tool": "get_billing",
+          "view": "invoices"
+        },
         "x-permission": "read_invoices",
         "x-scope": "organization",
         "x-stability-level": "beta",
@@ -12672,6 +13102,27 @@
             }
           },
           {
+            "description": "Return only these fields of each item, which keeps a long list small. Repeat for several. Without it, items are whole. Any of `object`, `agent_id`, `agent_name`, `period_start_at`, `period_end_at`, `line_items`.",
+            "in": "query",
+            "name": "fields",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Return only these fields of each item, which keeps a long list small. Repeat for several. Without it, items are whole. Any of `object`, `agent_id`, `agent_name`, `period_start_at`, `period_end_at`, `line_items`.",
+              "title": "Fields"
+            }
+          },
+          {
             "description": "Optional. Must be the key's org.",
             "in": "header",
             "name": "Phonely-Organization",
@@ -12815,9 +13266,197 @@
         "tags": [
           "Organizations"
         ],
+        "x-mcp": {
+          "tool": "get_billing",
+          "view": "usage"
+        },
         "x-permission": "read_usage",
         "x-scope": "organization",
         "x-stability-level": "stable"
+      }
+    },
+    "/v1/phone-numbers/import": {
+      "post": {
+        "description": "Import a number you own in Twilio as an agent's primary number. The agent must have no primary number.\n\nThis immediately sends the number's incoming calls to the agent, and its incoming texts if it supports SMS,\nreplacing the webhooks set in Twilio. It also removes the number from its SIP trunk, if present.\nDisconnect any TwiML application that overrides the voice webhook first. A TwiML application or Messaging\nService that handles the number's incoming texts keeps handling them.\nAvailable for US Production and Enterprise agents.",
+        "operationId": "import_phone_number",
+        "parameters": [
+          {
+            "description": "Optional. Must be the key's org.",
+            "in": "header",
+            "name": "Phonely-Organization",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Optional. Must be the key's org.",
+              "title": "Phonely-Organization"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PhoneNumberImport"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PhoneNumber"
+                }
+              }
+            },
+            "description": "Successful Response",
+            "headers": {
+              "Phonely-Organization": {
+                "description": "The authorized organization for this request.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The request is invalid: a malformed body, a bad or unknown field, or an unknown query parameter."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The API key is missing, invalid or revoked.",
+            "headers": {
+              "WWW-Authenticate": {
+                "description": "Always `Bearer`.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "A read-only key can't make changes, and `Phonely-Organization` must name the key's organization."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Agent not found in this organization."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "The number or agent is unavailable for import."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limited. Retry after the number of seconds in `Retry-After`.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds until the request can be retried.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "An unexpected error. Contact support with the request ID."
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Twilio could not complete or confirm the import."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Authentication, authorization or another required service is temporarily unavailable; or, as `query_timeout`, a read matched too much to finish in time: narrow its filters rather than retrying it as sent."
+          }
+        },
+        "security": [
+          {
+            "HTTPBearer": []
+          }
+        ],
+        "summary": "Import a Twilio number",
+        "tags": [
+          "Phone numbers"
+        ],
+        "x-mcp-exclusion": {
+          "detail": "It takes the Twilio account's auth token, which a person would have to give the AI app, and sends live calls to the agent at once.",
+          "reason": "refused"
+        },
+        "x-permission": "write_agent",
+        "x-rate-class": "expensive",
+        "x-scope": "organization",
+        "x-stability-level": "beta",
+        "x-mint": {
+          "metadata": {
+            "tag": "Beta"
+          }
+        }
       }
     },
     "/v1/voices": {
@@ -12855,6 +13494,27 @@
               ],
               "description": "`next_cursor` from the previous voice page.",
               "title": "Cursor"
+            }
+          },
+          {
+            "description": "Return only these fields of each item, which keeps a long list small. Repeat for several. Without it, items are whole. Any of `object`, `id`, `name`, `gender`, `language`, `tags`, `accent`, `is_multilingual`, `provider`.",
+            "in": "query",
+            "name": "fields",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Return only these fields of each item, which keeps a long list small. Repeat for several. Without it, items are whole. Any of `object`, `id`, `name`, `gender`, `language`, `tags`, `accent`, `is_multilingual`, `provider`.",
+              "title": "Fields"
             }
           },
           {
@@ -12981,6 +13641,10 @@
         "tags": [
           "Voices"
         ],
+        "x-mcp": {
+          "tool": "get_agents",
+          "view": "voices"
+        },
         "x-permission": "read_catalog",
         "x-scope": "organization",
         "x-stability-level": "stable"
@@ -13136,6 +13800,10 @@
         "tags": [
           "Voices"
         ],
+        "x-mcp": {
+          "tool": "get_agents",
+          "view": "voices"
+        },
         "x-permission": "read_catalog",
         "x-scope": "organization",
         "x-stability-level": "stable"
