@@ -16,7 +16,6 @@ sources:
   - "app/api/agent-block-list/**"
   - "app/api/list-voices/**"
   - "app/api/import-number/**"
-  - "app/api/agent-generations/**"
   - "services/admin-services/call-admin-service.ts"
 last-verified: "2026-12-14"
 ---
@@ -64,7 +63,6 @@ Keep using the legacy API for these:
 - Add website pages to an agent's knowledge (`POST /agent-websites`).
 - Report an issue with a call (`POST /report-call-error`).
 - Import a phone number (`POST /import-number`).
-- Generate an agent from a prompt (`POST /agent-generations`, `GET /agent-generations/{generationId}`).
 
 Moving an agent to another organization (`orgId` in `POST /update-agent`) won't come to API v1, because an API key acts in one organization. Move agents in the Phonely web app.
 

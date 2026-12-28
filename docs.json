@@ -253,13 +253,6 @@
             "pages": [
               "api-reference/introduction",
               {
-                "group": "Agent Generation",
-                "pages": [
-                  "api-reference/endpoint/generate-agent",
-                  "api-reference/endpoint/get-agent-generation"
-                ]
-              },
-              {
                 "group": "Agent Management",
                 "pages": [
                   "api-reference/endpoint/get-agent",
@@ -363,6 +356,14 @@
     "/css/variables-table-alignment.css"
   ],
   "redirects": [
+    {
+      "source": "/api-reference/endpoint/generate-agent",
+      "destination": "/api-reference/v1/migrate-from-legacy"
+    },
+    {
+      "source": "/api-reference/endpoint/get-agent-generation",
+      "destination": "/api-reference/v1/migrate-from-legacy"
+    },
     {
       "source": "/testing/simulation-testing",
       "destination": "/flow-editor/test-and-publish"
