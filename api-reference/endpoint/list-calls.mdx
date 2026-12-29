@@ -7,13 +7,15 @@ sources:
   - "features/calls/api/call-experiments-server.ts"
   - "phonely-db-svc/app/schemas/public/call.py"
   - "phonely-db-svc/app/schemas/common/experiment.py"
-last-verified: "2026-12-14"
+last-verified: "2026-12-29"
 openapi: "GET /calls/{agentId}"
 ---
 
 Returns a paginated list of calls for an agent. Authentication must grant access to the agent in the path.
 
-Repeat array query parameters such as `status`, `sentiment`, `call_type`, `outcome`, `ended_reason`, and `mode` to include multiple values. Dates use ISO 8601 date-time values, and durations are measured in seconds.
+Repeat array query parameters such as `status`, `sentiment`, `call_type`, `outcome`, and `ended_reason` to include multiple values. Dates use ISO 8601 date-time values, and durations are measured in seconds.
+
+`start_date` and `end_date` both match when a call started. `mode` is still accepted but no longer filters.
 
 Use `campaign_id` or `ab_test_id` to restrict results to a campaign or classic A/B test.
 

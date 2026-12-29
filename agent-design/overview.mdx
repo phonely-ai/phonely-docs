@@ -12,6 +12,10 @@ sources:
   - "features/agents/modules/voice-picker/**"
   - "app/(main)/(routes)/agent/(routes)/[agentId]/components/content/knowledge-base/**"
   - "features/agents/api/agent-lifecycle.ts"
+  - "app/(main)/(routes)/agent/(routes)/[agentId]/components/content/agent-settings/components/setting-tabs/advanced-tab.tsx"
+  - "features/agents/model/ai-tiers.ts"
+  - "features/agents/ui/ai-tier-switch-dialog.tsx"
+  - "features/agents/ui/ai-tier-switch-changes.tsx"
   - "features/workflows/modules/editor/components/flow-settings-modal.tsx"
   - "app/(main)/(routes)/agent/(routes)/[agentId]/components/content/agent-settings/components/setting-tabs/phone-numbers-tab.tsx"
   - "app/(main)/(routes)/agent/(routes)/[agentId]/components/content/agent-settings/components/blocked-phone-numbers-section.tsx"
@@ -54,9 +58,27 @@ In **Agent Design**, select **Settings**. From there, you can update the agent n
 | **Phone Numbers** | The agent's phone numbers and blocked numbers |
 | **Compliance** | Recording and compliance controls |
 | **Analytics** | Analytics Fields (including call topics on agents that already use them), sentiment definitions, [Opportunity Analysis](/call-history/overview#understand-why-callers-left-early), and API-recorded outcomes |
-| **Advanced** | Specialized behavior that normally does not need to change during initial setup |
+| **Advanced** | The agent's [AI tier](#choose-an-ai-tier), and specialized behavior that normally does not need to change during initial setup |
 
 Start with the defaults unless a business requirement calls for something different. Before handling real calls, confirm the phone number, timezone, recording, and compliance settings required for your use case.
+
+### Choose an AI tier
+
+Each agent runs on **Alma One** or **Alma Mini**. The tier sets which tier the agent's minutes count toward and which settings it can use. Alma Mini rules out some settings.
+
+1. Open **Agent Design > Settings > Advanced** with edit access to the agent.
+2. Under **AI Tier**, choose the other tier.
+3. Review the settings that change with the switch.
+4. If Phonely lists settings under **Change these first**, select each one to open its screen and change it. Then start the switch again.
+5. Select **Switch to Alma Mini** or **Switch to Alma One**.
+
+<Warning>
+  Depending on your contract, switching the tier can change what you pay.
+</Warning>
+
+On an Alma Mini agent, choices that need the other tier have an **Alma One** tag. Selecting one offers to switch the agent to Alma One.
+
+After switching, make a test call before relying on the agent for live calls.
 
 ### Block or unblock a phone number
 

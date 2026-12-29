@@ -7,6 +7,10 @@ last-verified: "2026-08-10"
 openapi: "POST /import-number"
 ---
 
+<Note>
+  In API v1, use `POST /v1/phone-numbers/import`. See [Import a phone number](/api-reference/v1/migrate-from-legacy#import-a-phone-number).
+</Note>
+
 Imports a Twilio number and assigns it to an agent. The API key must belong to the supplied user, and that user must have access to the agent.
 
 The agent must be on a paid plan and must not already have a business phone number. Only `twilio` is accepted as the source in this production version.

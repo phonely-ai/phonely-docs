@@ -494,7 +494,7 @@
                 "type": "string"
               }
             },
-            "description": "Filter by call mode (can specify multiple values)"
+            "description": "Accepted for compatibility. It no longer filters calls."
           },
           {
             "name": "start_date",
@@ -504,7 +504,7 @@
               "type": "string",
               "format": "date-time"
             },
-            "description": "Filter calls after this date (ISO 8601 datetime format)"
+            "description": "Only calls that started at or after this date (ISO 8601 datetime format)"
           },
           {
             "name": "end_date",
@@ -514,7 +514,7 @@
               "type": "string",
               "format": "date-time"
             },
-            "description": "Filter calls before this date (ISO 8601 datetime format)"
+            "description": "Only calls that started before this date (ISO 8601 datetime format)"
           },
           {
             "name": "min_duration",
@@ -2595,10 +2595,6 @@
           "active": {
             "type": "boolean",
             "description": "Document active status"
-          },
-          "fileUrl": {
-            "type": "string",
-            "description": "URL to access the document"
           },
           "content": {
             "type": "string",

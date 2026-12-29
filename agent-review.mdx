@@ -4,6 +4,7 @@ description: "Triage issues reported while reviewing calls."
 sources:
   - "app/(main)/(routes)/agent-review/**"
   - "services/onboarding/**"
+  - "features/calls/modules/call-details/call-error-feedback-modal.tsx"
 last-verified: "2026-08-10"
 ---
 
@@ -27,7 +28,7 @@ Open an issue to review its description, call context, transcript, tags, and oth
 
 ## Keep reviews actionable
 
-- Describe the observed behavior rather than only the expected fix.
+- Describe the observed behavior rather than only the expected fix. A description can have up to 500 characters.
 - Include enough call context for another person to reproduce or understand the issue.
 - Use severity for impact and tags for categorization.
 - Mark an issue resolved only after the relevant behavior has been checked.

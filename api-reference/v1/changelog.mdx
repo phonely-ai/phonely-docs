@@ -3,10 +3,32 @@ title: "API v1 changelog"
 description: "New endpoints, new fields, and notice of changes to Beta endpoints in Phonely API v1."
 sources:
   - "phonely-db-svc/openapi/v1.json"
-last-verified: "2026-11-28"
+last-verified: "2026-12-29"
 ---
 
 This page lists every change to API v1, newest first. It's also where Phonely announces a breaking change to a Beta endpoint, at least 14 days before it happens. See [Versioning and stability](/api-reference/v1/versioning).
+
+<Update label="2026-12-29" description="Call issues, greetings, pre-call data and phone number import">
+  **Added**
+
+  - `POST /v1/calls/{id}/issues` reports an issue with a call. `GET /v1/call-issues` lists issues, and `GET` and `PATCH /v1/call-issues/{id}` read and update one.
+  - `GET` and `PATCH /v1/agents/{id}/greeting`: the greeting for inbound calls. A change is saved to the flow's draft and isn't published.
+  - `POST /v1/agents/{id}/precall-cache`: send data that the agent's Webhook block reads when the caller's call starts.
+  - `POST /v1/phone-numbers/import`: import a number you own in Twilio as an agent's primary number.
+  - `GET /v1/organizations/{id}/invoices`: the invoices of the billing account that pays for the organization.
+  - `organization_id` on calls, and an `organization` breakdown in `GET /v1/calls/counts`.
+  - `name_contains` for `GET /v1/agents`, and `exclude_hipaa_agents` for `GET /v1/calls` and `GET /v1/calls/counts`.
+  - `fields` returns only the fields you name when you list agents, calls, knowledge sources, organizations or voices, or read an organization's usage.
+  - `If-Match` for `PATCH /v1/knowledge-sources/{id}`. If the source changed since you read it, the request returns `412`.
+
+  **Changed**
+
+  - An agent's AI tier can rule out some voices and settings. `PATCH /v1/agents/{id}/voice` and `PATCH /v1/agents/{id}/settings` return `409` with the code `ai_tier_restricted` for a value the tier doesn't allow. The message says what it allows.
+  - Uploaded files can hold up to 2,000,000 characters of text. A longer one returns `413`.
+  - In `GET /v1/calls/{id}/transcript`, the value of a custom variable that the flow sets itself can be `***hidden: fixed variable***`.
+
+  The new endpoints are Beta.
+</Update>
 
 <Update label="2026-11-27" description="Organization-wide call counts and links to the web app">
   **Added**

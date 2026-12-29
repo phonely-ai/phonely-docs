@@ -4,10 +4,11 @@ description: "Create an organization API key, send it with each request, and kee
 sources:
   - "features/settings/modules/api-keys/**"
   - "features/settings/model/settings-tabs.ts"
+  - "features/workflows/modules/editor/custom-nodes/webhook/actions/custom-webhook.tsx"
   - "phonely-db-svc/openapi/v1.json"
   - "phonely-db-svc/app/api/v1/_core/limits.py"
   - "phonely-db-svc/app/api/v1/_core/middleware.py"
-last-verified: "2026-11-19"
+last-verified: "2026-12-29"
 ---
 
 API v1 authenticates every request with an organization API key. A key belongs to one organization and can act only in that organization.
@@ -27,7 +28,7 @@ Only organization owners and admins can create and revoke API keys.
 The new key starts with `phk_`. The **API Keys** table lists each key's name, the start of the key, its access, when it was created and who created it.
 
 <Note>
-  The legacy API's key, under **Settings** → **Account**, doesn't work with API v1. Create an organization API key instead.
+  The legacy API's key, under **Settings** → **Account**, doesn't work with API v1. Neither do keys copied from a Webhook block in the past. Create an organization API key instead.
 </Note>
 
 ## Send the key
