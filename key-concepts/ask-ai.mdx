@@ -44,6 +44,7 @@ sources:
   - "features/chat/assistant/interactive/**"
   - "features/workflows/assistant-capability/use-workflow-navigation-intent.ts"
   - "features/workflows/assistant-capability/workflow-result-navigation.ts"
+  - "features/experiments/modules/detail/experiment-detail.tsx"
 last-verified: "2026-11-25"
 ---
 
@@ -59,6 +60,8 @@ Ask AI has several entry points:
 - On other supported pages, use the **Ask AI** input in the top app bar.
 - Press `Command-/` on macOS or `Ctrl-/` on Windows to open or close Ask AI.
 - Press `Command-K` or `Ctrl-K` to search Phonely first. If search does not provide the answer, send the request to Ask AI.
+
+To make the side panel wider or narrower, drag its left edge. Double-click the edge to restore the default width.
 
 The top-bar input also shows navigation and agent results, recent Ask AI chats, and an attachment control when open.
 
@@ -95,7 +98,7 @@ The conversation can continue as you navigate, while the page context updates to
 
 Opening Ask AI without a new request continues the active conversation. Use **New chat** when you want a clean context for an unrelated task.
 
-Most page or block requests continue an empty conversation or one whose latest request was about the same agent. If the conversation was about another agent, Phonely starts a new one. Call Details investigations, Performance board setup, and A/B test result explanations start a new conversation. Typing directly in the open panel continues the conversation on screen, so check the current agent and page before referring to "this" or "these."
+Most page or block requests continue an empty conversation or one whose latest request was about the same agent. If the conversation was about another agent, Phonely starts a new one. Call Details investigations, Performance board setup, and **Ask AI to explain** on an experiment start a new conversation. Typing directly in the open panel continues the conversation on screen, so check the current agent and page before referring to "this" or "these."
 
 Use **Chat history** to restore a recent Ask AI session. Removing a chat hides it from that history. Recent chats can also appear in the open top-bar input.
 
@@ -154,9 +157,26 @@ Open **More Ask AI options** and select **Report Ask AI issue** to report the cu
 
 If you are asked to share identifiers separately, select **Copy diagnostic details** from **More Ask AI options**. See [Report Issues and Ideas](/get-started/report-issues-and-ideas) for attachment limits, included context, and guidance on writing a useful report.
 
+## Change more than one part of an agent
+
+Ask AI can change an agent's guidelines, personality, knowledge and flows in one task. Describe the result you want, such as "Set this agent up to book appointments and answer questions about our opening hours."
+
+For work that spans several parts, Ask AI shows one plan first. Approving it approves every change in it. Check when each change takes effect:
+
+- **Guidelines, personality and knowledge** apply from the next call.
+- **Flow changes** go into the flow's draft. Publish the flow to use them on calls.
+
+When it finishes, Ask AI lists what it changed and what you still need to publish or turn on.
+
+## Ask about an experiment
+
+Ask AI can list an agent's experiments and explain what each version changes and what the latest result says. On an experiment's page, select **Ask AI to explain**, or ask about "this experiment."
+
+Ask AI can't create, change, start, pause or stop an experiment. Use the [Experiments](/testing/ab-testing) page for that. While you edit a variant, Ask AI can answer questions but can't make changes, because they would go to the main agent.
+
 ## Choose how flow changes are applied
 
-To start a new inbound flow, ask Ask AI to create one on the current agent. Once you approve the plan, Ask AI creates a blank draft with the flow turned off. You can then ask it to add blocks and review the result before publishing.
+To start a new flow, ask Ask AI to create an inbound or outbound one on the current agent. Once you approve the plan, Ask AI creates a blank draft with the flow turned off. You can then ask it to add blocks and review the result before publishing.
 
 Ask AI can read and edit a flow you name without opening it first, including other inbound and outbound flows on the agent. When it finishes a batch of changes, it opens the resulting flow so you can review it. Navigating yourself, or using **Stop**, cancels that automatic navigation.
 

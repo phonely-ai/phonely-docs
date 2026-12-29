@@ -4,6 +4,7 @@ description: "Give your agent trusted information to use during calls."
 sources:
   - "app/(main)/(routes)/agent/(routes)/[agentId]/components/content/knowledge-base/**"
   - "features/agents/modules/knowledge-base/**"
+  - "features/agents/editor-api.ts"
   - "features/workflows/modules/editor/components/flow-settings-modal.tsx"
   - "features/calls/model/runtime-trace/workflow-blocks.ts"
 last-verified: "2026-11-16"
@@ -28,6 +29,8 @@ Documents and websites provide the reference content that flows can use.
 
 Uploaded files must be 25 MiB or smaller; a larger file is rejected with a message when you try to add it.
 
+Your organization can import a limited number of website pages each day. If an import or page search goes over the limit, choose fewer pages or wait until midnight UTC, when the limit resets.
+
 ## Add useful content
 
 Organize information around the questions callers ask. Use descriptive titles, clear headings, and direct answers. Keep related details together so the agent can retrieve enough context to answer accurately.
@@ -45,7 +48,7 @@ Avoid using the Knowledge Base for tone, conversation rules, or actions the agen
 
 Use **All**, **Docs**, and **Sites** to filter the source list, or search by name. Select a source to review its details.
 
-Edits to written documents and website content save automatically in the detail panel. A website source does not refresh automatically when its public page changes. Uploaded files can be opened for review, but their contents are not edited in Phonely.
+Edits to written documents and website content save automatically in the detail panel. If someone else changes the same text while you type, you can keep your draft or load their changes. A website source does not refresh automatically when its public page changes. Uploaded files can be opened for review, but their contents are not edited in Phonely.
 
 Documents and websites can be **Active** or **Inactive**. An inactive source remains in the Knowledge Base but is not used for retrieval. Use **Select** to activate or deactivate multiple documents and websites, or to delete multiple sources.
 

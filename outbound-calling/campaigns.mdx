@@ -17,14 +17,18 @@ Outbound campaigns schedule and place calls through an agent's outbound flow. Th
   Viewers and organization members with read-only access can open **Outbound Calls**, browse campaigns and call flows, and view draft campaign details, but cannot create, edit, delete, or change the status of a campaign.
 </Note>
 
+<Note>
+  Outbound calls are included from the Professional plan. See [What each plan includes](/billing-and-usage/plans-and-billing-history#what-each-plan-includes).
+</Note>
+
 ## Choose a campaign type
 
 Open **Outbound** and select **New campaign** at the top right, then choose how contacts enter the campaign:
 
 | Campaign type | Use it when | Contact source |
 | --- | --- | --- |
-| Continuous Calling | New contacts should enter an ongoing campaign automatically | Webhook or Google Sheets |
-| Batch Calling | You have a fixed list of contacts to call | CSV upload |
+| **Continuous calling** | New contacts should enter an ongoing campaign automatically | Webhook or Google Sheets |
+| **Batch calling** | You have a fixed list of contacts to call | CSV upload |
 
 After choosing the type, enter a campaign name and select the use case that best describes it.
 
@@ -55,7 +59,7 @@ You can delete a campaign from the campaign list or from **Settings > End or del
 
 ## Configure calling hours
 
-Enable the days when calls may run and add one or more time ranges to each day. **Calls Per Hour** limits how many calls Phonely can place in an hour.
+Enable the days when calls may run and add one or more time ranges to each day. **Calls per hour** limits how many calls Phonely can place in an hour.
 
 Calling hours are evaluated in each contact's scheduling timezone. Phonely uses the agent timezone unless the campaign maps a timezone field or is configured to infer the timezone from the contact's phone number.
 
@@ -78,6 +82,15 @@ Open **Days off** in the **Calling hours** step to keep a campaign from placing 
 
 Review the dates before selecting **Start campaign** during setup. For an existing campaign, apply date edits with **Save changes** in Settings. An active campaign waits on its days off and resumes when its calling schedule allows.
 
+### Set days off for several campaigns
+
+1. In the campaign list, select the campaigns.
+2. Select **Days off**, then choose **Skip days** or **Stop skipping days**.
+3. Select the US federal holidays you want, or use **Pick days** for other dates.
+4. Confirm the change. Each campaign keeps its other days off.
+
+If some campaigns can't be updated, the dialog names them and lets you retry only those. If you skip today, the campaigns stop calling within a couple of minutes.
+
 Do-not-dial days do not replace the calling-hours, consent, and suppression rules that apply to each contact and jurisdiction.
 
 ## Select a flow
@@ -88,7 +101,17 @@ See [Outbound Flows](/outbound-calling/call-flows) for the flow requirements.
 
 ## Launch and monitor the campaign
 
-On **Review and start**, select **Start campaign** to save and start the campaign. If the campaign is saved but cannot start, correct the reported problem and use the start action on its detail page. A campaign cannot start or resume while every phone number is switched off; switch on at least one number to call from first. A running campaign reads **Active**; campaigns also appear as **Paused** or **Completed**, and a draft reads **Not set up**.
+On **Review and start**, select **Start campaign** to save and start the campaign. If the campaign is saved but cannot start, correct the reported problem and use the start action on its detail page. A campaign cannot start or resume while every phone number is switched off; switch on at least one number to call from first.
+
+**Start** and **Resume** are also unavailable when your organization can't place outbound calls. The message says why:
+
+| Message | What to do |
+| --- | --- |
+| **Your plan doesn’t include outbound calls.** | Upgrade to a plan that includes them |
+| **You’ve used all the outbound calls in this billing period.** | Upgrade, or wait for the next billing period |
+| **Outbound calls are paused until your organization’s billing issue is resolved.** | Ask the organization owner to check **Settings > Plan & Billing** |
+
+A running campaign reads **Active**; campaigns also appear as **Paused** or **Completed**, and a draft reads **Not set up**.
 
 The campaign page shows the queue as a Call History style list: four tiles that double as filters, rows grouped by queue state and day, selection with **Analyze with AI** and export, the number each call was dialed from, and next-try times on waiting calls.
 

@@ -29,8 +29,13 @@ The details panel can show:
 
 | Area | What it contains |
 | --- | --- |
-| **Details** | The block configuration available for the selected flow version |
-| **Metrics** | Calls that reached the block, **% from start**, **% from last**, **Calls ended here**, turns, and exit-path usage |
+| **Calls reached** | How many calls reached the block |
+| **Of all calls** | The share of all the flow's calls that reached the block |
+| **From prev step** | The share of calls from the previous step that continued to the block |
+| **Ended here** | How many calls ended at the block |
+| **Where callers went next** | How many calls took each route out of the block |
+| **Turns in block** | How many turns calls spent in the block |
+| **Block Setup** | The block configuration available for the selected flow version |
 
 Select a metric or route with associated calls to inspect those conversations. If the selected block's configuration is unavailable for an older version, use its metrics and call drilldown rather than the current flow editor as evidence of the old configuration.
 
@@ -44,7 +49,7 @@ The flow version filter is important when tracing across flows: calls are analyz
 
 1. Start with a date range and one flow version.
 2. Find the first block where volume changes unexpectedly.
-3. Compare **% from start**, **% from last**, and **Calls ended here**.
+3. Compare **Of all calls**, **From prev step**, and **Ended here**.
 4. Inspect the relevant exit path and its calls.
 5. Open individual calls to review their transcript and block execution.
 

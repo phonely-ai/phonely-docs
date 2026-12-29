@@ -13,10 +13,10 @@ sources:
   - "features/workflows/modules/editor/testing/run-block-test.ts"
   - "phonely-backend/app/agent/live_actions/email/email_v2.py"
   - "phonely-backend/app/services/email/email.py"
-last-verified: "2026-07-17"
+last-verified: "2026-12-29"
 ---
 
-Use [Send Email](/blocks/communication-blocks/send-email) for Phonely's built-in email action. Use [Email & SMS Notification](/blocks/communication-blocks/email-sms-notification) when you want Phonely's call summary sent automatically after a call.
+Use this integration to send email from your team's own Gmail account, so replies come back to an address your customers know. To send from Phonely instead, use [Send Email](/blocks/communication-blocks/send-email). To send the call summary automatically after each call, use [Email & SMS Notification](/blocks/communication-blocks/email-sms-notification).
 
 ## Connect Gmail
 
@@ -62,10 +62,10 @@ In **Live Call**, Gmail also supports interim messages and call outcome tagging.
 
 ## Test Gmail
 
-The block test resolves the configured fields and shows the email in **Email Preview** before sending it from the selected Gmail account:
+The block test resolves the configured fields and shows the email in **Email preview** before sending it from the selected Gmail account:
 
 1. Open **Test** and enter safe sample values for any variables.
-2. Review the recipients, Reply To, subject, Body Type, and body in **Email Preview**.
+2. Review the recipients, Reply To, subject, Body Type, and body in **Email preview**.
 3. Select **Test**.
 4. Confirm that the email arrives with the expected sender, content, and formatting.
 
@@ -79,7 +79,7 @@ Then test the complete flow and confirm that its variables resolve correctly. Re
 
 <AccordionGroup>
   <Accordion title="The email is not sent or received">
-    Confirm that the intended account is selected under **Connection** and reconnect it if its access changed. Review **Email Preview** for valid recipients, then check the recipient's spam folder and the connected account's sent mail. Provider restrictions or sending limits can also prevent delivery.
+    Confirm that the intended account is selected under **Connection** and reconnect it if its access changed. Review **Email preview** for valid recipients, then check the recipient's spam folder and the connected account's sent mail. Provider restrictions or sending limits can also prevent delivery.
   </Accordion>
 
   <Accordion title="The email uses the wrong sender or reply address">
@@ -87,7 +87,7 @@ Then test the complete flow and confirm that its variables resolve correctly. Re
   </Accordion>
 
   <Accordion title="The email contains a missing or incorrect value">
-    Confirm that the variable is available before the Gmail block runs. Test the upstream path that creates it, then review its resolved value in **Email Preview** before testing again.
+    Confirm that the variable is available before the Gmail block runs. Test the upstream path that creates it, then review its resolved value in **Email preview** before testing again.
   </Accordion>
 
   <Accordion title="HTML appears as text or is formatted incorrectly">

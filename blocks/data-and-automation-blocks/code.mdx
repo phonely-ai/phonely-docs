@@ -17,7 +17,7 @@ sources:
   - "phonely-backend/app/agent/live_actions/code_block.py"
   - "phonely-backend/app/config/settings.py"
   - "features/workflows/ai/runtime/server-tools.ts"
-last-verified: "2026-10-19"
+last-verified: "2026-12-29"
 ---
 
 Use **Code** to transform, compare, or calculate data with Python. The block receives values from the flow and returns output that later blocks can use.
@@ -47,7 +47,7 @@ Use **Manual** to configure inputs as key-value rows, or switch to **Code** to e
 | Field | Purpose |
 | :-- | :-- |
 | **Variable name** | The key used to access the value in `input_dict` |
-| **Set variables** | The value passed to that key |
+| **Value** | The value passed to that key |
 
 Use short, unique names such as `subtotal`, `customer_tier`, or `appointment_date`. Lowercase names with underscores are easiest to read in the code.
 
@@ -123,7 +123,7 @@ If the returned structure changes, test the block again and review your selectio
 
 ## Configure shared settings
 
-Pre-call and live-call Code blocks support interim messages, Error Handling, and Call Outcome Tagging. See [Common Block Settings](/blocks/common-settings) for how these options affect the caller, connections, and reporting.
+Pre-call and live-call Code blocks support interim messages, error handling, and call outcomes. See [Common Block Settings](/blocks/common-settings) for how these options affect the caller, connections, and reporting.
 
 Post-call Code blocks do not provide these settings.
 
@@ -148,7 +148,7 @@ During a Web Chat test, expand Code in the action trace. After a phone call, ope
     Validation checks the code structure, not every input or execution path. Review `stderr` and `stdout`, reproduce the failure with representative test values, and handle the affected type, missing value, or operation in the function.
   </Accordion>
   <Accordion title="An input is missing or has the wrong type">
-    Confirm that the input name matches the key read from `input_dict` and that **Set variables** contains the intended fixed value or an available variable. Test with the same data type the flow will provide, and handle missing or empty values in the function.
+    Confirm that the input name matches the key read from `input_dict` and that its value is the intended fixed value or an available variable. Test with the same data type the flow will provide, and handle missing or empty values in the function.
   </Accordion>
   <Accordion title="An output variable is missing">
     Return a dictionary containing that key, then run a successful test. If the output structure changed, test again and replace downstream references that no longer exist.

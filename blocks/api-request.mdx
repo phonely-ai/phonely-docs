@@ -16,7 +16,7 @@ sources:
   - "features/workflows/modules/editor/testing/apply-output-selection.ts"
   - "phonely-backend/app/agent/live_actions/http_request/api_request.py"
   - "phonely-backend/app/utils/url_validator.py"
-last-verified: "2026-11-16"
+last-verified: "2026-12-29"
 ---
 
 Use **API Request** to read from or send data to an external service. The block can look up account information, create or update a record, or trigger another operation through an HTTP endpoint.
@@ -80,12 +80,12 @@ Use a [Custom Variable](/flow-editor/variables#use-custom-variables) for a fixed
 
 ## Test and create response variables
 
-Run **Send test request** before using the response in another block. The test sends a real request to the configured endpoint.
+Test the block before using its response in another block. The test sends a real request to the configured endpoint.
 
-1. Enter safe sample values for the variables used by the request.
+1. Under **Test values**, enter safe sample values for the variables used by the request.
 2. For a JSON-body variable, choose the same data type it will have when the flow runs.
-3. Select **Show request** to inspect the resolved URL, headers, parameters, and body.
-4. Send the request and inspect the response.
+3. Check the resolved URL, headers, parameters, and body in **Request preview**.
+4. Select **Send test request** and inspect the response.
 
 After a successful test, choose which parts of the response later blocks can use. The result panel shows the response as an expandable tree beside the complete raw JSON, with each value's type.
 
@@ -153,7 +153,7 @@ During a Web Chat test, expand API Request in the action trace. After a phone ca
 
 <AccordionGroup>
   <Accordion title="The request cannot be sent">
-    Use a valid, publicly reachable HTTPS URL. For a block test, enter a sample value for every variable used by the request, then inspect **Show request** for an unresolved or malformed value.
+    Use a valid, publicly reachable HTTPS URL. For a block test, enter a sample value for every variable used by the request, then check **Request preview** for an unresolved or malformed value.
   </Accordion>
   <Accordion title="The endpoint returns an authentication or validation error">
     Compare the resolved headers, parameters, and body with the endpoint's current documentation. Confirm that credentials are valid and that each field uses the required name, format, and data type.

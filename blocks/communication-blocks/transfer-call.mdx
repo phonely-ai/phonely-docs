@@ -31,11 +31,11 @@ A cold transfer ends the Phonely flow when the handoff begins. A warm transfer c
 
 ## Configure destinations
 
-Add at least one **Transfer Destination**:
+Under **Transfer Destinations**, add at least one destination:
 
 1. Enter the **Phone Number**, including its country code.
-2. Set the **Pre Transfer Message** the caller hears before the handoff.
-3. Add destinations when Phonely needs to choose between people or teams.
+2. Set the **Pre-transfer message** the caller hears before Phonely dials the destination.
+3. Select **Add Transfer Destination** when Phonely needs to choose between people or teams.
 
 For message fields, choose **Fixed** to play the text you enter or **Promptable** to generate a message from your instructions and the conversation context.
 
@@ -48,7 +48,7 @@ With multiple destinations, enter a distinct **Transition Condition** for each o
 
 Keep the conditions specific and distinguishable. Phone numbers and messages can use variables from earlier in the flow.
 
-For a warm transfer, **Enable Failover** for a destination to try its backup numbers in order when the primary number cannot be connected.
+For a warm transfer, select **Add Failover Number** under a destination to add backup numbers. If the primary number fails, Phonely tries them in order until one connects.
 
 ### Transfer to a PBX with a transfer code
 
@@ -63,42 +63,42 @@ If the caller's phone system is a PBX that transfers calls when it receives a fe
 
 Warm transfer settings control what the caller experiences while Phonely reaches the destination and what happens before both parties are connected.
 
-### While waiting for connection
+### While connecting
 
 Choose the caller's experience while Phonely calls the destination:
 
 | Option | Caller experience |
 | :-- | :-- |
-| **On Hold Chat** | The agent continues the conversation using the **On Hold Chat Prompt** |
-| **On Hold Music** | Hold music plays while the caller waits |
-| **Both (Chat + Music)** | The agent can continue the conversation while hold music plays |
+| **On hold chat** | The agent continues the conversation using the **On hold chat prompt** |
+| **On hold music** | Hold music plays while the caller waits, with periodic reminder messages |
+| **Chat + music** | The agent can continue the conversation while hold music plays |
 
-Use **Reminder Message** and **Reminder Frequency** to update the caller while the transfer is in progress. Keep reminders short and do not suggest that the recipient has answered.
+Use **Reminder message** and **Reminder frequency** to update the caller while the transfer is in progress, or set the reminder to **None**. Keep reminders short and do not suggest that the recipient has answered.
 
-### When connection is established
+### When the recipient answers
 
 Warm transfer messages play at different points in the connection:
 
-| Setting | Who hears it | When it plays |
-| :-- | :-- | :-- |
-| **Message to Caller (Inbound)** | Caller | After a person answers, before the connection |
-| **Message to Recipient (Outbound)** | Recipient | After a person answers, before the connection |
-| **Post Transfer Message** | Both parties | After they are connected, before the agent leaves |
-| **Transfer Failed Message for Recipient** | Recipient | If the caller disconnects before the connection is completed |
+| Section | Setting | Who hears it | When it plays |
+| :-- | :-- | :-- | :-- |
+| **When the recipient answers** | **Message to caller** | Caller | After a person answers, before the connection |
+| **When the recipient answers** | **Message to recipient** | Recipient | After a person answers, before the connection |
+| **After connecting** | **Post-transfer message** | Both parties | After they are connected, before the agent leaves |
+| **If the transfer fails due to caller hanging up** | **Message to recipient** | Recipient | If the caller disconnects before the connection is completed |
 
-Enable **Ask Outbound Leg for Permission** when the recipient must accept the transfer. Make **Message to Recipient (Outbound)** a clear yes-or-no question. If the recipient declines, the attempt fails and Phonely tries any configured failover numbers.
+Select **Ask recipient for permission** when the recipient must accept the transfer. Make **Message to recipient** a clear yes-or-no question. If the recipient declines, the attempt fails and Phonely tries any configured failover numbers.
 
-**Fast Transfer (Beta)** skips the messages to the caller and recipient and does not wait for recipient permission. After a person answers, Phonely connects both parties and plays only the **Post Transfer Message** before leaving.
+**Fast Transfer** skips the messages to the caller and recipient and does not wait for recipient permission. After a person answers, Phonely connects both parties and plays only the **Post-transfer message** before leaving.
 
 ### Adjust detection and attempt duration
 
-**Detection Timeout** controls how much audio Phonely uses to determine whether a person, IVR system, or voicemail answered. A shorter value responds faster; a longer value provides more audio for classification.
+In the **Routing** step, **Detection timing** controls how much audio Phonely uses to determine whether a person, IVR system, or voicemail answered. A shorter value responds faster; a longer value provides more audio for classification.
 
-In **Advanced Settings**, **Warm Transfer Attempt Duration** sets the maximum time Phonely can spend trying to complete the warm transfer.
+Under **Warm transfer timing**, **Attempt duration** sets the maximum time Phonely can spend trying to complete the warm transfer. You can set it from 30 to 1,500 seconds.
 
 ## Configure warm transfer routing
 
-The **Routing** step controls what happens when Phonely reaches an automated system instead of a person.
+In the **Routing** step, **Machine detection handling** controls what happens when Phonely reaches an automated system instead of a person.
 
 | Setting | Behavior | Flow route |
 | :-- | :-- | :-- |
@@ -112,9 +112,9 @@ Use **IVR Detection Prompt** and **Voicemail Detection Prompt** to give Phonely 
 
 A warm transfer uses **Transfer Failed** after an attempt cannot be completed and any configured failover numbers are exhausted. Connect every route shown on the block to a suitable fallback.
 
-The block makes **Warm Transfer Attempt Duration** available to recovery routes for reporting or later decisions.
+The block makes a **Warm Transfer Attempt Duration** variable available to recovery routes for reporting or later decisions.
 
-For reporting, see [Call Outcome Tagging](/blocks/common-settings#call-outcome-tagging). **Human Answered Call Outcome Tagging** can also apply when a person answers the destination.
+For reporting, use **Outcome tagging**. **All transfer attempts** records an outcome for every call that reaches the block. For a warm transfer, **When a person answers** adds one or more outcomes only when a person answers. See [Call Outcome Tagging](/blocks/common-settings#call-outcome-tagging).
 
 ## Test the transfer
 
@@ -132,10 +132,10 @@ When testing failover, make the primary destination unavailable and confirm that
 
 <AccordionGroup>
   <Accordion title="Phonely chooses the wrong destination">
-    Compare the destinations' **Transition Conditions**. Make each condition specific and distinguishable, then test clear and ambiguous requests again.
+    Compare each destination's **Transition Condition**. Make each condition specific and distinguishable, then test clear and ambiguous requests again.
   </Accordion>
   <Accordion title="The recipient is not asked for permission">
-    Turn off **Fast Transfer**, enable **Ask Outbound Leg for Permission**, and make **Message to Recipient (Outbound)** a clear yes-or-no question.
+    Turn off **Fast Transfer**, select **Ask recipient for permission**, and make **Message to recipient** a clear yes-or-no question.
   </Accordion>
   <Accordion title="An IVR or voicemail recovery route does not run">
     Confirm that the corresponding IVR or voicemail option is set to **Exit**, then connect the named route shown on the block. **Transfer on IVR Detection** completes the transfer and does not use **IVR Detected**.
@@ -144,7 +144,7 @@ When testing failover, make the primary destination unavailable and confirm that
     Confirm that the block uses **Warm Transfer** and that the destination has a valid failover number. Failover runs when the primary transfer fails; an IVR or voicemail set to **Exit** follows its named recovery route instead.
   </Accordion>
   <Accordion title="The warm transfer times out before an answer">
-    Review **Warm Transfer Attempt Duration** and the destination's availability. Increase the duration only when recipients reasonably need more time to answer.
+    Review **Attempt duration** and the destination's availability. Increase the duration only when recipients reasonably need more time to answer.
   </Accordion>
   <Accordion title="The wrong participant hears a message">
     Check which message field is intended for that participant and point in the connection sequence. Then test with separate caller and recipient phones so you can verify both sides.

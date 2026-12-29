@@ -1,8 +1,7 @@
 ---
-title: "Introduction"
-description: "Authenticate requests and work with supported Phonely API resources."
+title: "Legacy API introduction"
+description: "Authenticate requests to the legacy Phonely API, or find out how to move to API v1."
 sources:
-  - "app/api/agent-generations/**"
   - "app/api/get-agent/**"
   - "app/api/calls/**"
   - "app/api/agent-documents/**"
@@ -20,10 +19,10 @@ last-verified: "2026-11-06"
 ---
 
 <Note>
-  This is the legacy Phonely API. It keeps working, but new integrations should use [API v1](/api-reference/v1/overview). To move an existing integration, see [Migrate from the legacy API](/api-reference/v1/migrate-from-legacy).
+  This is the legacy Phonely API. [API v1](/api-reference/v1/overview) replaces it. Use API v1 for new integrations. To move an existing integration, see [Migrate from the legacy API](/api-reference/v1/migrate-from-legacy).
 </Note>
 
-Use the Phonely API to generate and manage agents, inspect calls, manage agent knowledge sources, work with phone numbers, and retrieve organization data. The base URL is `https://app.phonely.ai/api`.
+Use the legacy API to manage agents, inspect calls, manage agent knowledge sources, work with phone numbers, and retrieve organization data. The base URL is `https://app.phonely.ai/api`.
 
 ## Get your API key
 
@@ -36,16 +35,11 @@ Use the Phonely API to generate and manage agents, inspect calls, manage agent k
 Send the key in the `X-Authorization` header unless an endpoint states that authentication is not required.
 
 ```bash
-curl https://app.phonely.ai/api/agent-generations/GENERATION_ID \
+curl "https://app.phonely.ai/api/get-orgs?uid=YOUR_USER_ID" \
   -H "X-Authorization: YOUR_API_KEY"
 ```
 
-## Generate an agent
-
-1. [Start an agent generation](/api-reference/endpoint/generate-agent) with a prompt and an idempotency key.
-2. [Check the generation status](/api-reference/endpoint/get-agent-generation) until it completes or fails.
-
-The navigation groups the remaining endpoints by resource. Each endpoint guide documents its request, response, access checks, and important limitations.
+The navigation groups the endpoints by resource. Each endpoint guide documents its request, response, access checks, and important limitations.
 
 To add browser-based voice calls to your own application, use the [Web SDK](/api-reference/web-sdk).
 

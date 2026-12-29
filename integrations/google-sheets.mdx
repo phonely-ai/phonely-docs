@@ -15,8 +15,10 @@ sources:
   - "features/workflows/modules/editor/testing/run-block-test.ts"
   - "phonely-backend/app/models/flow_blocks/google_sheets_block_model.py"
   - "phonely-backend/app/agent/live_actions/google_sheets.py"
-last-verified: "2026-07-17"
+last-verified: "2026-12-29"
 ---
+
+Look up a caller, order or price in a spreadsheet during a call, or save what the agent collected as a new row.
 
 | Action | Use it to | Result |
 | :-- | :-- | :-- |
@@ -81,7 +83,7 @@ The block test uses the selected account, spreadsheet, and tab:
 - **Add a Row** adds a real row to the selected tab.
 
 1. Open **Test** and enter safe sample values for any variables.
-2. Review the resolved action, spreadsheet, tab, and search conditions or row data in **Google Sheets Preview**.
+2. Review the resolved action, spreadsheet, tab, and search conditions or row data in **Google Sheets preview**.
 3. Select **Test** and inspect the result.
 4. For Search a Row, confirm that the expected row and output values are returned. For Add a Row, confirm the new row in Google Sheets.
 
@@ -99,7 +101,7 @@ Then test the complete flow and both result routes. Review Google Sheets in the 
   </Accordion>
 
   <Accordion title="Search a Row finds no match">
-    Confirm that the first row contains the expected column names and that every condition can match the same row. Review the resolved condition values in **Google Sheets Preview**, including capitalization, spacing, and numerical values, then test again.
+    Confirm that the first row contains the expected column names and that every condition can match the same row. Review the resolved condition values in **Google Sheets preview**, including capitalization, spacing, and numerical values, then test again.
   </Accordion>
 
   <Accordion title="A returned value is unavailable to later blocks">
@@ -107,6 +109,6 @@ Then test the complete flow and both result routes. Review Google Sheets in the 
   </Accordion>
 
   <Accordion title="A row is not added or contains incorrect values">
-    Confirm that the intended spreadsheet and tab are selected. Sync the column names, review each resolved field in **Google Sheets Preview**, and verify that the connected account can edit the spreadsheet.
+    Confirm that the intended spreadsheet and tab are selected. Sync the column names, review each resolved field in **Google Sheets preview**, and verify that the connected account can edit the spreadsheet.
   </Accordion>
 </AccordionGroup>

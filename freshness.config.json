@@ -6,8 +6,8 @@
       "sourcePrefix": "",
       "rootEnv": "PHONELY_FRONTEND_ROOT",
       "accountedThrough": {
-        "label": "v0.292.0",
-        "commit": "f8e3f8f66dc7316b5f3021927bd244c9c4668e16"
+        "label": "v0.298.0",
+        "commit": "7810d2d876f2d89c11216cbc952931fd96c12ebd"
       }
     },
     {
@@ -3114,6 +3114,137 @@
             "key-concepts/ask-ai"
           ],
           "note": "No change to the steps for using Ask AI in the web app."
+        },
+        {
+          "id": "other-maintenance",
+          "status": "not-public",
+          "pages": [],
+          "note": "No customer instructions changed."
+        }
+      ]
+    },
+    {
+      "id": "phonely-frontend-v0.298.0-7810d2d876f2d89c11216cbc952931fd96c12ebd",
+      "repository": "phonely-frontend",
+      "issue": "PHO-12871",
+      "reviewedOn": "2026-12-29",
+      "fromExclusive": {
+        "label": "v0.292.0",
+        "commit": "f8e3f8f66dc7316b5f3021927bd244c9c4668e16"
+      },
+      "throughInclusive": {
+        "label": "v0.298.0",
+        "commit": "7810d2d876f2d89c11216cbc952931fd96c12ebd"
+      },
+      "dispositions": [
+        {
+          "id": "webhook-block-v1",
+          "status": "docs-updated",
+          "pages": [
+            "blocks/data-and-automation-blocks/webhook",
+            "flow-editor/variables"
+          ],
+          "note": "The Webhook block shows the API v1 address and an organization key. Fields are added in the block."
+        },
+        {
+          "id": "experiments",
+          "status": "docs-updated",
+          "pages": [
+            "testing/ab-testing"
+          ],
+          "note": "Documented duplicating an experiment, editing a draft and the current minimums."
+        },
+        {
+          "id": "ai-tier",
+          "status": "docs-updated",
+          "pages": [
+            "agent-design/overview"
+          ],
+          "note": "Documented the AI Tier choice and the Alma One tag."
+        },
+        {
+          "id": "campaign-days-off",
+          "status": "docs-updated",
+          "pages": [
+            "outbound-calling/campaigns"
+          ],
+          "note": "Documented skipping days on several campaigns, and why a campaign cannot start."
+        },
+        {
+          "id": "billing-history-and-pilots",
+          "status": "docs-updated",
+          "pages": [
+            "billing-and-usage/plans-and-billing-history"
+          ],
+          "note": "Documented the invoice list, paid pilots and what each plan includes."
+        },
+        {
+          "id": "voice-provider",
+          "status": "docs-updated",
+          "pages": [
+            "agent-design/voice/overview"
+          ],
+          "note": "Added Inworld to the providers for Add a voice."
+        },
+        {
+          "id": "side-panel-width",
+          "status": "docs-updated",
+          "pages": [
+            "key-concepts/ask-ai"
+          ],
+          "note": "Documented resizing the side panel."
+        },
+        {
+          "id": "performance-tables",
+          "status": "docs-updated",
+          "pages": [
+            "performance"
+          ],
+          "note": "Documented moving table columns."
+        },
+        {
+          "id": "call-feedback",
+          "status": "docs-updated",
+          "pages": [
+            "agent-review"
+          ],
+          "note": "Documented the description limit."
+        },
+        {
+          "id": "phone-numbers",
+          "status": "docs-updated",
+          "pages": [
+            "agent-design/phone-numbers",
+            "settings/overview"
+          ],
+          "note": "Added a guide to getting, importing and registering phone numbers."
+        },
+        {
+          "id": "api-v1",
+          "status": "docs-updated",
+          "pages": [
+            "api-reference/v1/migrate-from-legacy",
+            "api-reference/v1/overview",
+            "api-reference/v1/changelog"
+          ],
+          "note": "Brought the API v1 overview, changelog and migration steps up to date."
+        },
+        {
+          "id": "flow-canvas",
+          "status": "docs-updated",
+          "pages": [
+            "key-concepts/flow-canvas-controls"
+          ],
+          "note": "Removed the prompt to rearrange exit conditions. Organize blocks remains in the toolbar."
+        },
+        {
+          "id": "block-labels",
+          "status": "docs-updated",
+          "pages": [
+            "blocks/common-settings",
+            "blocks/overview"
+          ],
+          "note": "Matched block setting names to the app and listed the blocks each plan can publish."
         },
         {
           "id": "other-maintenance",

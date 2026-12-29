@@ -18,7 +18,7 @@ sources:
 last-verified: "2026-12-14"
 ---
 
-Start with the agent created during onboarding. If you're joining an existing workspace, select the agent you want to configure.
+Follow these steps to turn the agent created during onboarding into one that answers calls. If you're joining an existing workspace, select the agent you want to configure.
 
 ## Understand the starting point
 
@@ -106,7 +106,7 @@ Use Web Chat for a quick functional pass through prompts, variables, routes, and
 
 ## 6. Publish and verify the live version
 
-Resolve reachable block errors in the **Flow Checklist**, then select **Publish**. Review any advisory findings and publish the draft when it is ready to become the version used by callers.
+Resolve reachable block errors in the **Flow checklist**, then select **Publish**. Review any advisory findings and publish the draft when it is ready to become the version used by callers.
 
 In the Test Call panel, switch from **Draft** to **Live** and repeat the important path. Switching targets restarts the test. If a flow has never been published, Phonely falls back to its draft. **Ask AI** shares the side panel with Test Call but is a separate tool.
 
@@ -120,7 +120,13 @@ Begin with the expected successful conversation, then try important variations:
 
 Browser-based tests are useful for conversation flow, branches, prompts, and many live actions. Use a real inbound or outbound phone test when the behavior depends on the phone network, audio, transfers, or phone-derived call information.
 
-## 7. Review and improve
+## 7. Take real calls
+
+If the agent doesn't have a phone number yet, select **Get a Number** in **Agent Design**. You can get a new number or import one from Twilio. See [Phone Numbers](/agent-design/phone-numbers).
+
+Call the number from your own phone and repeat the important path before you share it with customers.
+
+## 8. Review and improve
 
 After test or real calls are available, use [Call History](/call-history/overview) to compare what happened with the outcome you planned. Check the conversation, path, collected information, and final result.
 
@@ -135,11 +141,11 @@ Make one meaningful change at a time and test the affected path again.
 ## Continue building
 
 <CardGroup cols={3}>
-  <Card title="Learn about Flows" icon="route" iconType="solid" href="/key-concepts/flows" cta="Understand flows">
-    Learn how blocks, connections, versions, and call paths work together.
+  <Card title="Connect your tools" icon="plug" iconType="solid" href="/integrations/overview" cta="See integrations">
+    Check a calendar, update a spreadsheet, or send an email or Slack message from a flow.
   </Card>
-  <Card title="Set Up Your Agent" icon="sliders" iconType="solid" href="/agent-design/overview" cta="Review agent setup">
-    Review the voice, Guidelines, knowledge, and shared settings that shape the agent.
+  <Card title="Make outbound calls" icon="phone-outgoing" iconType="solid" href="/outbound-calling/campaigns" cta="Create a campaign">
+    Call a list of people for reminders, confirmations, and follow-ups.
   </Card>
   <Card title="Review Performance" icon="chart-line" iconType="solid" href="/performance" cta="Explore performance">
     Use call outcomes and trends to decide what to improve after your first experience is reliable.

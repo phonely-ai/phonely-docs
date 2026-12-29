@@ -15,7 +15,7 @@ sources:
   - "phonely-backend/app/call/routes.py"
   - "phonely-backend/app/integrations/routes.py"
   - "phonely-backend/app/utils/url_validator.py"
-last-verified: "2026-11-16"
+last-verified: "2026-12-29"
 ---
 
 Use **Send Call Data** to send data from a completed call to a webhook, CRM, analytics service, or automation endpoint.
@@ -32,12 +32,12 @@ Send Call Data does not provide custom headers or authentication. If the endpoin
 
 ## Choose the payload
 
-Choose whether Phonely sends the full call payload or a custom JSON body:
+Turn **Send full call data** on to send the full call payload, or off to write your own JSON body:
 
-| Mode | Use it when |
+| Send full call data | Use it when |
 | :-- | :-- |
-| **Send full call data** | The destination needs the available call record for storage, reporting, or automation |
-| **Custom call data** | The destination needs only selected fields or expects a specific JSON structure |
+| On | The destination needs the available call record for storage, reporting, or automation |
+| Off | The destination needs only selected fields or expects a specific JSON structure |
 
 The full payload can include phone numbers, transcripts and summaries, call timing and outcome, extracted insights, links, action history, and stored variables. Some fields may be empty when the corresponding data was not available for the call.
 
@@ -126,8 +126,8 @@ Match the field names, structure, and data types expected by the receiving endpo
 Run the block test before relying on Send Call Data. The test sends a real `POST` request to the configured endpoint.
 
 1. Enter safe sample values for each variable used in the custom body.
-2. Review **Resolved Input** to confirm the URL and JSON body.
-3. Run the test and inspect **Test Result**.
+2. Review **Resolved input** to confirm the URL and JSON body.
+3. Run the test and inspect **Test result**.
 4. Confirm in the receiving system that the request arrived with the expected data.
 
 When **Send full call data** is enabled, the test sends representative sample call data. A live call sends the actual data available for that call.
@@ -157,7 +157,7 @@ The endpoint must return HTTP `200` after accepting the live payload. In **Call 
     Confirm that it accepts JSON with `Content-Type: application/json` and returns HTTP `200`. Send Call Data cannot add custom authorization headers; use a post-call API Request when the endpoint requires them.
   </Accordion>
   <Accordion title="The custom payload contains a missing or incorrect value">
-    Check that the variable is available at the block and enter a representative value for it during the block test. Review **Resolved Input**, then confirm that each manual field uses the required data type or that the raw JSON is valid.
+    Check that the variable is available at the block and enter a representative value for it during the block test. Review **Resolved input**, then confirm that each manual field uses the required data type or that the raw JSON is valid.
   </Accordion>
   <Accordion title="The full payload does not contain an expected value">
     Some fields depend on what occurred or was captured during the call. Complete a representative call and confirm that the source information exists in Call Details. Use a custom body when the destination needs a smaller, stable contract.

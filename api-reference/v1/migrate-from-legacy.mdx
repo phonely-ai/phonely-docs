@@ -16,12 +16,41 @@ sources:
   - "app/api/agent-block-list/**"
   - "app/api/list-voices/**"
   - "app/api/import-number/**"
-  - "app/api/agent-generations/**"
+  - "app/api/precall-cache/**"
   - "services/admin-services/call-admin-service.ts"
-last-verified: "2026-12-14"
+last-verified: "2026-12-29"
 ---
 
-The [legacy API](/api-reference/introduction) keeps working, so you can move to API v1 at your own pace. Both APIs read and change the same agents and calls, so you can move one endpoint at a time.
+API v1 replaces the [legacy API](/api-reference/introduction). Both read and change the same agents and calls, so you can move one endpoint at a time.
+
+## Move your integration
+
+1. **Create a key.** An organization owner or admin [creates an organization API key](/api-reference/v1/authentication#create-an-api-key). Legacy keys don't work with API v1. Choose **Full access** if your integration changes anything, including reporting call issues or sending data before a call.
+2. **Find what to change.** Search your code for `app.phonely.ai/api`. Check automation tools such as Zapier and Make, and API Request blocks in your flows, for the same address.
+3. **Move one endpoint.** Find it in [Endpoint by endpoint](#endpoint-by-endpoint), then change the address, the key, and the field names. Start with one that only reads data.
+4. **Check the result.** Compare the response with the legacy one, then move the next endpoint.
+5. **Remove the old key.** When nothing calls `app.phonely.ai/api`, delete the legacy key from your systems, unless you use the Web SDK.
+
+For example, to list an agent's calls:
+
+<CodeGroup>
+
+```bash Legacy API
+curl "https://app.phonely.ai/api/calls/AGENT_ID?limit=50" \
+  -H "X-Authorization: $LEGACY_API_KEY"
+```
+
+```bash API v1
+curl "https://api.us.phonely.ai/v1/calls?agent_id=AGENT_ID&limit=50" \
+  -H "Authorization: Bearer $PHONELY_API_KEY"
+```
+
+</CodeGroup>
+
+### What you don't need to move
+
+- **The Web SDK.** It isn't part of API v1 and keeps using your personal key. See [Web SDK](/api-reference/web-sdk).
+- **Campaign webhooks.** They keep their own address and key. See [Webhook Triggers](/outbound-calling/webhook-triggers).
 
 ## What changes
 
@@ -41,11 +70,13 @@ API v1 also answers every failure with the same [error body](/api-reference/v1/e
 | `GET /get-orgs` | `GET /v1/organizations` |
 | `POST /get-agents` | `GET /v1/agents` |
 | `POST /get-agent` | `GET /v1/agents/{id}`. The agent's voice, guidelines and settings each have their own endpoint: `GET /v1/agents/{id}/voice`, `/guidelines` and `/settings`. |
-| `POST /update-agent` | The agent's name: `PATCH /v1/agents/{id}`. Its voice: `PATCH /v1/agents/{id}/voice`. Its conversation style and humanized speech: `PATCH /v1/agents/{id}/guidelines`. |
+| `POST /update-agent` | The agent's name: `PATCH /v1/agents/{id}`. Its voice: `PATCH /v1/agents/{id}/voice`. Its conversation style and humanized speech: `PATCH /v1/agents/{id}/guidelines`. Its greeting: `PATCH /v1/agents/{id}/greeting`. See [Change a greeting](#change-a-greeting). |
 | `POST /duplicate-agent` | `POST /v1/agents/{id}/duplicate`, with no request body. The copy is named `<name> (Copy)`; rename it with `PATCH /v1/agents/{id}`. |
-| `GET /calls/{agentId}` | `GET /v1/calls?agent_id={agentId}` |
+| `GET /calls/{agentId}` | `GET /v1/calls?agent_id={agentId}`. To list calls for every agent at once, leave out `agent_id` and send `started_from`, up to 31 days back. |
 | `POST /get-call` | `GET /v1/calls/{id}`. The transcript: `GET /v1/calls/{id}/transcript`. The recording: `GET /v1/calls/{id}/recording`, which returns a link valid for 10 minutes. |
 | `PATCH /calls/{agentId}/{callIdOrPhone}` | `PATCH /v1/calls/{id}`. To update by phone number, first find the call: [list the agent's calls](#find-a-call-by-phone-number) with `customer_phone_number`. |
+| `POST /report-call-error` | `POST /v1/calls/{id}/issues`. See [Report a call issue](#report-a-call-issue). |
+| `POST /precall-cache` | `POST /v1/agents/{id}/precall-cache`. See [Send data before a call](#send-data-before-a-call). |
 | `GET /agent-documents`, `GET /agent-websites` | `GET /v1/agents/{id}/knowledge-sources`: documents, files and website pages in one list. |
 | `POST /agent-documents` | `POST /v1/agents/{id}/knowledge-sources/files`, one file per request. |
 | `DELETE /agent-documents`, `DELETE /agent-websites` | `DELETE /v1/knowledge-sources/{id}` |
@@ -53,20 +84,54 @@ API v1 also answers every failure with the same [error body](/api-reference/v1/e
 | `POST /agent-block-list` | `PATCH /v1/agents/{id}/blocked-numbers`, with `{"add": ["+14155550100"]}`. |
 | `DELETE /agent-block-list` | `PATCH /v1/agents/{id}/blocked-numbers`, with `{"remove": ["+14155550100"]}`. |
 | `GET /list-voices` | `GET /v1/voices` |
+| `POST /import-number` | `POST /v1/phone-numbers/import`. See [Import a phone number](#import-a-phone-number). |
 
 API v1 also covers things the legacy API doesn't, such as documents written as text, call counts and your organization's usage.
 
-## Not in API v1 yet
+## Not in API v1
 
-Keep using the legacy API for these:
+- **Adding website pages to an agent's knowledge** (`POST /agent-websites`). Add website pages in the Phonely web app, or send the content as text with `POST /v1/agents/{id}/knowledge-sources`.
+- **Moving an agent to another organization** (`orgId` in `POST /update-agent`). An API key acts in one organization, so move agents in the Phonely web app.
 
-- Change an agent's greeting (`greetingMessage` in `POST /update-agent`).
-- Add website pages to an agent's knowledge (`POST /agent-websites`).
-- Report an issue with a call (`POST /report-call-error`).
-- Import a phone number (`POST /import-number`).
-- Generate an agent from a prompt (`POST /agent-generations`, `GET /agent-generations/{generationId}`).
+## Agents and phone numbers
 
-Moving an agent to another organization (`orgId` in `POST /update-agent`) won't come to API v1, because an API key acts in one organization. Move agents in the Phonely web app.
+### Change a greeting
+
+`PATCH /v1/agents/{id}/greeting` takes `text`, up to 1,000 characters. It changes the draft of the agent's default inbound flow and never publishes it. If the flow has a published version, publish the flow in the Phonely web app for calls to use the new greeting.
+
+### Import a phone number
+
+| Legacy field | API v1 field |
+| --- | --- |
+| `agentId` | `agent_id` |
+| `phoneNumber` | `phone_number`, in E.164 format such as `+14155550100` |
+| `source` | `provider`, always `twilio` |
+| `twilioAccountSid`, `twilioAuthToken` | `twilio_account_sid`, `twilio_auth_token` |
+| `uid`, `countryCode` | Not needed |
+
+The agent must have no primary number. The import replaces the webhooks set in Twilio, so the number's calls go to the agent immediately. If a TwiML application handles the number's calls, disconnect it in Twilio first.
+
+### Send data before a call
+
+This is the data an agent's [Webhook block](/blocks/data-and-automation-blocks/webhook) reads when a call starts.
+
+| Legacy field | API v1 |
+| --- | --- |
+| `agentId` | `{id}` in the path |
+| `phoneNumber` | `customer_phone_number`, in E.164 format such as `+14155550100` |
+| Any other top-level field | The same name, inside `variables` |
+
+```bash
+curl -X POST https://api.us.phonely.ai/v1/agents/AGENT_ID/precall-cache \
+  -H "Authorization: Bearer $PHONELY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "customer_phone_number": "+14155550100",
+    "variables": {"customer_name": "Jordan Lee", "support_tier": "priority"}
+  }'
+```
+
+A `201` response has `expires_at`, two hours after the request. Each request replaces all the data stored for that agent and caller. Keys copied from the Webhook block in the past don't work here: use an organization key with **Full access**. The block's **Copy cURL** gives a sample request with your agent's ID and fields.
 
 ## Calls
 
@@ -104,7 +169,10 @@ By default, the API v1 list shows calls whose `status` is `completed`, `ended`, 
 | `agentName` | `name` from `GET /v1/agents/{id}` |
 | `callStartedDateString`, `callEndedDateString` | Not returned. Format `started_at` and `ended_at` as you need. |
 | `topic` | `topics`, a read-only array of topic labels. |
-| `ai_success`, `dashboardUrl` | Not returned. |
+| `ai_success` | Not returned. |
+| `dashboardUrl` | `web_url` |
+
+If you read custom variables from transcripts, check any that your flow sets to a fixed value. API v1 can show those as `***hidden: fixed variable***`, because they can hold credentials. Values collected during the call aren't hidden this way.
 
 ### Post-call outcome
 
@@ -115,6 +183,17 @@ By default, the API v1 list shows calls whose `status` is `completed`, `ended`, 
 | `custom_call_metadata` | `custom_metadata` |
 
 See [Updating call outcomes](/api-reference/v1/updates-and-concurrency#updating-call-outcomes).
+
+### Report a call issue
+
+| Legacy field | API v1 |
+| --- | --- |
+| `callId` | `{id}` in the path |
+| `reason` | `description`, up to 2,000 characters |
+| `email` | `reporter_email` |
+| `uid`, `agentId` | Not needed |
+
+You can also set a `severity` from `1` (low) to `5` (blocker) and add `tags`. Each request reports a new issue, which appears in Agent Review in the Phonely web app. To follow up, list issues with `GET /v1/call-issues` and update one with `PATCH /v1/call-issues/{id}`.
 
 ### Find a call by phone number
 

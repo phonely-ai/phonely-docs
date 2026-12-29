@@ -9,4 +9,6 @@ openapi: "GET /agent-documents"
 
 Returns the documents associated with an agent's knowledge base. The API key must belong to the supplied user, and that user must have access to the agent.
 
+The response doesn't include a link to an uploaded file. To download one, use `GET /v1/knowledge-sources/{id}/download` in [API v1](/api-reference/v1/overview).
+
 Use the related operations to upload or delete documents. An upload accepts up to 10 PDF, DOCX, or TXT files per request, with a maximum size of 10 MB per file.

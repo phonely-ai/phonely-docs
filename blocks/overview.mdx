@@ -1,12 +1,13 @@
 ---
-title: "Overview"
+title: "Block Overview"
 description: "Find the Phonely block that matches your task and see where it can run in a flow."
 sources:
   - "features/workflows/model/actions/catalog.ts"
   - "features/workflows/hooks/use-actions.ts"
   - "features/workflows/modules/editor/components/action-market/action-palette.tsx"
   - "features/workflows/model/execution-stage.ts"
-last-verified: "2026-07-16"
+  - "features/workflows/model/actions/plan-access.ts"
+last-verified: "2026-12-29"
 ---
 
 Blocks are reusable capabilities that handle individual steps in a flow, such as speaking, collecting information, making a decision, sending a request, or processing data. Use this page to compare blocks and see where each can run.
@@ -16,8 +17,6 @@ Some blocks also share settings for caller feedback, failure routes, and reporti
 <Info>
   The **Available in** column shows where a block can run. **All stages** means pre-call, live call, and post-call. The block picker filters by the flow direction and stage where you open it.
 </Info>
-
-Blocks that connect to external services have one canonical guide under [Integrations](/integrations/overview). Each guide covers both connection setup and using the integration in a flow.
 
 Greeting, Start Flow, and Make Call are [flow triggers](/blocks/flow-blocks/start-flow), not reusable blocks. Phonely adds the appropriate trigger when you create a flow.
 
@@ -65,7 +64,19 @@ Use Send SMS or Send Email when you control the message content. Use Email & SMS
 
 ## Integrations
 
-Provider-connected blocks and branded webhook automations are documented under [Integrations](/integrations/overview). Use that section to compare their actions and configure accounts, webhooks, inputs, variables, and tests.
+Blocks for Google Calendar, Gmail, Google Sheets, Google Drive, Outlook, Slack, Make and Zapier are under [Integrations](/integrations/overview).
+
+## Blocks by plan
+
+You can add any block to a draft. To publish the flow, your plan must include every block in it:
+
+| Plan | Blocks you can publish |
+| :-- | :-- |
+| Free | Talk, Collect, Filter, Time Filter, Transfer Flow, End Call, Delay, Email & SMS Notification |
+| Starter | Everything in Free, plus Transfer Call, Send SMS, Send Email |
+| Professional and above | All blocks and integrations |
+
+If your plan doesn't include a block, publishing shows **Upgrade to publish this flow**. Upgrade, or remove the block.
 
 <Warning>
   The picker shows where a block can run, but it does not confirm that the block is fully configured. Complete its required settings and resolve any errors in the [Flow Checklist](/workflow-checklist) before publishing.
