@@ -24,8 +24,16 @@ sources:
   - "features/experiments/model/experiment-status.ts"
   - "features/experiments/modules/detail/experiment-setup.tsx"
   - "features/experiments/ui/editor/experiments-header-button.tsx"
-  - "features/experiments/ui/start-sheet/start-sheet.tsx"
-last-verified: "2026-12-14"
+  - "features/experiments/ui/start-sheet/**"
+  - "features/experiments/ui/what-changes/what-changes-panel.tsx"
+  - "features/experiments/ui/editor/edit-experiment-flow-banner.tsx"
+  - "features/experiments/modules/detail/experiment-actions.tsx"
+  - "features/experiments/modules/detail/decision-card.tsx"
+  - "features/experiments/modules/detail/duplicate-drift-dialog.tsx"
+  - "features/experiments/modules/detail/stop-experiment-dialog.tsx"
+  - "features/experiments/model/verdict.ts"
+  - "features/experiments/model/evidence-floors.ts"
+last-verified: "2026-12-29"
 ---
 
 Use **Experiments** to compare the current agent (**Base**) with a change (**Variant**) on live calls. First [test the change yourself](/flow-editor/test-and-publish) in Web Chat, Web Call, or by phone.
@@ -37,13 +45,66 @@ If your plan includes testing and you can edit the agent, open **Experiments** a
 1. Choose **Change a call flow** to edit blocks or **Change the agent** to test a voice, settings, guidelines, or knowledge base change.
 2. Make the change and select **Create experiment**.
 3. For a flow, review the changed blocks before confirming. Changes marked **Test** go into the experiment. Changes marked **Publish now** go live immediately.
-4. Choose a success metric and review the traffic split. If a classic A/B test is running, wait until it ends before selecting **Start experiment**.
+4. Choose a success metric, and review the guardrails and the [other settings](#choose-the-settings).
+5. Select **Start experiment**, or **Save draft** to finish later. If a classic A/B test is running, wait until it ends before you start.
 
 Changes to the base flow also apply to experiments. Keep other edits in mind when interpreting the results.
+
+### Choose the settings
+
+| Setting | What it does |
+| --- | --- |
+| **Success metric** | The measure that decides the result, and whether it should go up or down |
+| **Guardrails** | Metrics that must not get worse. If a version makes one worse by more than the points you set, the experiment pauses and every call goes back to the Base |
+| **Split** | The share of calls the variant gets. Find it under **Advanced** |
+| **Which calls count** | Under **Advanced**: count only certain hours, leave out weekends, or add a filter |
+| **Time limit** | Under **Advanced**: the most days the experiment runs, up to 90. Without a clear result by then, it ends and every call hears the Base |
+| **Call limit** | Under **Advanced**: ends the experiment after this many calls |
+
+To use a metric that isn't on the list, create one from the picker.
+
+## Edit a draft experiment
+
+Open the draft from **Experiments**. You can edit it until you start it.
+
+- To change a call flow, open **What changes** and select **Edit in flow editor**. Make your edits, then select **Save changes**. They stay in the experiment, and the flow's own draft doesn't change.
+- To change the agent's voice, settings, guidelines or knowledge base, select **Edit** on that part under **What changes**.
+- To change the name, success metric, guardrails or limits, select **Edit experiment settings**, then **Save draft**. You choose which calls the experiment runs on when you start it.
+
+## Duplicate an experiment
+
+Duplicate an experiment to run it again or test a small variation. The copy is a new draft with the same changes, metrics and split.
+
+- **Draft, running or paused:** open **More actions** and select **Duplicate**.
+- **Completed:** select **Duplicate**.
+
+If the agent changed since the original was created, some changes may no longer apply. Phonely lists them, and **Duplicate remaining changes** copies the rest.
 
 ## Try a variant
 
 In the flow editor, open **Experiments** and select **See what changes** for a running experiment. Select **Test this variant** to call it, or use the chat button beside it. If there are several variants, each button names its version. These tests don't count toward the result.
+
+## Read the result and decide
+
+Open the experiment to see its result.
+
+| Result | What it means |
+| --- | --- |
+| **Too early** | The versions don't have enough counted calls to compare. By default, each needs 100 counted calls, with at least 25 that succeed and 25 that don't. A clear winner can take more |
+| **Ahead so far** | One version leads, but the difference could still be chance |
+| **Winner** | The variant is better than the Base |
+| **No difference** or **No clear result** | The calls don't show that the variant is better |
+| **Made something worse** | The variant made the success metric or a guardrail metric worse |
+
+If you can edit the agent, choose what to do next:
+
+- **Apply the variant** publishes its changes to your agent. With several variants, the button names one, such as **Apply Variant B**. Select **Revert** later to undo it.
+- **Stop and keep the Base** ends the experiment, and all calls hear the Base again.
+- **Pause** sends every call back to the Base until you select **Resume**.
+
+You can also stop a running experiment from **More actions** > **Stop experiment**. After stopping, you can still apply the variant.
+
+For help reading a result, select **Ask AI to explain**.
 
 ## Review experiment calls
 
@@ -98,7 +159,7 @@ Changed fields, guideline sections, blocks, and relevant agent tiles are marked 
 Base-only controls, including phone numbers, compliance, analytics, renaming or deleting the agent, and adding or removing flows, are read-only or refused. Adding or editing Knowledge Base documents and websites, or changing whether they are active, is also unavailable. Removing a document or website from the variant keeps the source on the base agent.
 
 <Note>
-  Ask AI is unavailable while editing a variant on the base agent. Select **Exit to base** to use Ask AI with the regular agent configuration.
+  While you edit a variant on the base agent, Ask AI can answer questions but can't make changes, because they would go to the main agent. Select **Exit to base** to change the regular agent configuration with Ask AI.
 </Note>
 
 Make the change you want to measure, then test the variant before directing live calls to it.

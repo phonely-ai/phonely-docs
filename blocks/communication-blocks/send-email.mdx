@@ -11,7 +11,7 @@ sources:
   - "features/calls/modules/transcript/components/workflow/types/email-workflow.tsx"
   - "app/api/send-email/route.ts"
   - "phonely-backend/app/agent/live_actions/send_email.py"
-last-verified: "2026-07-16"
+last-verified: "2026-12-29"
 ---
 
 Use **Send Email** to send an email during or after a call. Enter recipient addresses or select them from **Available Variables**.
@@ -43,7 +43,7 @@ Send Email includes a block-level test that previews the resolved message and se
 
 1. Complete the **Configure** step and select **Continue**.
 2. Enter sample values for any variables used by the block.
-3. Review the resolved recipients, sender name, subject, and body in **Email Preview**.
+3. Review the resolved recipients, sender name, subject, and body in **Email preview**.
 4. Confirm that the recipients are addresses you control, then select **Test**.
 
 A successful test confirms that Phonely accepted the request to send the email. Confirm that the message arrived and that its content and formatting are correct.
@@ -55,7 +55,7 @@ A successful test confirms that Phonely accepted the request to send the email. 
     Confirm that every fixed address and recipient variable resolves to a valid email address. Invalid recipients are omitted; the block fails if none of its recipients are valid. Check the recipient's spam or junk folder as well.
   </Accordion>
   <Accordion title="The email contains a missing or incorrect value">
-    Confirm that the variable is available before the Send Email block runs and that its source block stored the expected value. In the block-level test, provide a representative sample value and review **Email Preview** before sending.
+    Confirm that the variable is available before the Send Email block runs and that its source block stored the expected value. In the block-level test, provide a representative sample value and review **Email preview** before sending.
   </Accordion>
   <Accordion title="HTML appears incorrectly">
     Set **Body Type** to **HTML** and review the markup for invalid or incomplete tags. Use **Plain Text** when the body does not require HTML formatting.

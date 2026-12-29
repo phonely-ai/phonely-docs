@@ -7,7 +7,10 @@ sources:
   - "features/settings/modules/billing/enterprise-commit-balance-sheet.tsx"
   - "features/settings/modules/billing/billing-view-model.ts"
   - "components/stripe-price.tsx"
-  - "app/api/get-invoices/route.ts"
+  - "features/billing/api/list-invoices.ts"
+  - "config/plans.ts"
+  - "features/workflows/model/actions/plan-access.ts"
+  - "phonely-db-svc/app/utils/entitlements.py"
   - "phonely-db-svc/app/utils/self_serve_billing_catalog.py"
   - "phonely-db-svc/app/utils/self_serve_billing_balance.py"
   - "phonely-db-svc/tests/unit/services/test_self_serve_billing_service.py"
@@ -31,6 +34,18 @@ The organization owner can check **Manage Plan** for the subscription price and 
 | Business | $400 |
 
 On Free, you can upgrade or wait for the next monthly allowance when the balance runs out. On a paid plan, additional eligible usage is billed at the overage rate for each item.
+
+### What each plan includes
+
+| | Free | Starter | Professional | Business |
+| --- | --- | --- | --- | --- |
+| Agents | 1 | Unlimited | Unlimited | Unlimited |
+| Flows per agent | 3 | Unlimited | Unlimited | Unlimited |
+| Website sources per agent | 1 | Unlimited | Unlimited | Unlimited |
+| Phone numbers per agent | 1, imported from Twilio | 1 | 1 | 5 |
+| Outbound calls per billing period | None | None | 300 | 1,000 |
+| [Blocks you can publish](/blocks/overview#blocks-by-plan) | Conversation and routing | Adds transfers, SMS and email | All | All |
+| Team members, call exports and experiments | No | Yes | Yes | Yes |
 
 ### How usage draws down the allowance
 
@@ -101,9 +116,18 @@ Open **View breakdown** in Contract Terms when available. With multiple balances
 
 With **Pay as you go**, multiply billable minutes by the **Usage rate** in Contract Terms. **This cycle so far** shows the accrued usage charge. For a signed proof-of-concept (POC), check the trial service dates, the direction of any included minutes (inbound or outbound), and the rates that apply after the POC ends. Contact your Phonely account team for changes to a signed agreement.
 
+### Paid pilots
+
+During a paid pilot, **Pilot Terms** shows what the pilot fee covers:
+
+- **Pilot fee:** invoiced once.
+- **Included minutes:** how many minutes the fee covers and until when. The top of the page shows how many you've used.
+- **Usage rate:** the price per minute after the included minutes.
+- **This cycle so far:** the usage the fee doesn't cover.
+
 ## Invoices and payment issues
 
-Organization owners and admins can open **Billing History** and locate a recent invoice by service period, date, status, or amount. Open the hosted invoice or download its PDF when the link is available. The list excludes draft and voided invoices.
+Organization owners and admins can open **Billing History** and locate an invoice by billing period, date, due date, status, or amount. The list shows up to 100 invoices. Open the hosted invoice or download its PDF when the link is available. The list excludes draft and voided invoices.
 
 On a self-serve account, the **owner** can select **Update Payment Info** once a billing profile is connected. If a usage-threshold payment fails, check the affected invoice, update the payment method, and select **Retry Payment** if it appears. Check the invoice status and whether any other payments still need attention.
 

@@ -13,7 +13,7 @@ sources:
   - "phonely-db-svc/app/mcp/tools.py"
   - "phonely-db-svc/openapi/mcp-tools.json"
   - "phonely-db-svc/openapi/v1.json"
-last-verified: "2026-12-01"
+last-verified: "2026-12-29"
 ---
 
 Connect an AI app such as Claude, ChatGPT or Cursor to Phonely, then ask about your calls and agents in plain language: why yesterday's calls were transferred, how many calls each agent took this week, or what to change in an agent's guidelines. The app works with your own Phonely access, so it can see and change only what you can in the web app.
@@ -72,13 +72,17 @@ Once you select **Allow**, the app appears in **Settings** → **Connected Apps*
 
 | Area | Read | Change |
 | --- | --- | --- |
-| Agents | Your agents, and each agent's voice, guidelines, settings, call analysis and blocked numbers | Rename or duplicate an agent; update its voice, guidelines, settings, call analysis or blocked numbers |
-| Knowledge | An agent's knowledge sources, and each source's details | Add a text document; update or delete a source |
-| Calls | Calls filtered by details such as date, status, outcome, sentiment, phone number or words said; call counts by status, type, ended reason, sentiment, outcome and agent; a call's details, conversation, transcript and recording | Set a call's outcome |
-| Organizations | Your organizations, their details and usage | |
-| Voices | Phonely's voices | |
+| Ask AI | Explain how an agent works | Describe a change in your own words, and Ask AI updates the agent's flows, guidelines, personality or knowledge |
+| Agents | Your agents, and each agent's greeting, voice, guidelines, settings, call analysis and blocked numbers; Phonely's voices | Create, rename, duplicate or delete an agent; update its greeting, voice, guidelines, settings, call analysis or blocked numbers |
+| Flows | An agent's flows, their steps and versions, and the template gallery | Create, rename, publish or delete a flow; turn it on or off; make it the default; restore a version |
+| Knowledge | An agent's documents, files and website pages, with their text | Add text documents or website pages; update, turn on or off, or delete a source |
+| Calls | Calls filtered by details such as date, status, outcome, sentiment, phone number or words said; call counts by status, type, ended reason, sentiment, outcome and agent; a call's details, conversation, transcript, recording and events; an export of many calls; reported issues | Set a call's outcome; report an issue with a call, or update one |
+| Experiments and campaigns | An agent's experiments, what each version changes and the results; outbound campaigns and who they called | |
+| Organizations and billing | Your organizations and what you can do in them; usage and invoices | Create an organization, if your billing account is on the Enterprise plan |
 
-Changes to an agent apply from its next call. Uploading files and adding website pages to an agent's knowledge stay in the web app.
+Changes to an agent's settings, guidelines or knowledge apply from its next call. A change to a flow's steps goes into its draft, and calls keep using the published version until you publish. A flow that was never published runs its draft, so a change to it applies from the next call.
+
+The app is told to check with you before it publishes a flow or deletes anything. Uploading files to an agent's knowledge, and starting or changing experiments and campaigns, stay in the web app.
 
 Agents with HIPAA enabled stay in the web app. The app can list them and count their calls, but can't read or change them, their calls or their knowledge, or search their calls for a caller by phone number, words said or call analysis values. If your organization has, or had, an agent with HIPAA enabled, the app can search for a caller only within one agent without HIPAA enabled.
 
@@ -90,6 +94,7 @@ When the app can't do what you ask, or gets something wrong, ask it to send feed
 - "How many calls did each of my agents take this week, and how did they end?"
 - "Find this week's calls where the caller asked about a refund, and link me to each one."
 - "Add our holiday hours to the front desk agent's guidelines."
+- "Add a step that asks for the caller's order number before transferring to billing."
 - "Phonely should let me change my agent's phone number from here. Send that as feedback."
 
 Phonely gives the app a link to each call and agent in the Phonely web app, so it can send you straight there. If you belong to more than one organization and the app can't tell which one you mean, paste a link to one of that organization's calls or agents.

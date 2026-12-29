@@ -1,0 +1,119 @@
+---
+title: "Phone Numbers"
+description: "Get a phone number for your agent, bring one from Twilio, and register it for text messages."
+sources:
+  - "app/(main)/(routes)/agent/(routes)/[agentId]/components/menu/get-phone-number-button.tsx"
+  - "app/(main)/(routes)/agent/(routes)/[agentId]/components/menu/get-phone-number-modal.tsx"
+  - "app/(main)/(routes)/agent/(routes)/[agentId]/components/menu/get-phone-number-form.tsx"
+  - "app/(main)/(routes)/agent/(routes)/[agentId]/components/menu/import-phone-number.tsx"
+  - "app/(main)/(routes)/agent/(routes)/[agentId]/components/menu/import-twilio-number-form.tsx"
+  - "app/(main)/(routes)/agent/(routes)/[agentId]/components/menu/sip-address-tab.tsx"
+  - "app/(main)/(routes)/agent/(routes)/[agentId]/components/content/agent-design/agent-design.tsx"
+  - "app/(main)/(routes)/agent/(routes)/[agentId]/components/content/agent-settings/components/additional-phone-numbers-section.tsx"
+  - "app/(main)/(routes)/agent/(routes)/[agentId]/components/content/agent-settings/components/setting-tabs/phone-numbers-tab.tsx"
+  - "features/settings/modules/phone-numbers/**"
+  - "features/settings/modules/messaging/**"
+  - "config/plans.ts"
+  - "phonely-backend/app/phone_numbers/routes.py"
+last-verified: "2026-12-29"
+---
+
+Your agent needs a phone number before callers can reach it. Get a new number from Phonely, or bring one you already have in Twilio. You need edit access to the agent.
+
+This page covers the numbers your agent answers. Outbound campaigns call from numbers in your own Twilio account; see [Campaign Phone Numbers](/outbound-calling/phone-numbers).
+
+## Get a number from Phonely
+
+Phonely offers United States and Australian numbers. For another country, [import a number from Twilio](#import-a-number-from-twilio).
+
+1. Open **Agent Design** for the agent, then select **Get a Number** at the top of the page. If the agent already has a number, open **Settings > Phone Numbers** and select **Add a number** instead.
+2. Choose the country. For a US number, you can enter an area code or region to narrow the list.
+3. Select a number under **Available Numbers**, then select **Get Number**.
+
+The number appears under **Agent Design > Settings > Phone Numbers**. Call it to check that your agent answers.
+
+Getting a number from Phonely needs a paid plan or a trial. On Free, Phonely offers to start a trial or import a number from Twilio.
+
+## Import a number from Twilio
+
+You need the **Account SID** and **Auth Token** from your Twilio account.
+
+1. Select **Get a Number** or **Add a number**, then select **Import a Number**.
+2. Enter your Twilio Account SID and Auth Token, then select **Connect & Fetch Numbers**.
+3. Select the numbers to bring over, then select the import button.
+
+A number that couldn't be imported is marked **Failed**. To use a different Twilio account, select **Connect different account**.
+
+<Warning>
+  Importing a number sends its calls to your Phonely agent. If the number already serves another system, move it at a time when that's safe.
+</Warning>
+
+## Connect a phone system over SIP
+
+To send calls from your own phone system instead of a phone number, select **Manage SIP Address** in the same window, then **Enable SIP Address**. Copy the address and use it as the destination in your phone system. Select **Disable SIP Address** to stop using it.
+
+## Manage an agent's numbers
+
+Open **Agent Design > Settings > Phone Numbers** to see each number, its name, whether it's registered for SMS, and when it was added. Open a number's menu to:
+
+- **Set as primary:** make it the agent's main number.
+- **Refresh SMS compliance:** check again after you register an imported number in Twilio.
+- **Release number:** remove it from the agent. Select **Click again to release** to confirm.
+
+<Warning>
+  Releasing a number you got from Phonely gives it up, so callers can no longer reach you on it. A number you imported with your own Twilio account stays in Twilio.
+</Warning>
+
+An agent can have one number on Free, Starter and Professional, and five on Business.
+
+To stop someone from calling the agent, see [Block or unblock a phone number](/agent-design/overview#block-or-unblock-a-phone-number).
+
+For every number in the organization, open **Settings > Numbers**. **Available Numbers** shows the agent and campaigns that use each number. **DNC Numbers** is the organization's do-not-call list.
+
+## Register for text messages
+
+US carriers require businesses to register before they send texts from a standard phone number. The registration is called A2P 10DLC. You register once for your organization, and Phonely submits it for you.
+
+Have these ready:
+
+- Your business's legal name, address, website and registration number, such as an EIN
+- An authorized contact at the business
+- What you'll text people about, with sample messages
+- How people agree to receive your texts
+- Links to your privacy policy and terms
+
+Then register:
+
+1. Give an agent a phone number, if you haven't already.
+2. Open **Settings > Messaging** and select **Configure** under **Registration**.
+3. Complete the form, choose the phone numbers to register, and submit it.
+
+Review usually takes 1 to 7 business days, and you get an email with the decision. Standard carrier fees apply: about $4 for the brand and $10 a month for the campaign, plus a fee for each message.
+
+| Status | What to do |
+| --- | --- |
+| **Not registered** | Select **Configure** to start. |
+| **Pending review** or **In review** | Wait for the email. You can't edit the form during review. |
+| **Approved** | Nothing. Numbers you add later join the registration automatically. |
+| **Rejected** | Read the reason, then select **Edit and resubmit**. |
+
+If you registered an imported number in your own Twilio account, use **Refresh SMS compliance** in the number's menu instead.
+
+**Session duration**, on the same page, sets how long a text conversation stays open before a new message starts a new one. The default is 24 hours.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="No numbers found">
+    Clear the area code or try a nearby one. If you need a specific number, get it in Twilio and import it.
+  </Accordion>
+  <Accordion title="Numbers unavailable for this region">
+    Phonely doesn't sell numbers in that country. Get one in Twilio, then import it.
+  </Accordion>
+  <Accordion title="Phone number limit reached">
+    The agent has as many numbers as your plan allows. Release one, or upgrade your plan.
+  </Accordion>
+  <Accordion title="Assign number to agent first">
+    SMS registration needs at least one phone number on an agent. Get or import a number, then return to **Settings > Messaging**.
+  </Accordion>
+</AccordionGroup>

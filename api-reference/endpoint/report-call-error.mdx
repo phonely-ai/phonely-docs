@@ -7,6 +7,10 @@ last-verified: "2026-08-10"
 openapi: "POST /report-call-error"
 ---
 
+<Note>
+  In API v1, use `POST /v1/calls/{id}/issues`. See [Report a call issue](/api-reference/v1/migrate-from-legacy#report-a-call-issue).
+</Note>
+
 Submits the call ID, a contact email, and a description of the problem for review. The API key must belong to the supplied user, the user must have access to the agent, and the call must belong to that agent.
 
 Use a specific `reason` that explains the observed behavior and the expected behavior.

@@ -15,10 +15,10 @@ sources:
   - "phonely-backend/app/models/flow_blocks/google_drive_block_model.py"
   - "phonely-backend/app/agent/live_actions/file_upload/file_upload.py"
   - "phonely-backend/app/agent/live_actions/file_upload/google_drive.py"
-last-verified: "2026-07-17"
+last-verified: "2026-12-29"
 ---
 
-Google Drive is a post-call integration. It uploads the recording after a call reaches the connected live-call block and ends.
+Save call recordings to a Google Drive folder automatically. Google Drive is a post-call integration: it uploads the recording after a call reaches the connected live-call block and ends.
 
 ## Connect Google Drive
 
@@ -53,7 +53,7 @@ The block retries temporary upload failures before using the Error route. Connec
 The block test uploads a sample call recording to the selected Google Drive folder:
 
 1. Open **Test** and enter safe sample values for any variables in the file name.
-2. Review the folder, resolved file name, and sample file in **Google Drive Preview**.
+2. Review the folder, resolved file name, and sample file in **Google Drive preview**.
 3. Select **Test**.
 4. Confirm that the sample recording appears in the intended folder with the expected name.
 
@@ -75,6 +75,6 @@ Then complete a controlled call that reaches the live-call block connected to Go
   </Accordion>
 
   <Accordion title="The recording has the wrong name or location">
-    Review the resolved folder and file name in **Google Drive Preview**. Confirm that each file-name variable is available to the Google Drive block. If no folder is selected, the recording is uploaded to the root folder.
+    Review the resolved folder and file name in **Google Drive preview**. Confirm that each file-name variable is available to the Google Drive block. If no folder is selected, the recording is uploaded to the root folder.
   </Accordion>
 </AccordionGroup>

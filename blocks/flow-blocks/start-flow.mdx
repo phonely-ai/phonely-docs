@@ -14,7 +14,7 @@ sources:
   - "features/workflows/modules/editor/utils/content.ts"
   - "phonely-backend/app/agent/assistant/workflows.py"
   - "phonely-backend/app/call/routes.py"
-last-verified: "2026-08-24"
+last-verified: "2026-12-29"
 ---
 
 Every flow begins with one fixed trigger. Phonely adds the trigger when you create the flow; it cannot be added from the block picker, deleted, or moved on the canvas.
@@ -98,7 +98,7 @@ Every outbound flow begins with **Make Call**. Select the trigger to configure:
 - **Voice Mail Message:** The message Phonely leaves when voicemail is detected.
 - **Provide Call Screening Details:** Optional caller identity and reason for calling. When an automated call screener answers, Phonely provides this information so the recipient knows who is calling and why. **Caller Name** and **Reason for Calling** can use variables available before the call begins. When it is enabled, you can also set a **Call screening AI hangup outcome**, recorded when the agent ends a call after reaching an automated screener; it defaults to **Call Screening AI Hangup**.
 - **No engagement outcome:** The outcome recorded when the call ends before the recipient engages with the agent. It defaults to **Greeting Hangup** and can be edited.
-- **Voicemail Call Outcome Tagging:** Outcome tags recorded for calls that reach voicemail. This setting is under **Advanced Settings**.
+- **Voicemail outcome:** One or more outcomes recorded for calls that reach voicemail. This setting is under **Advanced Settings**.
 
 Make Call provides two outputs:
 

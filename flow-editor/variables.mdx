@@ -31,7 +31,7 @@ sources:
   - "features/workflows/model/node-descriptors/index.ts"
   - "phonely-backend/app/agent/assistant/agent_data.py"
   - "phonely-backend/app/custom_llm/prompts/prompts_v1.py"
-last-verified: "2026-09-07"
+last-verified: "2026-12-29"
 ---
 
 Variables are named values that a flow can use. Some stay fixed, while others change with the caller, the route, or a block's result. They let the flow carry information forward and respond to the current call without entering the same data again.
@@ -78,9 +78,9 @@ The **Available Variables** panel groups variables by their source:
 
 Blocks are the main source of values that change while a flow runs. Their variables are created in three ways:
 
-- **Defined by the configuration:** In Talk and Collect, you name the information the block should collect. Google Sheets uses the selected sheet's columns for its Search a Row variables.
+- **Defined by the configuration:** In Talk and Collect, you name the information the block should collect. In Webhook, you add each field your system will send. Google Sheets uses the selected sheet's columns for its Search a Row variables.
 - **Provided by the action:** Some actions have known results. For example, Google Calendar's Check Availability action provides **Available Appointment Slots**.
-- **Discovered from test data:** API Request and Code create variables from a successful test result. Webhook creates variables from the fields in a received test payload.
+- **Discovered from test data:** API Request and Code create variables from a successful test result.
 
 In each case, the variables appear under the block's name and can be selected in blocks that run later.
 
@@ -110,8 +110,6 @@ For API Request and Code:
 2. Run its block-level test.
 3. Check the result.
 4. Open a later block and select the result you need from **Available Variables**.
-
-For Webhook, start its test and send a sample payload to the displayed webhook URL. Phonely creates variables from the fields it receives.
 
 These variables match the structure of the successful test data. If that structure changes, test the block again and check the later blocks that use its variables.
 

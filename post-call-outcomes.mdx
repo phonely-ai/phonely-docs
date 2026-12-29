@@ -6,6 +6,7 @@ sources:
   - "app/(main)/(routes)/agent/(routes)/[agentId]/components/content/agent-settings/components/setting-tabs/post-call-outcomes-section.tsx"
   - "app/api/calls/[agentId]/[callId]/route.ts"
   - "features/performance/**"
+  - "phonely-db-svc/openapi/v1.json"
 last-verified: "2026-09-14"
 ---
 
@@ -15,20 +16,32 @@ They are different from the call outcomes configured on flow blocks:
 
 | Value | When it is recorded |
 | --- | --- |
-| **Call outcome** | When a call reaches a block with [Call Outcome Tagging](/blocks/common-settings#call-outcome-tagging) |
+| **Call outcome** | When a call reaches a block with a [call outcome](/blocks/common-settings#call-outcome-tagging) |
 | **Post-call outcome** | When an external system updates the completed call through the API |
 
 Use a post-call outcome when the final result is not reliably known while the call is running.
 
 ## Record an outcome
 
-Update the completed call with the [Set Post-Call Outcome endpoint](/api-reference/endpoint/set-post-call-outcome). The request can include:
+Update the completed call with [API v1](/api-reference/v1/overview). You need an [organization API key](/api-reference/v1/authentication#create-an-api-key) with **Full access**.
+
+```bash
+curl -X PATCH https://api.us.phonely.ai/v1/calls/CALL_ID \
+  -H "Authorization: Bearer $PHONELY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "custom_outcome": "Sale completed",
+    "custom_outcome_value": 250
+  }'
+```
 
 | Field | Purpose |
 | --- | --- |
-| `custom_call_outcome` | A label for the result |
-| `custom_call_outcome_value` | A numeric value associated with the result |
-| `custom_call_metadata` | Additional structured metadata for the call |
+| `custom_outcome` | A label for the result |
+| `custom_outcome_value` | A number to go with the result, such as a deal value |
+| `custom_metadata` | Any other JSON data to attach to the call |
+
+Send only the fields you want to change. An integration that still uses the legacy API sends different field names; see [Set Post-Call Outcome](/api-reference/endpoint/set-post-call-outcome).
 
 Use stable labels such as `Sale completed` or `Appointment attended`. Avoid creating multiple labels that mean the same thing, because each distinct label becomes a separate reporting value.
 

@@ -11,7 +11,7 @@ last-verified: "2026-11-28"
 Phonely API v1 lets your own systems read and manage your agents, calls, knowledge sources and voices. Every endpoint follows the same rules for authentication, errors, pagination and changes, so once one request works, the rest work the same way.
 
 <Note>
-  API v1 replaces the [legacy API](/api-reference/introduction), which keeps working. To move an existing integration, see [Migrate from the legacy API](/api-reference/v1/migrate-from-legacy).
+  API v1 replaces the [legacy API](/api-reference/introduction). To move an existing integration, see [Migrate from the legacy API](/api-reference/v1/migrate-from-legacy).
 </Note>
 
 ## Base URL
@@ -47,10 +47,11 @@ API v1 is at `https://api.us.phonely.ai/v1`.
 
 | Area | What the API covers |
 | --- | --- |
-| Agents | List, read and rename agents. Read and change an agent's voice, guidelines, settings and call analysis. Block and unblock phone numbers. |
-| Calls | List, search and count calls, and read them with their analysis, transcript and recording. Set a call's post-call outcome. |
+| Agents | List, read and rename agents. Read and change an agent's greeting, voice, guidelines, settings and call analysis. Block and unblock phone numbers. Send data for an agent to use on an incoming call. |
+| Calls | List, search and count calls, and read them with their analysis, transcript and recording. Set a call's post-call outcome. Report issues with calls and follow them up. |
 | Knowledge sources | Add documents and files to an agent's knowledge. Read, change, download and delete its knowledge sources. |
-| Organizations | Read your organization and its usage. Find the organization an agent or call belongs to. |
+| Phone numbers | Import a number you own in Twilio. |
+| Organizations | Read your organization, its usage and its invoices. Find the organization an agent or call belongs to. |
 | Voices | List and read the voices an agent can use. |
 
 Each endpoint's reference page documents its request, response and errors.

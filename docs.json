@@ -73,8 +73,8 @@
               "get-started/introduction",
               "get-started/quick-start",
               "key-concepts/plan-your-agent",
-              "get-started/home-overview",
               "key-concepts/ask-ai",
+              "get-started/home-overview",
               "get-started/navigation-and-shortcuts",
               "get-started/report-issues-and-ideas"
             ]
@@ -87,8 +87,9 @@
               "agent-design/guidelines",
               "agent-design/voice/overview",
               "agent-knowledge-base/overview",
+              "agent-design/phone-numbers",
               {
-                "group": "Flow Editor",
+                "group": "Call Flows",
                 "pages": [
                   "key-concepts/flows",
                   "blocks/flow-blocks/start-flow",
@@ -96,8 +97,6 @@
                   "flow-editor/variables",
                   "flow-editor/flow-settings",
                   "key-concepts/flow-canvas-controls",
-                  "workflow-checklist",
-                  "flow-editor/test-and-publish",
                   "flow-editor/versions",
                   "flow-editor/collaboration"
                 ]
@@ -164,9 +163,11 @@
             ]
           },
           {
-            "group": "TEST YOUR AGENT",
+            "group": "TEST & PUBLISH",
             "icon": "flask-conical",
             "pages": [
+              "flow-editor/test-and-publish",
+              "workflow-checklist",
               "testing/ab-testing"
             ]
           },
@@ -233,11 +234,11 @@
             "pages": [
               "api-reference/v1/overview",
               "api-reference/v1/authentication",
+              "api-reference/v1/migrate-from-legacy",
               "api-reference/v1/errors",
               "api-reference/v1/pagination",
               "api-reference/v1/updates-and-concurrency",
               "api-reference/v1/versioning",
-              "api-reference/v1/migrate-from-legacy",
               "api-reference/v1/changelog"
             ]
           },
@@ -252,13 +253,6 @@
             "group": "Legacy API",
             "pages": [
               "api-reference/introduction",
-              {
-                "group": "Agent Generation",
-                "pages": [
-                  "api-reference/endpoint/generate-agent",
-                  "api-reference/endpoint/get-agent-generation"
-                ]
-              },
               {
                 "group": "Agent Management",
                 "pages": [
@@ -363,6 +357,14 @@
     "/css/variables-table-alignment.css"
   ],
   "redirects": [
+    {
+      "source": "/api-reference/endpoint/generate-agent",
+      "destination": "/api-reference/v1/migrate-from-legacy"
+    },
+    {
+      "source": "/api-reference/endpoint/get-agent-generation",
+      "destination": "/api-reference/v1/migrate-from-legacy"
+    },
     {
       "source": "/testing/simulation-testing",
       "destination": "/flow-editor/test-and-publish"
@@ -549,7 +551,7 @@
     },
     {
       "source": "/agent-design/voice/interruption-settings",
-      "destination": "/agent-design/voice/advanced-settings"
+      "destination": "/agent-design/voice/overview"
     },
     {
       "source": "/old-call-paths",

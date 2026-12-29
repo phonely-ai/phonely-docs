@@ -18,7 +18,7 @@ sources:
   - "phonely-backend/app/models/flow_blocks/slack_block_model.py"
   - "phonely-backend/app/agent/live_actions/messaging/slack.py"
   - "phonely-backend/app/agent/live_actions/messaging/messaging.py"
-last-verified: "2026-07-17"
+last-verified: "2026-12-29"
 ---
 
 Use Slack to send fixed text and values from the flow to a workspace channel.
@@ -63,10 +63,10 @@ In **Live Call**, Slack also supports interim messages and call outcome tagging.
 
 ## Test Slack
 
-The block test resolves the configured message and shows it with the selected channel in **Slack Preview** before sending it:
+The block test resolves the configured message and shows it with the selected channel in **Slack preview** before sending it:
 
 1. Open **Test** and enter safe sample values for any variables.
-2. Review the channel and resolved message in **Slack Preview**.
+2. Review the channel and resolved message in **Slack preview**.
 3. Select **Test**.
 4. Confirm that the message appears in the intended Slack channel.
 
@@ -88,10 +88,10 @@ Then test the complete flow and confirm that its variables resolve correctly. Du
   </Accordion>
 
   <Accordion title="The message is not posted or goes to the wrong channel">
-    Review the selected channel in **Slack Preview** and confirm that the Slack connection can post there. Return to **Configure** to select the intended channel, then test again.
+    Review the selected channel in **Slack preview** and confirm that the Slack connection can post there. Return to **Configure** to select the intended channel, then test again.
   </Accordion>
 
   <Accordion title="The message contains a missing or incorrect value">
-    Confirm that the variable is available before the Slack block runs. Test the upstream path that creates it, then review its resolved value in **Slack Preview** before testing again.
+    Confirm that the variable is available before the Slack block runs. Test the upstream path that creates it, then review its resolved value in **Slack preview** before testing again.
   </Accordion>
 </AccordionGroup>

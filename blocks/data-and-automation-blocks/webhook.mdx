@@ -7,10 +7,11 @@ sources:
   - "features/workflows/modules/editor/custom-nodes/webhook/**"
   - "app/api/precall-cache/route.ts"
   - "phonely-backend/app/agent/live_actions/http_request/webhook_cache.py"
+  - "phonely-db-svc/openapi/v1.json"
   - "phonely-db-svc/app/api/api/agent.py"
   - "phonely-db-svc/app/schemas/api/agent.py"
   - "phonely-db-svc/app/services/agent_service.py"
-last-verified: "2026-07-16"
+last-verified: "2026-12-29"
 ---
 
 Use **Webhook** to preload external data for an inbound call. For example, a CRM or routing service can send the caller's account status, preferred language, or support tier so the flow can personalize the greeting or choose a route without collecting the same information.
@@ -19,52 +20,56 @@ Webhook runs only in pre-call on inbound flows. Use [API Request](/blocks/api-re
 
 ## How Webhook works
 
-Your external system sends an authenticated `POST` request to the generated webhook URL. Phonely stores the payload for the specified agent and caller phone number.
+Your external system sends an authenticated `POST` request to Phonely before the call. Phonely stores the data for that agent and caller phone number for two hours.
 
-When an incoming call matches that agent and phone number, the Webhook block loads the payload before the flow trigger runs. Fields discovered during a successful block test become variables for the trigger and later blocks.
+When an incoming call matches that agent and phone number, the Webhook block loads the payload before the flow trigger runs. Fields you add to the block become variables for the trigger and later blocks.
 
 Send the request before the call reaches Phonely whenever possible. If the request and call may arrive at nearly the same time, configure a short fallback wait.
 
+## Add fields
+
+Under **Incoming data**, add each field your system will send under **Additional variables**. Later blocks can select the fields from **Available Variables**. If your system starts sending a new field, add it here too.
+
 ## Send data to the webhook
 
-Open the block's **Configure** step to copy its webhook URL, API key, or sample cURL command. Send a `POST` request with a JSON body and the API key in the `X-Authorization` header.
+1. [Create an organization API key](/api-reference/v1/authentication#create-an-api-key) with **Full access**. Only organization owners and admins can create one.
+2. In the block, select **Copy cURL** for a sample request with the agent's address and the fields and values under **Incoming data**.
+3. Replace `YOUR_API_KEY` with your key, and send the request from your system before each call.
 
-The request body requires:
+The request looks like this:
 
-| Field | Purpose |
-| :-- | :-- |
-| `agentId` | Identifies the agent that should receive the payload |
-| `phoneNumber` | Matches the payload to the incoming call |
-
-Add each value you want to use in the flow as another top-level field:
-
-```json
-{
-  "agentId": "your_agent_id",
-  "phoneNumber": "+12125551234",
-  "customer_name": "Jordan Lee",
-  "support_tier": "priority",
-  "account_verified": true
-}
+```bash
+curl -X POST https://api.us.phonely.ai/v1/agents/AGENT_ID/precall-cache \
+  -H "Authorization: Bearer $PHONELY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "customer_phone_number": "+12125551234",
+    "variables": {
+      "customer_name": "Jordan Lee",
+      "support_tier": "priority",
+      "account_verified": true
+    }
+  }'
 ```
 
-Use the caller's actual phone number, including its country code. Additional field values must be text, numbers, booleans, or `null`; nested objects and arrays are not accepted.
+- `customer_phone_number` is the number the caller will call from, with its country code.
+- `variables` holds your fields. Each name must match a field in the block exactly. Values must be text, numbers, booleans or `null`.
+
+A `201` response means the data is stored, and `expires_at` says until when. Each request replaces all the data stored for that agent and caller.
 
 <Warning>
   Keep the API key private. Do not include it in documentation examples, screenshots, shared logs, or Ask AI prompts.
 </Warning>
 
-## Test and create variables
+<Note>
+  If your system sends data to `https://app.phonely.ai/api/precall-cache`, it uses the legacy API. To move it, see [Send data before a call](/api-reference/v1/migrate-from-legacy#send-data-before-a-call).
+</Note>
 
-The block test discovers the payload fields and creates variables for later blocks to use.
+## Test the block
 
-1. Open the **Test** step and select **Test**.
-2. Within one minute, send a `POST` request to the webhook using representative field names and safe sample values.
-3. Confirm that the fields appear under **Fields from the webhook**.
-
-A successful test creates variables under the block's name. Later blocks can select them from **Available Variables**.
-
-If the payload fields change, run the test again and review any downstream fields that reference the Webhook variables.
+1. Under **Incoming data**, enter a phone number you control, with its country code, and a sample value for each field.
+2. Select **Send test request**. Phonely stores the values for that number. You don't need an API key for this.
+3. Call the agent from that number and confirm that the flow uses the values.
 
 ## Configure the fallback wait
 
@@ -79,7 +84,7 @@ Keep this value as short as possible because the caller waits before the flow tr
 
 Use a phone number you control:
 
-1. Send the payload with the agent's ID and the phone number you will call from.
+1. From your system, send the data for the phone number you will call from.
 2. Place an inbound call to the agent from that number.
 3. Confirm that the flow follows the expected route and that later blocks receive the Webhook values.
 
@@ -88,14 +93,14 @@ Test both a matching payload and a call with no matching payload, especially whe
 ## Troubleshooting
 
 <AccordionGroup>
-  <Accordion title="The test does not detect any fields">
-    Select **Test** before sending the request and send it within one minute. Confirm that the request uses `POST`, includes the copied API key in `X-Authorization`, and contains both `agentId` and `phoneNumber`.
+  <Accordion title="The request is rejected with a 401 or 403">
+    Send an organization API key with **Full access** in the `Authorization` header, as `Bearer` followed by the key. Legacy API keys, including keys copied from a Webhook block in the past, don't work with this address.
   </Accordion>
   <Accordion title="A payload field is not available as a variable">
-    Include the field in a successful block test. Use a top-level field with a text, number, boolean, or `null` value; nested objects and arrays are not accepted. If the field set changed, test again and update any affected references.
+    Add the field under **Incoming data** in the block, with exactly the name your system sends. Use a text, number, boolean, or `null` value; nested objects and arrays are not accepted.
   </Accordion>
   <Accordion title="The call does not receive the webhook data">
-    Confirm that `agentId` identifies the agent receiving the call and that `phoneNumber` matches the number used to place it. Send the payload before the call, or increase **Time Wait Before Fallback** slightly when the two events can occur at nearly the same time.
+    Confirm that the request names the agent receiving the call and the number used to place it. Send the payload before the call, or increase **Time Wait Before Fallback** slightly when the two events can occur at nearly the same time.
   </Accordion>
   <Accordion title="The call takes too long to begin">
     Reduce **Time Wait Before Fallback** or send the payload earlier. Use a nonzero wait only when the external system cannot reliably send the data before the call starts.

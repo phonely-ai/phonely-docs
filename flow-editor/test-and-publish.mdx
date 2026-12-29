@@ -20,7 +20,7 @@ sources:
   - "app/(main)/(routes)/agent/(routes)/[agentId]/components/menu/test-agent-button.tsx"
   - "features/workflows/modules/editor/hooks/use-live-test-block-follow.ts"
   - "features/workflows/modules/editor/hooks/use-follow-live-test-workflow.ts"
-last-verified: "2026-12-14"
+last-verified: "2026-12-29"
 ---
 
 Test the current draft while editing, then publish and switch the test to the live version. This separates fast feedback on unpublished changes from verification of the version callers will use.
@@ -51,7 +51,7 @@ Turning a flow on or off is separate from publishing its current draft. Publishi
     Start Web Chat or Web Call from the Flow Editor and exercise the affected paths. The test starts with **Draft** selected. Run a block-level test or **Test from here** when you need more focused feedback.
   </Step>
   <Step title="Review the flow">
-    Resolve every reachable block error in the **Flow Checklist**, then review the affected routes, variables, and Flow Settings.
+    Resolve every reachable block error in the **Flow checklist**, then review the affected routes, variables, and Flow Settings.
   </Step>
   <Step title="Publish">
     Select **Publish**. Review any advisory AI findings and fix the ones that apply, or choose **Publish anyway** when the draft is ready. Publishing creates the version used by live calls.
@@ -106,7 +106,7 @@ Open the [Flow Checklist](/workflow-checklist) and resolve every error on a bloc
 
 Publishing can be unavailable when the flow has block errors, a block is not included in the current plan, your role cannot edit the flow, or a newer collaboration update must be resolved.
 
-Select **Publish** to run a quick AI review. If the review finds a problem, inspect it in the Flow Checklist, use Ask AI to investigate, or select **Publish anyway** if you're ready. If the review is unavailable or takes longer than eight seconds, publishing continues without it. Block errors still prevent publishing.
+Select **Publish** to run a quick AI review. If the review finds a problem, inspect it in the Flow checklist, use Ask AI to investigate, or select **Publish anyway** if you're ready. If the review is unavailable or takes longer than eight seconds, publishing continues without it. Block errors still prevent publishing.
 
 If you see **The flow changed during the review**, the draft wasn't published. Check the latest changes and select **Publish** again.
 
