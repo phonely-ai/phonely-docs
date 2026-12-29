@@ -17,7 +17,7 @@ sources:
   - "phonely-backend/app/custom_llm/state_manager.py"
   - "phonely-backend/app/agent/post_call/extract_call_insights.py"
   - "features/workflows/model/interim-message-playback.ts"
-last-verified: "2026-10-05"
+last-verified: "2026-12-29"
 ---
 
 Select a block and expand **Advanced Settings** to see any shared options it supports. These supplement the block's main configuration by controlling what the caller hears while it runs, how action failures are routed, or which outcome is recorded for reporting.
@@ -28,7 +28,7 @@ Available settings vary by block and execution stage.
 | :-- | :-- |
 | **Interim Message** | Tells the caller that an action is in progress |
 | **Enable Error Handling** | Adds separate **Success** and **Error** routes to supported blocks |
-| **Call Outcome Tagging** | Records an outcome for reporting when the call reaches the block |
+| **Call outcome** | Records an outcome for reporting when the call reaches the block |
 
 ## Interim messages
 
@@ -68,9 +68,9 @@ When **Error Handling** is disabled, the block uses one continuation.
 
 ## Call outcome tagging
 
-Use **Call Outcome Tagging** when reaching a block represents a result worth tracking, such as `Appointment booked` or `Needs follow-up`. Choose an existing outcome or enter a new one.
+Set a **Call outcome** when reaching a block represents a result worth tracking, such as `Appointment booked` or `Needs follow-up`. Search for an existing outcome, or type a new one.
 
-Outcome tagging affects reporting, not routing. Use exit conditions, Filter cases, and connections to control what happens next.
+An outcome affects reporting, not routing. Use exit conditions, Filter cases, and connections to control what happens next.
 
 If a call reaches multiple tagged blocks, the last tagged block determines its outcome. Tag stable business results rather than routine progress through the flow.
 
@@ -80,7 +80,7 @@ Use [**Focus blocks by call outcome**](/key-concepts/flow-canvas-controls#focus-
 
 <AccordionGroup>
   <Accordion title="The caller does not hear the interim message">
-    Open **Advanced Settings** and confirm that **Interim Message** is enabled. For **Fixed**, enter the message to play. For **Promptable**, provide instructions for the message to generate. Then confirm that the call reaches the block and that the block starts the action sequence. Review any playback guidance shown in the settings or Flow Checklist.
+    Open **Advanced Settings** and confirm that **Interim Message** is enabled. For **Fixed**, enter the message to play. For **Promptable**, provide instructions for the message to generate. Then confirm that the call reaches the block and that the block starts the action sequence. Review any playback guidance shown in the settings or the Flow checklist.
   </Accordion>
   <Accordion title="Success and Error handles are missing">
     Open **Advanced Settings** and enable **Error Handling**. The block updates automatically to show **Success** and **Error** source handles. Connect each handle to the appropriate next block.

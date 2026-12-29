@@ -8,6 +8,9 @@ sources:
   - "features/settings/modules/billing/billing-view-model.ts"
   - "components/stripe-price.tsx"
   - "features/billing/api/list-invoices.ts"
+  - "config/plans.ts"
+  - "features/workflows/model/actions/plan-access.ts"
+  - "phonely-db-svc/app/utils/entitlements.py"
   - "phonely-db-svc/app/utils/self_serve_billing_catalog.py"
   - "phonely-db-svc/app/utils/self_serve_billing_balance.py"
   - "phonely-db-svc/tests/unit/services/test_self_serve_billing_service.py"
@@ -31,6 +34,18 @@ The organization owner can check **Manage Plan** for the subscription price and 
 | Business | $400 |
 
 On Free, you can upgrade or wait for the next monthly allowance when the balance runs out. On a paid plan, additional eligible usage is billed at the overage rate for each item.
+
+### What each plan includes
+
+| | Free | Starter | Professional | Business |
+| --- | --- | --- | --- | --- |
+| Agents | 1 | Unlimited | Unlimited | Unlimited |
+| Flows per agent | 3 | Unlimited | Unlimited | Unlimited |
+| Website sources per agent | 1 | Unlimited | Unlimited | Unlimited |
+| Phone numbers per agent | 1, imported from Twilio | 1 | 1 | 5 |
+| Outbound calls per billing period | None | None | 300 | 1,000 |
+| [Blocks you can publish](/blocks/overview#blocks-by-plan) | Conversation and routing | Adds transfers, SMS and email | All | All |
+| Team members, call exports and experiments | No | Yes | Yes | Yes |
 
 ### How usage draws down the allowance
 

@@ -17,14 +17,18 @@ Outbound campaigns schedule and place calls through an agent's outbound flow. Th
   Viewers and organization members with read-only access can open **Outbound Calls**, browse campaigns and call flows, and view draft campaign details, but cannot create, edit, delete, or change the status of a campaign.
 </Note>
 
+<Note>
+  Outbound calls are included from the Professional plan. See [What each plan includes](/billing-and-usage/plans-and-billing-history#what-each-plan-includes).
+</Note>
+
 ## Choose a campaign type
 
 Open **Outbound** and select **New campaign** at the top right, then choose how contacts enter the campaign:
 
 | Campaign type | Use it when | Contact source |
 | --- | --- | --- |
-| Continuous Calling | New contacts should enter an ongoing campaign automatically | Webhook or Google Sheets |
-| Batch Calling | You have a fixed list of contacts to call | CSV upload |
+| **Continuous calling** | New contacts should enter an ongoing campaign automatically | Webhook or Google Sheets |
+| **Batch calling** | You have a fixed list of contacts to call | CSV upload |
 
 After choosing the type, enter a campaign name and select the use case that best describes it.
 
@@ -55,7 +59,7 @@ You can delete a campaign from the campaign list or from **Settings > End or del
 
 ## Configure calling hours
 
-Enable the days when calls may run and add one or more time ranges to each day. **Calls Per Hour** limits how many calls Phonely can place in an hour.
+Enable the days when calls may run and add one or more time ranges to each day. **Calls per hour** limits how many calls Phonely can place in an hour.
 
 Calling hours are evaluated in each contact's scheduling timezone. Phonely uses the agent timezone unless the campaign maps a timezone field or is configured to infer the timezone from the contact's phone number.
 

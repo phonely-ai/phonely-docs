@@ -112,9 +112,9 @@ See [Variables](/flow-editor/variables) for variable sources, scope, availabilit
 
 Edits are auto-saved to the current draft. Auto-save does not create a version or make the draft live.
 
-Before publishing, open the **Flow Checklist** to find reachable blocks with missing or invalid settings. A missing published version is a warning; a validation error on a block the flow can reach must be resolved before you can publish. Unconnected blocks parked on the canvas are excluded until they become part of the flow.
+Before publishing, open the **Flow checklist** to find reachable blocks with missing or invalid settings. A missing published version is a warning; a validation error on a block the flow can reach must be resolved before you can publish. Unconnected blocks parked on the canvas are excluded until they become part of the flow.
 
-Select the main **Publish** button to run a quick AI review. If the review finds concerns, inspect them in the Flow Checklist, ask Ask AI to help, or choose **Publish anyway** after deciding they are acceptable. This review is advisory; deterministic block errors still prevent publishing.
+Select the main **Publish** button to run a quick AI review. If the review finds concerns, inspect them in the Flow checklist, ask Ask AI to help, or choose **Publish anyway** after deciding they are acceptable. This review is advisory; deterministic block errors still prevent publishing.
 
 Publishing creates a version from the current draft and makes it live. For version-related actions, open the adjacent menu:
 
@@ -130,7 +130,7 @@ The recommended release loop is:
 1. Edit the draft and wait for auto-save to finish.
 2. If the changed block provides its own test, run it with safe sample data.
 3. Test the draft from its normal entry point with Web Chat or Web Call. Use Web Call when the change affects spoken behavior.
-4. Resolve every reachable block error in the **Flow Checklist**.
+4. Resolve every reachable block error in the **Flow checklist**.
 5. Publish the reviewed draft and address any relevant advisory review findings.
 6. Switch the test to **Live** and verify the version callers will use.
 

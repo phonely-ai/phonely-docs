@@ -11,7 +11,7 @@ sources:
   - "features/workflows/modules/editor/custom-nodes/send-call-data/actions/send-call-data-test.tsx"
   - "features/workflows/modules/editor/testing/webhook-test-input.ts"
   - "phonely-backend/app/agent/live_actions/http_request/zapier_make.py"
-last-verified: "2026-07-17"
+last-verified: "2026-12-29"
 ---
 
 <Warning>
@@ -32,6 +32,6 @@ The block sends a JSON `POST` request and provides the same full-payload fields,
 
 ## Test Make
 
-The block test sends a real request to the configured webhook. Use a Make scenario and data that are safe for testing, review **Resolved Input**, then confirm in Make that the request arrived with the expected payload.
+The block test sends a real request to the configured webhook. Use a Make scenario and data that are safe for testing, review **Resolved input**, then confirm in Make that the request arrived with the expected payload.
 
 After the block test, complete a controlled call that reaches the connected live-call block and confirm that the scenario receives one request after the call ends. For shared verification steps and troubleshooting, see [Test the request](/blocks/data-and-automation-blocks/send-call-data#test-the-request) and [Troubleshooting](/blocks/data-and-automation-blocks/send-call-data#troubleshooting).

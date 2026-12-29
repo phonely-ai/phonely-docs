@@ -16,7 +16,7 @@ sources:
 last-verified: "2026-10-19"
 ---
 
-Use a webhook when an external system should add contacts to a **Continuous Calling** campaign. Requests to an active campaign add calls to its queue; the campaign's calling schedule determines when they can run. Draft-only field capture is described below.
+Use a webhook when an external system should add contacts to a **Continuous calling** campaign. Requests to an active campaign add calls to its queue; the campaign's calling schedule determines when they can run. Draft-only field capture is described below.
 
 Phonely does not deduplicate accepted webhook requests. If the sending system retries a request, it can queue another call. Prevent duplicate requests before sending them when one contact should produce only one call.
 
@@ -24,8 +24,8 @@ Phonely does not deduplicate accepted webhook requests. If the sending system re
 
 During campaign setup:
 
-1. Create a **Continuous Calling** campaign and choose **Webhook** in **Call initiation**.
-2. In **Source setup**, copy the webhook URL and API key. Send a JSON POST with the key in the `X-Authorization` header.
+1. Create a **Continuous calling** campaign and choose **Webhook** in **Call initiation**.
+2. In **Source setup**, copy the webhook URL and API key. Send a JSON POST with the key in the `X-Authorization` header. Use the key shown here; an organization API key from **Settings > API Keys** doesn't work with campaign webhooks.
 3. To capture fields from a request, open **Live test**, select **Start listening**, and send a representative test request. This draft-only test captures field names without queuing a call. You can also declare fields by hand on the **Manual** tab.
 4. In **Calling hours**, configure any per-person timezone or calling-window field. If using **Internal routing**, choose the dial-out-number field in **Number routing**.
 5. In **Variables**, map the remaining source data to the variables used by the outbound flow.

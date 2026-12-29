@@ -21,7 +21,9 @@ This guide describes version `0.0.8`.
 
 ## Keep authentication on your server
 
-Your browser must not receive your Phonely API key. Instead:
+The Web SDK uses your personal API key, from **Settings** → **Account** → **Access**. Organization API keys, which start with `phk_`, don't work here.
+
+Your browser must not receive the key. Instead:
 
 1. The browser asks your application server to start a call.
 2. Your server authenticates the user and confirms that they may access the requested agent.
@@ -37,7 +39,7 @@ Your server starts the short-lived session through Phonely:
 
 ```http
 POST https://db.phonely.ai/api/agents/{agent_id}/web-call-session
-X-Authorization: YOUR_API_KEY
+X-Authorization: YOUR_PERSONAL_API_KEY
 Content-Type: application/json
 ```
 
@@ -62,7 +64,7 @@ type WebCallStartResponse = {
 };
 ```
 
-Return only this short-lived response to the browser. If Phonely provides an environment-specific API base URL for your account, use that URL instead.
+Return only this short-lived response to the browser.
 
 ## Configure the browser client
 

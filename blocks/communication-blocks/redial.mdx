@@ -8,7 +8,7 @@ sources:
   - "features/workflows/modules/editor/custom-nodes/redial/**"
   - "phonely-backend/app/agent/live_actions/redialler.py"
   - "phonely-backend/tests/unit/agent/live_actions/test_redialler.py"
-last-verified: "2026-07-16"
+last-verified: "2026-12-29"
 ---
 
 Use **Redial** after an outbound campaign call to schedule another attempt in the same campaign or a different one. Redial requires campaign call data and does not schedule calls that originated outside a campaign.
@@ -46,7 +46,7 @@ Redial does not have a block-level test. Use a phone number you control, then co
 
 Configure a short delay and confirm:
 
-1. A new call appears in the campaign with the **Redial Scheduled** status.
+1. A new call appears in the campaign with the **Redial scheduled** status.
 2. The campaign places the call after the configured delay.
 3. **Retry After** preserves the original values, or **Move to Campaign** sends the intended fields to the selected campaign.
 4. If configured, the voicemail override plays when the call reaches voicemail.
@@ -56,7 +56,7 @@ Testing Redial can schedule and place real outbound calls.
 ## Troubleshooting
 
 <AccordionGroup>
-  <Accordion title="No Redial Scheduled call appears">
+  <Accordion title="No Redial scheduled call appears">
     Confirm that the completed call originated from a campaign and reached the live-call block connected to Redial. Check that the block contains at least one unused attempt and that the selected campaign for **Move to Campaign** still exists.
   </Accordion>
   <Accordion title="The scheduled call is not placed">

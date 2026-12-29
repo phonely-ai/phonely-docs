@@ -64,4 +64,15 @@ Anything using the key stops working within a minute. Revoking can't be undone.
 | `401` | `invalid_api_key` | The key is missing, invalid or revoked. The response includes `WWW-Authenticate: Bearer`. |
 | `403` | `insufficient_access` | The key's access doesn't allow the operation: a **Read only** key tried to make a change, or API keys can't use the operation. |
 
+## Other Phonely keys
+
+Some parts of Phonely use a different key:
+
+| To connect | Use |
+| --- | --- |
+| API v1, including the Webhook block | An organization API key, from **Settings** → **API Keys** |
+| The [Web SDK](/api-reference/web-sdk) | Your personal key, from **Settings** → **Account** |
+| A [campaign webhook](/outbound-calling/webhook-triggers) | The key shown when you set up the campaign's webhook |
+| The [legacy API](/api-reference/introduction) | Your personal key, from **Settings** → **Account** |
+
 For the full error format, see [Errors and retries](/api-reference/v1/errors).

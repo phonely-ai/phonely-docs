@@ -18,11 +18,12 @@ This page lists every change to API v1, newest first. It's also where Phonely an
   - `GET /v1/organizations/{id}/invoices`: the invoices of the billing account that pays for the organization.
   - `organization_id` on calls, and an `organization` breakdown in `GET /v1/calls/counts`.
   - `name_contains` for `GET /v1/agents`, and `exclude_hipaa_agents` for `GET /v1/calls` and `GET /v1/calls/counts`.
-  - `fields` returns only the fields you name when you list agents, calls, knowledge sources, organizations or voices, or read an organization's usage.
+  - `fields` returns only the fields you name when you list agents, calls, call issues, knowledge sources, organizations, invoices or voices, or read an organization's usage.
   - `If-Match` for `PATCH /v1/knowledge-sources/{id}`. If the source changed since you read it, the request returns `412`.
 
   **Changed**
 
+  - `GET /v1/calls` no longer requires `agent_id`. Without it, the list covers every agent in the organization except deleted ones, and needs `started_from`, at most 31 days before `started_before` (or now).
   - An agent's AI tier can rule out some voices and settings. `PATCH /v1/agents/{id}/voice` and `PATCH /v1/agents/{id}/settings` return `409` with the code `ai_tier_restricted` for a value the tier doesn't allow. The message says what it allows.
   - Uploaded files can hold up to 2,000,000 characters of text. A longer one returns `413`.
   - In `GET /v1/calls/{id}/transcript`, the value of a custom variable that the flow sets itself can be `***hidden: fixed variable***`.

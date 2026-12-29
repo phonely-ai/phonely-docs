@@ -10,7 +10,7 @@ sources:
   - "features/calls/modules/transcript/components/workflow/types/sms-workflow.tsx"
   - "phonely-backend/app/agent/live_actions/send_text.py"
   - "phonely-backend/app/call/call_utils.py"
-last-verified: "2026-07-16"
+last-verified: "2026-12-29"
 ---
 
 Use **Send SMS** to send a text message when the flow reaches the block. Enter a fixed recipient or select a phone number from **Available Variables**. The block can run at the pre-call, live-call, or post-call stage.
@@ -32,7 +32,7 @@ Keep the content concise. For example:
 
 Select `appointment_time` from **Available Variables** rather than typing the variable name as plain text.
 
-Phonely selects the sending number automatically for the agent. It cannot be changed in the Send SMS block.
+Phonely selects the sending number automatically for the agent. It cannot be changed in the Send SMS block. Before texting US numbers, [register for text messages](/agent-design/phone-numbers#register-for-text-messages).
 
 The block can use only variables available before it runs. For supported options under **Advanced Settings**, see [Common Block Settings](/blocks/common-settings).
 
