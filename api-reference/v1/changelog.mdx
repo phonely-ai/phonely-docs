@@ -8,6 +8,12 @@ last-verified: "2026-11-28"
 
 This page lists every change to API v1, newest first. It's also where Phonely announces a breaking change to a Beta endpoint, at least 14 days before it happens. See [Versioning and stability](/api-reference/v1/versioning).
 
+<Update label="2026-12-29" description="Usage counts text messages in segments">
+  **Changed**
+
+  - `GET /v1/organizations/{id}/usage` counts text messages in segments, the parts a long text is sent in. For `sms_message` and `sms_message_external`, `unit` is `segment` instead of `message`, and `quantity` adds up the segments. A text sent before this change still counts as 1.
+</Update>
+
 <Update label="2026-11-27" description="Organization-wide call counts and links to the web app">
   **Added**
 
