@@ -7,7 +7,7 @@ sources:
   - "phonely-db-svc/app/api/v1/_core/errors.py"
   - "phonely-db-svc/app/api/v1/_core/limits.py"
   - "phonely-db-svc/app/api/v1/_core/policy.py"
-last-verified: "2026-11-19"
+last-verified: "2026-12-29"
 ---
 
 Every API v1 failure has an HTTP status that says what kind of failure it is, and the same JSON body. Branch on the status and the `code`, retry only what's safe to retry, and include the `request_id` when you contact support.
@@ -71,6 +71,7 @@ Each `details` entry has the `field` as you sent it, an `issue` and a `message`.
 | `500` | `internal_error` | An unexpected error on Phonely's side. |
 | `502` | `bad_gateway`, `knowledge_processing_failed` | A service the request depends on failed. |
 | `503` | `service_unavailable` | The API or a service it depends on is temporarily unavailable. |
+| `503` | `query_timeout` | The request matched too many calls to finish in time. Narrow its filters. |
 | `504` | `gateway_timeout` | The request took too long. |
 
 New codes can be added. Treat an unknown `code` by its HTTP status.
@@ -83,7 +84,7 @@ Limits are counted per minute, for each API key and for its whole organization. 
 | --- | --- | --- |
 | Reads (`GET`) | 100 | 500 |
 | Changes (`PATCH`, `POST`, `DELETE`) | 50 | 250 |
-| Duplicating an agent, adding a document or file, and counting calls | 10 | 30 |
+| Duplicating an agent, adding a document or file, importing a phone number, and counting calls | 10 | 30 |
 
 Over a limit, the API answers `429`. Wait the number of seconds in `Retry-After`.
 
@@ -92,7 +93,7 @@ Over a limit, the API answers `429`. Wait the number of seconds in `Retry-After`
 | Response | What to do |
 | --- | --- |
 | `429` | Wait the number of seconds in `Retry-After`, then retry. |
-| `500`, `502`, `503`, `504`, or no response | Retry with exponential backoff, if the request is safe to repeat. |
+| `500`, `502`, `503`, `504`, or no response | Retry with exponential backoff, if the request is safe to repeat. If the `code` is `query_timeout`, narrow the filters first, such as a shorter time range. |
 | Any other `4xx` | Don't retry unchanged. Fix the request first. |
 
-Reads, updates and deletes are safe to repeat. Requests that create something, such as adding a document or duplicating an agent, aren't: if one times out, check whether it went through before you send it again.
+Reads, updates and deletes are safe to repeat. Requests that create something, such as adding a document, duplicating an agent or reporting a call issue, aren't: if one times out, check whether it went through before you send it again.

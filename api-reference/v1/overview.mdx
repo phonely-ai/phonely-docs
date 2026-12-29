@@ -66,7 +66,7 @@ To work with these from Claude, ChatGPT, Cursor or another AI app instead of you
 - Every documented field is always in the response. A value that's missing is `null`.
 - Fixed values, such as statuses and reasons, are lowercase snake_case. New values can be added at any time, so handle values you don't recognize.
 - An unknown request field or query parameter is a `400`, so a misspelled filter never passes silently.
-- A request body can be up to 1 MB. File uploads have their own limit, documented on the upload endpoint.
+- A request body can be up to 1 MB. Text documents and file uploads have larger limits.
 
 ## Request IDs
 
