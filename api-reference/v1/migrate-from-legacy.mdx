@@ -50,7 +50,7 @@ curl "https://api.us.phonely.ai/v1/calls?agent_id=AGENT_ID&limit=50" \
 ### What you don't need to move
 
 - **The Web SDK.** It isn't part of API v1 and keeps using your personal key. See [Web SDK](/api-reference/web-sdk).
-- **Campaign webhooks.** They keep their own address and key. See [Webhook Triggers](/outbound-calling/webhook-triggers).
+- **Campaign webhooks.** They also send a key in `X-Authorization`, but they have their own address and key, and both stay the same. See [Webhook Triggers](/outbound-calling/webhook-triggers).
 
 ## What changes
 
@@ -58,10 +58,15 @@ curl "https://api.us.phonely.ai/v1/calls?agent_id=AGENT_ID&limit=50" \
 | --- | --- | --- |
 | Base URL | `https://app.phonely.ai/api` | `https://api.us.phonely.ai/v1`. See [Base URL](/api-reference/v1/overview#base-url). |
 | API key | Your personal key from **Settings** → **Account**, in the `X-Authorization` header, often with your user ID in the request | An organization key from **Settings** → **API Keys**, in `Authorization: Bearer`. See [Authentication](/api-reference/v1/authentication). |
+| Organizations | Every organization you belong to | One organization per key. If your integration covers several, create a key in each and send each request with the right one. |
 | Names | Mostly camelCase, such as `customerPhoneNumber` | snake_case, such as `customer_phone_number` |
-| Lists | `limit` and `offset`, with a `total` | `limit` and `cursor`, with no total. See [Pagination](/api-reference/v1/pagination). |
+| Fixed values | Mixed spellings, such as `ENDED`, `Positive` and `inboundPhoneCall` | Lowercase snake_case, such as `ended`, `positive` and `inbound_phone_call`. Update any code that compares them. |
+| Lists | `limit` and `offset`, with a `total` | `limit` and `cursor`, with no total. See [Pagination](/api-reference/v1/pagination). To count calls, use `GET /v1/calls/counts`. |
+| Calls you get by default | Every status | Only `completed`, `ended`, `in_progress` and `in_warm_transfer`. See [Include every status](#include-every-status). |
 
-API v1 also answers every failure with the same [error body](/api-reference/v1/errors), and sends every timestamp in one UTC format: `2026-10-07T09:12:03.000000Z`.
+API v1 also answers every failure with the same [error body](/api-reference/v1/errors), and sends every timestamp in one UTC format: `2026-10-07T09:12:03.000000Z`. Changes no longer answer with a `success` field, so check the HTTP status. Most return the resource; deleting a knowledge source returns `204` with an empty body.
+
+API v1 limits how many requests you can send each minute. If a request gets `429`, wait the number of seconds in `Retry-After`, then send it again. See [Rate limits](/api-reference/v1/errors#rate-limits).
 
 ## Endpoint by endpoint
 
@@ -70,20 +75,20 @@ API v1 also answers every failure with the same [error body](/api-reference/v1/e
 | `GET /get-orgs` | `GET /v1/organizations` |
 | `POST /get-agents` | `GET /v1/agents` |
 | `POST /get-agent` | `GET /v1/agents/{id}`. The agent's voice, guidelines and settings each have their own endpoint: `GET /v1/agents/{id}/voice`, `/guidelines` and `/settings`. |
-| `POST /update-agent` | The agent's name: `PATCH /v1/agents/{id}`. Its voice: `PATCH /v1/agents/{id}/voice`. Its conversation style and humanized speech: `PATCH /v1/agents/{id}/guidelines`. Its greeting: `PATCH /v1/agents/{id}/greeting`. See [Change a greeting](#change-a-greeting). |
+| `POST /update-agent` | The agent's name: `PATCH /v1/agents/{id}`. Its voice: `PATCH /v1/agents/{id}/voice`. Its conversation style and humanized speech: `PATCH /v1/agents/{id}/guidelines`. Its greeting: `PATCH /v1/agents/{id}/greeting`. See [Update an agent](#update-an-agent). |
 | `POST /duplicate-agent` | `POST /v1/agents/{id}/duplicate`, with no request body. The copy is named `<name> (Copy)`; rename it with `PATCH /v1/agents/{id}`. |
 | `GET /calls/{agentId}` | `GET /v1/calls?agent_id={agentId}`. To list calls for every agent at once, leave out `agent_id` and send `started_from`, up to 31 days back. |
-| `POST /get-call` | `GET /v1/calls/{id}`. The transcript: `GET /v1/calls/{id}/transcript`. The recording: `GET /v1/calls/{id}/recording`, which returns a link valid for 10 minutes. |
+| `POST /get-call` | `GET /v1/calls/{id}`. The words spoken: `GET /v1/calls/{id}/conversation`. Every step of the call: `GET /v1/calls/{id}/transcript`. The recording: `GET /v1/calls/{id}/recording`, which returns a link valid for 10 minutes. |
 | `PATCH /calls/{agentId}/{callIdOrPhone}` | `PATCH /v1/calls/{id}`. To update by phone number, first find the call: [list the agent's calls](#find-a-call-by-phone-number) with `customer_phone_number`. |
 | `POST /report-call-error` | `POST /v1/calls/{id}/issues`. See [Report a call issue](#report-a-call-issue). |
 | `POST /precall-cache` | `POST /v1/agents/{id}/precall-cache`. See [Send data before a call](#send-data-before-a-call). |
-| `GET /agent-documents`, `GET /agent-websites` | `GET /v1/agents/{id}/knowledge-sources`: documents, files and website pages in one list. |
-| `POST /agent-documents` | `POST /v1/agents/{id}/knowledge-sources/files`, one file per request. |
+| `GET /agent-documents`, `GET /agent-websites` | `GET /v1/agents/{id}/knowledge-sources`: documents, files and website pages in one list, without their text. For the text of a document or website page, use `GET /v1/knowledge-sources/{id}`. |
+| `POST /agent-documents` | `POST /v1/agents/{id}/knowledge-sources/files`, as `multipart/form-data` with one file per request in the `file` field. |
 | `DELETE /agent-documents`, `DELETE /agent-websites` | `DELETE /v1/knowledge-sources/{id}` |
-| `GET /agent-block-list` | `GET /v1/agents/{id}/blocked-numbers` |
+| `GET /agent-block-list` | `GET /v1/agents/{id}/blocked-numbers`. The numbers are in `phone_numbers` instead of `blockList`. |
 | `POST /agent-block-list` | `PATCH /v1/agents/{id}/blocked-numbers`, with `{"add": ["+14155550100"]}`. |
 | `DELETE /agent-block-list` | `PATCH /v1/agents/{id}/blocked-numbers`, with `{"remove": ["+14155550100"]}`. |
-| `GET /list-voices` | `GET /v1/voices` |
+| `GET /list-voices` | `GET /v1/voices`. It needs a key, and `isMultiLingualSupport` is now `is_multilingual`. |
 | `POST /import-number` | `POST /v1/phone-numbers/import`. See [Import a phone number](#import-a-phone-number). |
 
 API v1 also covers things the legacy API doesn't, such as documents written as text, call counts and your organization's usage.
@@ -94,6 +99,26 @@ API v1 also covers things the legacy API doesn't, such as documents written as t
 - **Moving an agent to another organization** (`orgId` in `POST /update-agent`). An API key acts in one organization, so move agents in the Phonely web app.
 
 ## Agents and phone numbers
+
+### Organization and agent fields
+
+| Legacy field | API v1 |
+| --- | --- |
+| `orgId` from `get-orgs` | `id` |
+| `agentId` | `id` |
+| `name` | `name` |
+| `businessPhoneNumber` | `phone_number` |
+| `country`, `uid` | Not returned |
+
+### Update an agent
+
+| Legacy `update-agent` field | API v1 |
+| --- | --- |
+| `agentName` | `name`, in `PATCH /v1/agents/{id}` |
+| `voiceId` | `voice_id`, in `PATCH /v1/agents/{id}/voice` |
+| `conversationStyle` | `personality`, in `PATCH /v1/agents/{id}/guidelines`, with lowercase values such as `friendly` |
+| `humanizeConversation` | `is_speech_humanized`, in `PATCH /v1/agents/{id}/guidelines` |
+| `greetingMessage` | `text`, in `PATCH /v1/agents/{id}/greeting`. See [Change a greeting](#change-a-greeting). |
 
 ### Change a greeting
 
@@ -119,7 +144,7 @@ This is the data an agent's [Webhook block](/blocks/data-and-automation-blocks/w
 | --- | --- |
 | `agentId` | `{id}` in the path |
 | `phoneNumber` | `customer_phone_number`, in E.164 format such as `+14155550100` |
-| Any other top-level field | The same name, inside `variables` |
+| Any other top-level field | The same name, inside `variables`. Each value must be a string, number, boolean or `null`: lists and nested objects are refused. |
 
 ```bash
 curl -X POST https://api.us.phonely.ai/v1/agents/AGENT_ID/precall-cache \
@@ -135,17 +160,62 @@ A `201` response has `expires_at`, two hours after the request. Each request rep
 
 ## Calls
 
+### Include every status
+
+The legacy list returned calls in every status. When you leave out `status`, API v1 returns only `completed`, `ended`, `in_progress` and `in_warm_transfer` calls. Calls such as `failed`, `dnc`, `cancelled` and `queued` ones are missing, with no error.
+
+If your integration needs them, pass `status` once for each status you want. This replaces the default, so name the default statuses too. For example, to add `failed` and `dnc` calls:
+
+```bash
+curl "https://api.us.phonely.ai/v1/calls?agent_id=AGENT_ID&status=completed&status=ended&status=in_progress&status=in_warm_transfer&status=failed&status=dnc" \
+  -H "Authorization: Bearer $PHONELY_API_KEY"
+```
+
+The **List calls** reference page lists every status.
+
 ### List filters
 
 | Legacy parameter | API v1 parameter |
 | --- | --- |
-| `limit`, `offset` | `limit`, `cursor` |
-| `start_date`, `end_date` | `started_from`, `started_before` |
+| `limit`, `offset` | `limit`, `cursor`. A page holds 50 calls by default and up to 500. The legacy API returned 100 by default and up to 5,000. |
+| `start_date`, `end_date` | `started_from`, `started_before`. Include a timezone, such as `2026-12-01T00:00:00Z`. `started_before` leaves out a call that started at exactly that time; `end_date` included it. |
+| `customer_phone_number` | `customer_phone_number` matches the whole number, such as `+14155550123`. To match part of a number, as the legacy filter did, use `customer_phone_number_contains`. |
 | `min_duration`, `max_duration` | `min_duration_seconds`, `max_duration_seconds` |
-| `call_type` | `type` |
-| `status`, `sentiment`, `outcome`, `ended_reason`, `customer_phone_number`, `campaign_id` | The same names. Use the values listed on the API v1 reference page. |
+| `call_type` | `type`, with the values under [Call types](#call-types) |
+| `ab_test_id` | `experiment_id` |
+| `status`, `sentiment`, `outcome`, `ended_reason`, `campaign_id` | The same names. Except for `outcome` and `campaign_id`, use the values on the API v1 reference page. |
+| `mode` | Not needed |
 
-By default, the API v1 list shows calls whose `status` is `completed`, `ended`, `in_progress` or `in_warm_transfer`.
+### Call list fields
+
+The legacy list returned calls in `items`. API v1 returns them in `data`.
+
+| Legacy list field | API v1 |
+| --- | --- |
+| `id`, `started_at`, `ended_at`, `business_phone_number`, `customer_phone_number`, `campaign_id` | The same names |
+| `status`, `ended_reason` | The same names, with lowercase snake_case values |
+| `type` | `type`. See [Call types](#call-types). |
+| `agentId` | `agent_id` |
+| `duration` | `duration_seconds` |
+| `c_sentiment` | `sentiment`, with lowercase values |
+| `c_outcome` | `outcome` |
+| `c_topic` | `topics`, an array of topic labels |
+| `read` | `is_read` |
+| `recording_url` | `GET /v1/calls/{id}/recording`, which returns a link valid for 10 minutes. Request it when you need the file. A call with no recording answers `404`. |
+| `ab_test_id`, `ab_test_type`, `experiments` | `experiment_ids` and `experiment_arm` |
+| `workflow_path_history` | `GET /v1/calls/{id}/transcript` shows the flows and blocks a call went through. |
+| `ab_test_success`, `mode`, `draft_agent_id`, `draft_agent_version` | Not returned |
+
+### Call types
+
+| Legacy value | API v1 value |
+| --- | --- |
+| `inboundPhoneCall` | `inbound_phone_call` |
+| `outboundPhoneCall` | `outbound_phone_call` |
+| `dailyCall` | `warm_transfer` |
+| `webCall` | `web_call` |
+| `messagingSession` | `messaging_session` |
+| `callAndMessaging` | `call_and_messaging` |
 
 ### Call fields
 
@@ -158,13 +228,14 @@ By default, the API v1 list shows calls whose `status` is `completed`, `ended`, 
 | `callEnded` | `ended_at` |
 | `duration` | `duration_seconds` |
 | `endedReason` | `ended_reason` |
-| `callDirection` | `type` |
+| `callDirection` | `type`. See [Call types](#call-types). |
 | `summary`, `longSummary` | `summary`, `long_summary` |
 | `keyPoints`, `actionItems`, `unansweredQuestions` | `key_points`, `action_items`, `unanswered_questions` |
 | `followUp`, `followUpReason` | `is_follow_up_needed`, `follow_up_reason` |
 | `mentionedDate`, `mentionedTime`, `mentionedEmail` | `mentioned_date`, `mentioned_time`, `mentioned_email` |
-| `sentiment`, `purpose` | `sentiment`, `purpose` |
-| `transcript`, `messages`, `transcriptText` | `GET /v1/calls/{id}/transcript` |
+| `sentiment`, `purpose` | The same names. `sentiment` has lowercase values. |
+| `transcript`, `messages` | `turns` from `GET /v1/calls/{id}/conversation`. Each turn has a `speaker` (`agent` or `customer`), `text` and `started_at`. |
+| `transcriptText` | `text` from `GET /v1/calls/{id}/transcript`, with one `Agent:` or `Customer:` line per turn |
 | `recordingUrl` | `GET /v1/calls/{id}/recording` |
 | `agentName` | `name` from `GET /v1/agents/{id}` |
 | `callStartedDateString`, `callEndedDateString` | Not returned. Format `started_at` and `ended_at` as you need. |
@@ -199,14 +270,14 @@ You can also set a `severity` from `1` (low) to `5` (blocker) and add `tags`. Ea
 
 The legacy `PATCH` could take a phone number instead of a call ID, with `preference=last` for the most recent call or `preference=first` for the earliest. In API v1, find the call first, then update it by ID:
 
-1. List the agent's calls for that number. Calls are newest first, so `limit=1` returns the most recent call, as `preference=last` did:
+1. List the agent's calls for that number. Calls are newest first, so `limit=1` returns the most recent one:
 
    ```bash
    curl "https://api.us.phonely.ai/v1/calls?agent_id=AGENT_ID&customer_phone_number=%2B14155550123&limit=1" \
      -H "Authorization: Bearer $PHONELY_API_KEY"
    ```
 
-   Encode the `+` as `%2B`, or it arrives as a space.
+   Encode the `+` as `%2B`, or it arrives as a space. The legacy `PATCH` looked at calls in every status. To do the same, [name every status you want](#include-every-status).
 
 2. Update the call with its `id`:
 
@@ -217,4 +288,4 @@ The legacy `PATCH` could take a phone number instead of a call ID, with `prefere
      -d '{"custom_outcome": "Booked"}'
    ```
 
-For the earliest call, as `preference=first` did, page to the end of the list: its last item is the earliest call.
+For the earliest call, as `preference=first` did, page to the end of the list and take the last call that has a `started_at`.

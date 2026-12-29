@@ -37,7 +37,7 @@ An agent and its voice, guidelines, settings and call analysis each return an `E
      -H "Authorization: Bearer $PHONELY_API_KEY" \
      -H 'If-Match: "ETAG_FROM_STEP_1"' \
      -H "Content-Type: application/json" \
-     -d '{ ... }'
+     -d '{"personality": "friendly"}'
    ```
 
 3. If the resource hasn't changed since you read it, the change is made and the response has the new `ETag`.

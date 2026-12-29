@@ -514,7 +514,7 @@
               "type": "string",
               "format": "date-time"
             },
-            "description": "Only calls that started before this date (ISO 8601 datetime format)"
+            "description": "Only calls that started at or before this date (ISO 8601 datetime format)"
           },
           {
             "name": "min_duration",
